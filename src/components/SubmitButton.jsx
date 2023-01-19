@@ -1,10 +1,14 @@
-import React from "react";
+import React, { Component } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-export default function SubmitButton({ onClick }) {
-  return (
-    <button className="btn btn-primary" onClick={onClick}>
-      Summarize
-    </button>
-  );
+class SubmitButton extends Component {
+  render() {
+    return (
+      <button className="btn btn-primary" onClick={this.props.onClick}>
+        Summarize
+      </button>
+    );
+  }
 }
+
+export default SubmitButton;

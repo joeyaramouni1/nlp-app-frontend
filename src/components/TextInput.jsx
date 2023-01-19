@@ -1,26 +1,40 @@
-import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
+import SubmitButton from "./SubmitButton";
 
-export default function TextInput({ onSubmit }) {
-  const [text, setText] = useState("");
+import React, { Component } from "react";
 
-  const handleSubmit = (event) => {
+class TextInput extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { text: "" };
+  }
+
+  handleSubmit = (event) => {
     event.preventDefault();
-    onSubmit(text);
+    this.props.onSubmit(this.state.text);
   };
 
-  return (
-    <form onSubmit={handleSubmit}>
-      <div className="form-group">
-        <label htmlFor="textInput">Enter Paragraph</label>
-        <textarea
-          className="form-control"
-          id="textInput"
-          rows="5"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-        />
-      </div>
-    </form>
-  );
+  handleChange = (event) => {
+    this.setState({ text: event.target.value });
+  };
+
+  render() {
+    return (
+      <form onSubmit={this.handleSubmit}>
+        <div className="form-group">
+          <label htmlFor="textInput">Enter Paragraph</label>
+          <textarea
+            className="form-control"
+            id="textInput"
+            rows="5"
+            value={this.state.text}
+            onChange={this.handleChange}
+          />
+        </div>
+        <SubmitButton onClick={this.handleSubmit} />
+      </form>
+    );
+  }
 }
+
+export default TextInput;
