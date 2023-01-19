@@ -2,7 +2,6 @@ import React, { Component } from "react";
 import NavBar from "./components/NavBar";
 import TextInput from "./components/TextInput";
 import TextOutput from "./components/TextOutput";
-import SubmitButton from "./components/SubmitButton";
 import "./App.css";
 
 class App extends Component {
@@ -18,8 +17,8 @@ class App extends Component {
   render() {
     return (
       <div>
-        <TextInput onSubmit={this.handleSubmit} />
-        <SubmitButton onClick={() => this.handleSubmit(this.state.text)} />
+        <NavBar />
+        <TextInput text={this.state.text} onSubmit={this.handleSubmit} />
         <TextOutput text={this.state.text} />
       </div>
     );

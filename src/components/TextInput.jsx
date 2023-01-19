@@ -1,5 +1,4 @@
 import "bootstrap/dist/css/bootstrap.min.css";
-import SubmitButton from "./SubmitButton";
 
 import React, { Component } from "react";
 
@@ -31,7 +30,7 @@ class TextInput extends Component {
             onChange={this.handleChange}
           />
         </div>
-        <SubmitButton onClick={this.handleSubmit} />
+        <button>Summarize</button>
       </form>
     );
   }
