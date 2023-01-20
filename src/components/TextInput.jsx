@@ -3,10 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import React, { Component } from "react";
 
 class TextInput extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { text: "" };
-  }
+  state = { text: "" };
 
   handleSubmit = (event) => {
     event.preventDefault();

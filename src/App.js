@@ -5,10 +5,7 @@ import TextOutput from "./components/TextOutput";
 import "./App.css";
 
 class App extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { text: "" };
-  }
+  state = { text: "" };
 
   handleSubmit = (inputText) => {
     this.setState({ text: inputText });
@@ -18,7 +15,7 @@ class App extends Component {
     return (
       <div>
         <NavBar />
-        <TextInput text={this.state.text} onSubmit={this.handleSubmit} />
+        <TextInput onSubmit={this.handleSubmit} />
         <TextOutput text={this.state.text} />
       </div>
     );
