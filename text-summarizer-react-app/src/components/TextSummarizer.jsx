@@ -20,7 +20,7 @@ function TextSummarizer() {
     })
       .then((res) => res.json())
       .then((data) => {
-        setTextOutput(data.members[0]);
+        setTextOutput(data.summary[0]);
         console.log(data);
         setIsLoading(false);
       });
@@ -49,7 +49,6 @@ function TextSummarizer() {
         id="textOutput"
         rows="5"
         value={textOutput}
-        onChange={handleChange}
       />
     </div>
   );
