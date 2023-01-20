@@ -31,7 +31,9 @@ function TextSummarizer() {
 
   return (
     <div className="form-group">
-      <label htmlFor="textInput">Enter Paragraph</label>
+      <label className="large-text" htmlFor="textInput">
+        Enter Paragraph
+      </label>
       <textarea
         className="form-control"
         id="textInput"
@@ -44,7 +46,9 @@ function TextSummarizer() {
       {isLoading && <Spinner animation="border" variant="primary" />}
       <br />
       <br />
-      <label htmlFor="textOutput">Summary</label>
+      <label className="large-text" htmlFor="textOutput">
+        Summary
+      </label>
       <textarea
         className="form-control"
         id="textOutput"
