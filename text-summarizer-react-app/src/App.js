@@ -1,5 +1,6 @@
 import NavBar from "./components/NavBar";
 import TextSummarizer from "./components/TextSummarizer";
+import React from "react";
 import "./App.css";
 
 function App() {
