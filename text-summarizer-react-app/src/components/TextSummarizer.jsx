@@ -3,14 +3,17 @@ import React, { useState } from "react";
 import { Spinner } from "react-bootstrap";
 
 function TextSummarizer() {
+  // Declare state variables
   const [textInput, setTextInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  // Handle changes in the text input
   function handleChange(event) {
     setTextInput(event.target.value);
   }
 
+  // Handle button click and send request to the server
   function handleClick() {
     setIsLoading(true);
     fetch("/summarize", {
@@ -21,17 +24,14 @@ function TextSummarizer() {
       .then((res) => res.json())
       .then((data) => {
         setTextOutput(data.summary[0]);
-        console.log(data);
         setIsLoading(false);
-      });
+      })
+      .catch((error) => console.log(error)); // catch any errors
   }
 
   return (
     <div className="form-group">
-      <label className="large-text" htmlFor="textInput">
-        Enter Paragraph
-      </label>
-      <br />
+      <label htmlFor="textInput">Enter Paragraph</label>
       <textarea
         className="form-control"
         id="textInput"
@@ -44,11 +44,13 @@ function TextSummarizer() {
       {isLoading && <Spinner animation="border" variant="primary" />}
       <br />
       <br />
+      <label htmlFor="textOutput">Summary</label>
       <textarea
         className="form-control"
         id="textOutput"
         rows="5"
         value={textOutput}
+        readOnly
       />
     </div>
   );
