@@ -76,19 +76,19 @@ def allowed_file(filename: str) -> bool:
     return False
 
 
-def video_to_text(file_name: str) -> str:
+def video_to_text(file) -> str:
     """
     Convert the audio from the video file to text.
     :param file_name: The path of the video file.
     :return: The transcribed text from the video file.
     """
     # convert from mp4 --> wav
-    audio = AudioSegment.from_file(file_name, format="mp4")
-    audio.export(file_name, format="wav")
+    audio = AudioSegment.from_file(file, format="mp4")
+    audio.export(file, format="wav")
 
     # convert from wav --> text
     r = sr.Recognizer()
-    with sr.AudioFile(file_name) as source:
+    with sr.AudioFile(file) as source:
         audio = r.record(source)
     text = r.recognize_google(audio)
-    return(text)
+    return text
