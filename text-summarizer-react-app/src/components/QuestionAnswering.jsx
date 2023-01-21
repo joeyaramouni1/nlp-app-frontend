@@ -26,14 +26,14 @@ function QuestionAnswering() {
     fetch("/answer", {
       method: "POST",
       body: JSON.stringify({
-        textInput: textInput,
-        questionInput: questionInput,
+        text_input: textInput,
+        question_input: questionInput,
       }),
       headers: { "Content-Type": "application/json" },
     })
       .then((res) => res.json())
       .then((data) => {
-        setTextOutput(data.answer[0]);
+        setTextOutput(data.answer);
         console.log(data);
         setIsLoading(false);
       });

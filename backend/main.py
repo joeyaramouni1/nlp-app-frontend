@@ -1,6 +1,6 @@
-from website import create_app
+from fastapi import FastAPI
 
-app = create_app()
+from website.routers import routers
 
-if __name__ == "__main__":
-    app.run(debug=True)
+app = FastAPI()
+app.include_router(routers.router)
