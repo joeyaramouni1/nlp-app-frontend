@@ -23,7 +23,7 @@ function TextSummarizer() {
     })
       .then((res) => res.json())
       .then((data) => {
-        setTextOutput(data.summary[0]);
+        setTextOutput(data.summary);
         setIsLoading(false);
       })
       .catch((error) => console.log(error)); // catch any errors

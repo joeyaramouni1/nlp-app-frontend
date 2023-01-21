@@ -1,22 +1,23 @@
 from fastapi import APIRouter, UploadFile
 
 from website.nlp import allowed_file, q_and_a, summarization, video_to_text
-from website.request import Answer, Summarize
+from website.request import AnswerRequest, SummarizeRequest
+from website.response import AnswerResponse, SummarizeResponse, ConvertResponse
 
 router = APIRouter()
 
 
 @router.post("/summarize")
-def summarize(request: Summarize):
+def summarize(request: SummarizeRequest):
     input_text = request.input
     summary = summarization(input_text)
-    return {"summary": [summary]}
+    return SummarizeResponse(summary=summary)
 
 
 @router.post("/answer")
-def answer(request: Answer):
+def answer(request: AnswerRequest):
     answer = q_and_a(request.text_input, request.question_input)
-    return {"answer": [answer]}
+    return AnswerResponse(answer=answer)
 
 
 # TODO should we use async?
@@ -27,5 +28,5 @@ def convert(file: UploadFile):
         return {"error": "No file part in the request"}
     if not allowed_file(file.filename):
         return {"error": "Invalid file type"}
-    text = video_to_text(file.file)
-    return {"text": [text]}
+    convert = video_to_text(file.file)
+    return ConvertResponse(convert=convert)

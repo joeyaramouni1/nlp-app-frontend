@@ -33,7 +33,7 @@ function QuestionAnswering() {
     })
       .then((res) => res.json())
       .then((data) => {
-        setTextOutput(data.answer[0]);
+        setTextOutput(data.answer);
         console.log(data);
         setIsLoading(false);
       });

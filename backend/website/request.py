@@ -1,10 +1,10 @@
 from pydantic import BaseModel
 
 
-class Summarize(BaseModel):
+class SummarizeRequest(BaseModel):
     input: str
 
 
-class Answer(BaseModel):
+class AnswerRequest(BaseModel):
     text_input: str
     question_input: str

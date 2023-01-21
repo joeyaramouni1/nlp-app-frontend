@@ -20,7 +20,7 @@ function VideoUploader() {
         body: data,
       });
       const json = await res.json();
-      setTextOutput(json.text[0]);
+      setTextOutput(json.convert);
     } catch (error) {
       console.error(error);
     }
