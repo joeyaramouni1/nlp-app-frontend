@@ -41,6 +41,11 @@ export default function NavBar() {
               Video Player
             </Link>
           </li>
+          <li className="nav-item">
+            <Link className="nav-link" to="/upload">
+              Video Analysis
+            </Link>
+          </li>
         </ul>
       </div>
     </nav>

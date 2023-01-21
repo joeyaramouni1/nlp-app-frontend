@@ -25,3 +25,6 @@ yarn-error.log*
 
 # cache
 __pycache__/
+
+# video
+backend/website/videos

@@ -1,10 +1,16 @@
-from flask import flash
 from summarizer import TransformerSummarizer
 from transformers import pipeline
+import speech_recognition as sr
+from pydub import AudioSegment
+import os
+from werkzeug.utils import secure_filename
+import re
+
 
 MIN_LENGTH = 15
 LENGTH_CONTEXT_THRESHOLD = 1e6
 LENGTH_QUESTION_THRESHOLD = 1e2
+ALLOWED_EXTENSIONS = {'mp4'}
 
 
 def summarization(text: str) -> str:
@@ -56,5 +62,33 @@ def q_and_a(context: str, question: str) -> str:
 
     question_answering = pipeline("question-answering", model="distilbert-base-cased-distilled-squad")
     return question_answering(context=context, question=question)["answer"]
-    
-    
+
+
+def allowed_file(filename: str) -> bool:
+    """
+    Check if the uploaded file is of a valid format.
+    :param filename: The name of the file being uploaded.
+    :return: True if the file is of a valid format, False otherwise.
+    """
+    match = re.search(r'\.([a-zA-Z0-9]+)$', filename)
+    if match and match.group(1).lower() in ALLOWED_EXTENSIONS:
+        return True
+    return False
+
+
+def video_to_text(file_name: str) -> str:
+    """
+    Convert the audio from the video file to text.
+    :param file_name: The path of the video file.
+    :return: The transcribed text from the video file.
+    """
+    # convert from mp4 --> wav
+    audio = AudioSegment.from_file(file_name, format="mp4")
+    audio.export(file_name, format="wav")
+
+    # convert from wav --> text
+    r = sr.Recognizer()
+    with sr.AudioFile(file_name) as source:
+        audio = r.record(source)
+    text = r.recognize_google(audio)
+    return(text)
