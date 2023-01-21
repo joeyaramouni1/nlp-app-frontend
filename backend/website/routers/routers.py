@@ -15,7 +15,7 @@ def summarize(request: Summarize):
 
 @router.post("/answer")
 def answer(request: Answer):
-    answer = q_and_a(request.textInput, request.questionInput)
+    answer = q_and_a(request.text_input, request.question_input)
     return {"answer": [answer]}
 
 

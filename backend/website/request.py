@@ -6,5 +6,5 @@ class Summarize(BaseModel):
 
 
 class Answer(BaseModel):
-    textInput: str
-    questionInput: str
+    text_input: str
+    question_input: str
