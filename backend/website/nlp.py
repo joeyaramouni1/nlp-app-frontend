@@ -1,16 +1,14 @@
-from summarizer import TransformerSummarizer
-from transformers import pipeline
-import speech_recognition as sr
-from pydub import AudioSegment
-import os
-from werkzeug.utils import secure_filename
 import re
 
+import speech_recognition as sr
+from pydub import AudioSegment
+from summarizer import TransformerSummarizer
+from transformers import pipeline
 
 MIN_LENGTH = 15
 LENGTH_CONTEXT_THRESHOLD = 1e6
 LENGTH_QUESTION_THRESHOLD = 1e2
-ALLOWED_EXTENSIONS = {'mp4'}
+ALLOWED_EXTENSIONS = {"mp4"}
 
 
 def summarization(text: str) -> str:
@@ -70,7 +68,7 @@ def allowed_file(filename: str) -> bool:
     :param filename: The name of the file being uploaded.
     :return: True if the file is of a valid format, False otherwise.
     """
-    match = re.search(r'\.([a-zA-Z0-9]+)$', filename)
+    match = re.search(r"\.([a-zA-Z0-9]+)$", filename)
     if match and match.group(1).lower() in ALLOWED_EXTENSIONS:
         return True
     return False

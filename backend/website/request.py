@@ -8,6 +8,3 @@ class Summarize(BaseModel):
 class Answer(BaseModel):
     textInput: str
     questionInput: str
-
-
-

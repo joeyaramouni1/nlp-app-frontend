@@ -1,11 +1,10 @@
 from fastapi import APIRouter, UploadFile
 
-from website.request import Summarize, Answer
-
-from website.nlp import summarization, q_and_a, video_to_text, allowed_file
+from website.nlp import allowed_file, q_and_a, summarization, video_to_text
+from website.request import Answer, Summarize
 
 router = APIRouter()
- 
+
 
 @router.post("/summarize")
 def summarize(request: Summarize):
@@ -30,7 +29,3 @@ def convert(file: UploadFile):
         return {"error": "Invalid file type"}
     text = video_to_text(file.file)
     return {"text": [text]}
-
-
-
-    
