@@ -77,7 +77,7 @@ def allowed_file(filename: str) -> bool:
 def video_to_text(file) -> str:
     """
     Convert the audio from the video file to text.
-    :param file_name: The path of the video file.
+    :param file: The video file.
     :return: The transcribed text from the video file.
     """
     # convert from mp4 --> wav
