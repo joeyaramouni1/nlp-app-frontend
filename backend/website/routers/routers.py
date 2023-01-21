@@ -19,7 +19,7 @@ def answer(request: Answer):
     return {"answer": [answer]}
 
 
-# TODO should we use asynch?s
+# TODO should we use async?
 @router.post("/upload")
 def convert(file: UploadFile):
     # check if the post request has the file part
