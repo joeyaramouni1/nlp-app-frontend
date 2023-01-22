@@ -21,6 +21,7 @@ def answer(request: AnswerRequest):
 
 
 # TODO should we use async?
+# TODO use Pydantic to check the file type
 @router.post("/upload")
 def convert(file: UploadFile):
     # check if the post request has the file part
