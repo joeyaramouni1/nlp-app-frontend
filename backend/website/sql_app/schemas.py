@@ -1,6 +1,9 @@
 from typing import Union
 
-from pydantic import BaseModel
+from pydantic import BaseModel, validator, EmailStr
+import re
+
+
 
 
 class ItemBase(BaseModel):
@@ -21,11 +24,25 @@ class Item(ItemBase):
 
 
 class UserBase(BaseModel):
-    email: str
+    email: EmailStr
 
 
 class UserCreate(UserBase):
     password: str
+    confirm_password: str
+
+    @validator("password")
+    def validate_password_complexity(cls, value, values):
+        pattern = re.compile(r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$')
+        if not pattern.match(value):
+            raise ValueError('Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character')
+        return value
+
+    @validator('password')
+    def validate_passwords_match(cls, value, values):
+        if 'confirm_password' in values and value != values['confirm_password']:
+            raise ValueError('Passwords do not match')
+        return value
 
 
 class User(UserBase):
