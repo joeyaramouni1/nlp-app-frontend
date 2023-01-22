@@ -14,10 +14,10 @@ MIN_LENGTH = 15
 LENGTH_CONTEXT_THRESHOLD = 1e6
 LENGTH_QUESTION_THRESHOLD = 1e2
 # video to text conversion
-ALLOWED_EXTENSION = "mp4"
 CHUNK_LENGTH_MS = 50_000
 SILENT_LENGTH_MS = 10
-WAV_FILE_NAME = "audio.wav"
+ALLOWED_EXTENSION = "mp4"
+WAV_FILE_PATH = f"website/audio_file/audio.{ALLOWED_EXTENSION}"
 
 
 def summarization(text: str) -> str:
@@ -86,10 +86,10 @@ def allowed_file(filename: str) -> bool:
 def video_to_text_whisper(file) -> str:
     # convert from mp4 --> wav
     audio = AudioSegment.from_file(file, format="mp4")
-    audio.export(WAV_FILE_NAME, format="wav")
-
+    audio.export(WAV_FILE_PATH, format="mp4")
     model = whisper.load_model("base")
-    result = model.transcribe("audio.wav", fp16=False)
+    # TODO read the audio file without having to save it locally
+    result = model.transcribe(WAV_FILE_PATH, fp16=False)
 
     return result["text"]
 
@@ -97,11 +97,11 @@ def video_to_text_whisper(file) -> str:
 def video_to_text_sr(file) -> str:
     # convert from mp4 --> wav
     audio = AudioSegment.from_file(file, format="mp4")
-    audio.export(WAV_FILE_NAME, format="wav")
+    audio.export(WAV_FILE_PATH, format="wav")
 
     # convert from wav --> text
     r = sr.Recognizer()
-    with sr.AudioFile(WAV_FILE_NAME) as source:
+    with sr.AudioFile(WAV_FILE_PATH) as source:
         audio = r.record(source)
     text = r.recognize_google(audio)
     return text
@@ -110,9 +110,9 @@ def video_to_text_sr(file) -> str:
 def video_to_text_sr_chunks(file):
     # convert mp4 to wav
     audio = AudioSegment.from_file(file, format=ALLOWED_EXTENSION)
-    audio.export(WAV_FILE_NAME, format="wav")
+    audio.export(WAV_FILE_PATH, format="wav")
 
-    audio = AudioSegment.from_wav(WAV_FILE_NAME)
+    audio = AudioSegment.from_wav(WAV_FILE_PATH)
     text = ""
     chunks = make_chunks(audio, chunk_length=CHUNK_LENGTH_MS)
     try:
@@ -145,5 +145,4 @@ def video_to_text_sr_chunks(file):
             print("Could not request results. check your internet connection")
         i += 1
     os.chdir("..")
-    print(text)
     return text
