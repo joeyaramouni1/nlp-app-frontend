@@ -1,8 +1,8 @@
 from fastapi import APIRouter, UploadFile
 
-from website.nlp import allowed_file, q_and_a, summarization, video_to_text
+from website.nlp import allowed_file, q_and_a, summarization, video_to_text_whisper
 from website.request import AnswerRequest, SummarizeRequest
-from website.response import AnswerResponse, SummarizeResponse, ConvertResponse
+from website.response import AnswerResponse, ConvertResponse, SummarizeResponse
 
 router = APIRouter()
 
@@ -28,5 +28,5 @@ def convert(file: UploadFile):
         return {"error": "No file part in the request"}
     if not allowed_file(file.filename):
         return {"error": "Invalid file type"}
-    convert = video_to_text(file.file)
+    convert = video_to_text_whisper(file.file)
     return ConvertResponse(convert=convert)
