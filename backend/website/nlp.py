@@ -1,11 +1,12 @@
+import os
 import re
+
 import speech_recognition as sr
+import whisper
 from pydub import AudioSegment
+from pydub.utils import make_chunks
 from summarizer import TransformerSummarizer
 from transformers import pipeline
-from pydub.utils import make_chunks
-import os
-import whisper
 
 # summarization
 MIN_LENGTH = 15
@@ -115,19 +116,19 @@ def video_to_text_sr_chunks(file):
     text = ""
     chunks = make_chunks(audio, chunk_length=CHUNK_LENGTH_MS)
     try:
-        os.mkdir('audio_chunks')
-    except(FileExistsError):
+        os.mkdir("audio_chunks")
+    except (FileExistsError):
         pass
-    os.chdir('audio_chunks')
+    os.chdir("audio_chunks")
 
     i = 0
     for chunk in chunks:
-        chunk_silent = AudioSegment.silent(duration = SILENT_LENGTH_MS)
+        chunk_silent = AudioSegment.silent(duration=SILENT_LENGTH_MS)
         audio_chunk = chunk_silent + chunk + chunk_silent
         print("saving chunk{0}.wav".format(i))
-        audio_chunk.export("./chunk{0}.wav".format(i), bitrate ='192k', format ="wav")
-        filename = 'chunk' + str(i) + '.wav'
-        print("Processing chunk "+str(i))
+        audio_chunk.export("./chunk{0}.wav".format(i), bitrate="192k", format="wav")
+        filename = "chunk" + str(i) + ".wav"
+        print("Processing chunk " + str(i))
         file = filename
         r = sr.Recognizer()
         with sr.AudioFile(file) as source:
@@ -140,9 +141,9 @@ def video_to_text_sr_chunks(file):
             text += rec + "."
         except sr.UnknownValueError:
             print("Could not understand audio")
-        except sr.RequestError as e:
+        except sr.RequestError:
             print("Could not request results. check your internet connection")
         i += 1
-    os.chdir('..')
+    os.chdir("..")
     print(text)
     return text
