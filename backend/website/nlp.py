@@ -100,8 +100,8 @@ def video_to_text_whisper(file) -> str:
 
         return result["text"]
     except Exception as e:
-        print(f'An error occurred: {e}')
-        return ''
+        print(f"An error occurred: {e}")
+        return ""
 
 
 def video_to_text_sr(file) -> str:
