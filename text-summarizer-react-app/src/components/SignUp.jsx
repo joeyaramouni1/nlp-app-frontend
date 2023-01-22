@@ -33,6 +33,7 @@ const Signup = () => {
         body: JSON.stringify({
           email: formData.email,
           password: formData.password,
+          confirm_password: formData.confirmPassword,
         }),
         headers: { "Content-Type": "application/json" },
       })
