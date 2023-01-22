@@ -17,7 +17,8 @@ LENGTH_QUESTION_THRESHOLD = 1e2
 CHUNK_LENGTH_MS = 50_000
 SILENT_LENGTH_MS = 10
 ALLOWED_EXTENSION = "mp4"
-AUDIO_FILE_PATH = f"website/audio_file/audio.{ALLOWED_EXTENSION}"
+CONVERTED_EXTENSION = "mp4"
+CONVERTED_FILE_PATH = f"website/audio_file/audio.{CONVERTED_EXTENSION}"
 
 
 def summarization(text: str) -> str:
@@ -92,11 +93,11 @@ def video_to_text_whisper(file) -> str:
     try:
         # convert from mp4 --> wav
         audio = AudioSegment.from_file(file, format=ALLOWED_EXTENSION)
-        audio.export(AUDIO_FILE_PATH, format="mp4")
+        audio.export(CONVERTED_FILE_PATH, format=CONVERTED_EXTENSION)
         model = whisper.load_model("base")
-        result = model.transcribe(AUDIO_FILE_PATH, fp16=False)
+        result = model.transcribe(CONVERTED_FILE_PATH, fp16=False)
         # Delete the temporary wav file
-        os.remove(AUDIO_FILE_PATH)
+        os.remove(CONVERTED_FILE_PATH)
 
         return result["text"]
     except Exception as e:
@@ -107,11 +108,11 @@ def video_to_text_whisper(file) -> str:
 def video_to_text_sr(file) -> str:
     # convert from mp4 --> wav
     audio = AudioSegment.from_file(file, format="mp4")
-    audio.export(AUDIO_FILE_PATH, format="wav")
+    audio.export(CONVERTED_FILE_PATH, format="wav")
 
     # convert from wav --> text
     r = sr.Recognizer()
-    with sr.AudioFile(AUDIO_FILE_PATH) as source:
+    with sr.AudioFile(CONVERTED_FILE_PATH) as source:
         audio = r.record(source)
     text = r.recognize_google(audio)
     return text
@@ -120,9 +121,9 @@ def video_to_text_sr(file) -> str:
 def video_to_text_sr_chunks(file):
     # convert mp4 to wav
     audio = AudioSegment.from_file(file, format=ALLOWED_EXTENSION)
-    audio.export(AUDIO_FILE_PATH, format="wav")
+    audio.export(CONVERTED_FILE_PATH, format="wav")
 
-    audio = AudioSegment.from_wav(AUDIO_FILE_PATH)
+    audio = AudioSegment.from_wav(CONVERTED_FILE_PATH)
     text = ""
     chunks = make_chunks(audio, chunk_length=CHUNK_LENGTH_MS)
     try:
