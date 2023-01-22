@@ -28,16 +28,24 @@ function VideoUploader() {
   }
 
   return (
-    <div>
+    <div className="form-group">
+      <br />
+      <br />
       <input type="file" onChange={handleFileChange} />
       <button onClick={handleUpload}>Upload</button>
       {isLoading && <div>Loading...</div>}
-      {textOutput && (
-        <div>
-          <h3>Text Output:</h3>
-          <p>{textOutput}</p>
-        </div>
-      )}
+      <br />
+      <br />
+      <label className="large-text" htmlFor="textOutput">
+        Text Output
+      </label>
+      <textarea
+        className="form-control"
+        id="textOutput"
+        rows="20"
+        value={textOutput}
+        readOnly
+      />
     </div>
   );
 }
