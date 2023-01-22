@@ -17,7 +17,7 @@ LENGTH_QUESTION_THRESHOLD = 1e2
 CHUNK_LENGTH_MS = 50_000
 SILENT_LENGTH_MS = 10
 ALLOWED_EXTENSION = "mp4"
-WAV_FILE_PATH = f"website/audio_file/audio.{ALLOWED_EXTENSION}"
+AUDIO_FILE_PATH = f"website/audio_file/audio.{ALLOWED_EXTENSION}"
 
 
 def summarization(text: str) -> str:
@@ -84,24 +84,34 @@ def allowed_file(filename: str) -> bool:
 
 
 def video_to_text_whisper(file) -> str:
-    # convert from mp4 --> wav
-    audio = AudioSegment.from_file(file, format="mp4")
-    audio.export(WAV_FILE_PATH, format="mp4")
-    model = whisper.load_model("base")
-    # TODO read the audio file without having to save it locally
-    result = model.transcribe(WAV_FILE_PATH, fp16=False)
+    """
+    Convert the audio from the video file to text using the whisper library.
+    :param file: The video file.
+    :return: The transcribed text from the video file.
+    """
+    try:
+        # convert from mp4 --> wav
+        audio = AudioSegment.from_file(file, format=ALLOWED_EXTENSION)
+        audio.export(AUDIO_FILE_PATH, format="mp4")
+        model = whisper.load_model("base")
+        result = model.transcribe(AUDIO_FILE_PATH, fp16=False)
+        # Delete the temporary wav file
+        os.remove(AUDIO_FILE_PATH)
 
-    return result["text"]
+        return result["text"]
+    except Exception as e:
+        print(f'An error occurred: {e}')
+        return ''
 
 
 def video_to_text_sr(file) -> str:
     # convert from mp4 --> wav
     audio = AudioSegment.from_file(file, format="mp4")
-    audio.export(WAV_FILE_PATH, format="wav")
+    audio.export(AUDIO_FILE_PATH, format="wav")
 
     # convert from wav --> text
     r = sr.Recognizer()
-    with sr.AudioFile(WAV_FILE_PATH) as source:
+    with sr.AudioFile(AUDIO_FILE_PATH) as source:
         audio = r.record(source)
     text = r.recognize_google(audio)
     return text
@@ -110,9 +120,9 @@ def video_to_text_sr(file) -> str:
 def video_to_text_sr_chunks(file):
     # convert mp4 to wav
     audio = AudioSegment.from_file(file, format=ALLOWED_EXTENSION)
-    audio.export(WAV_FILE_PATH, format="wav")
+    audio.export(AUDIO_FILE_PATH, format="wav")
 
-    audio = AudioSegment.from_wav(WAV_FILE_PATH)
+    audio = AudioSegment.from_wav(AUDIO_FILE_PATH)
     text = ""
     chunks = make_chunks(audio, chunk_length=CHUNK_LENGTH_MS)
     try:
