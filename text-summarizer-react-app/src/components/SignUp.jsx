@@ -3,10 +3,8 @@ import { Form, FormGroup, Label, Input, Button } from "reactstrap";
 
 const Signup = () => {
   const [formData, setFormData] = useState({
-    username: "",
     email: "",
     password: "",
-    confirmPassword: "",
   });
 
   const handleChange = (e) => {
@@ -20,8 +18,6 @@ const Signup = () => {
     e.preventDefault();
     if (!validateEmail(formData.email)) {
       alert("Please enter a valid email address");
-    } else if (formData.password !== formData.confirmPassword) {
-      alert("Password and Confirm Password must match!");
     } else if (!isStrongPassword(formData.password)) {
       alert(
         "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
@@ -29,6 +25,16 @@ const Signup = () => {
     } else {
       // Call your API to handle the signup here
       console.log(formData);
+      fetch("/users/", {
+        method: "POST",
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password,
+        }),
+        headers: { "Content-Type": "application/json" },
+      })
+        .then((res) => res.json())
+        .catch((error) => console.log(error)); // catch any errors
     }
   };
   const validateEmail = (email) => {
@@ -63,16 +69,6 @@ const Signup = () => {
             name="password"
             id="password"
             placeholder="Enter your password"
-            onChange={handleChange}
-          />
-        </FormGroup>
-        <FormGroup>
-          <Label for="confirmPassword">Confirm Password</Label>
-          <Input
-            type="password"
-            name="confirmPassword"
-            id="confirmPassword"
-            placeholder="Enter your password again"
             onChange={handleChange}
           />
         </FormGroup>

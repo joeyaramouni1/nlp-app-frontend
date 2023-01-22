@@ -15,7 +15,7 @@ function App() {
       <NavBar />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/signup" element={<SignUp />} />
+        <Route path="/users" element={<SignUp />} />
         <Route path="/summarize" element={<TextSummarizer />} />
         <Route path="/answer" element={<QuestionAnswering />} />
         <Route path="/watch" element={<VideoPlayer />} />
