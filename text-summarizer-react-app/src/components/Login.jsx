@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { Form, FormGroup, Label, Input, Button } from "reactstrap";
+import { useNavigate } from "react-router-dom";
 
-const Login = ({ setLoggedIn }) => {
+const Login = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -33,8 +35,8 @@ const Login = ({ setLoggedIn }) => {
         .then((res) => {
           console.log(res.status);
           if (res.status === "success") {
-            setLoggedIn(true);
-            console.log("User login successfully");
+            localStorage.setItem("loggedIn", true);
+            navigate("/");
           }
         })
         .catch((error) => console.log(error)); // catch any errors

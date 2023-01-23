@@ -1,8 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { useNavigate } from "react-router-dom";
 
 export default function NavBar() {
+  const navigate = useNavigate();
+  const [loggedIn, setLoggedIn] = useState(localStorage.getItem("loggedIn"));
+
+  const handleLogout = () => {
+    localStorage.removeItem("loggedIn");
+    setLoggedIn(false);
+    navigate("/");
+  };
+
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-light">
       <Link className="navbar-brand" to="/">
@@ -21,42 +31,59 @@ export default function NavBar() {
       </button>
       <div className="collapse navbar-collapse" id="navbarNav">
         <ul className="navbar-nav">
-          <li className="nav-item">
-            <Link className="nav-link" to="/login">
-              Login
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link" to="/users">
-              Sign Up
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link" to="/">
-              Home
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link" to="/summarize">
-              Summarization
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link" to="/answer">
-              Question Answering
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link" to="/watch">
-              Video Player
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link" to="/upload">
-              Video Analysis
-            </Link>
-          </li>
+          {!loggedIn && (
+            <>
+              <li className="nav-item">
+                <Link className="nav-link" to="/login">
+                  Login
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/users">
+                  Sign Up
+                </Link>
+              </li>
+            </>
+          )}
+          {loggedIn && (
+            <>
+              <li className="nav-item">
+                <Link className="nav-link" to="/">
+                  Home
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/summarize">
+                  Summarization
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/answer">
+                  Question Answering
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/watch">
+                  Video Player
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/upload">
+                  Video Analysis
+                </Link>
+              </li>
+            </>
+          )}
         </ul>
+        {loggedIn && (
+          <ul className="navbar-nav ml-auto">
+            <li className="nav-item">
+              <button className="btn btn-danger" onClick={handleLogout}>
+                Logout
+              </button>
+            </li>
+          </ul>
+        )}
       </div>
     </nav>
   );
