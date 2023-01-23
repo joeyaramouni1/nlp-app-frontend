@@ -43,7 +43,12 @@ class UserCreate(UserBase):
         if 'confirm_password' in values and value != values['confirm_password']:
             raise ValueError('Passwords do not match')
         return value
+        
 
+class UserLogin(UserBase):
+    email: str
+    password: str
+    
 
 class User(UserBase):
     id: int

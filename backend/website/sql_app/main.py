@@ -1,5 +1,6 @@
-from fastapi import Depends, FastAPI, HTTPException, APIRouter
+from fastapi import Depends, HTTPException, APIRouter
 from sqlalchemy.orm import Session
+from passlib.hash import pbkdf2_sha256
 
 from . import crud, models, schemas
 from .database import SessionLocal, engine
@@ -39,6 +40,16 @@ def read_user(user_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="User not found")
     return db_user
 
+
+@auth.post("/users/login/")
+def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
+    db_user = crud.get_user_by_email(db, email=user_login.email)
+    if db_user is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    elif not pbkdf2_sha256.verify(user_login.password, db_user.hashed_password):
+        raise HTTPException(status_code=404, detail="Password is incorrect")
+    return {"status": "success"}
+    
 
 @auth.post("/users/{user_id}/items/", response_model=schemas.Item)
 def create_item_for_user(
