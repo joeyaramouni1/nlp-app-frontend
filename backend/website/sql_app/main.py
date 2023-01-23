@@ -1,9 +1,13 @@
 from fastapi import Depends, HTTPException, APIRouter
 from sqlalchemy.orm import Session
 from passlib.hash import pbkdf2_sha256
+import jwt
 
 from . import crud, models, schemas
 from .database import SessionLocal, engine
+
+# TODO store in env variable
+SECRET = "secretkey"
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -48,7 +52,9 @@ def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="User not found")
     elif not pbkdf2_sha256.verify(user_login.password, db_user.hashed_password):
         raise HTTPException(status_code=404, detail="Password is incorrect")
-    return {"status": "success"}
+    # Create a JWT token
+    token = jwt.encode({"username": db_user.email}, SECRET, algorithm="HS256")
+    return {"status": "success", "token": token}
     
 
 @auth.post("/users/{user_id}/items/", response_model=schemas.Item)

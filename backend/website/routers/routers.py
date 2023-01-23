@@ -1,17 +1,27 @@
-from fastapi import APIRouter, UploadFile
+from fastapi import APIRouter, UploadFile, HTTPException, Header
 
 from website.nlp import allowed_file, q_and_a, summarization, video_to_text_whisper
 from website.request import AnswerRequest, SummarizeRequest
 from website.response import AnswerResponse, ConvertResponse, SummarizeResponse
+import jwt
 
 router = APIRouter()
 
+SECRET = "secretkey"
+
 
 @router.post("/summarize")
-def summarize(request: SummarizeRequest):
-    input_text = request.input
-    summary = summarization(input_text)
-    return SummarizeResponse(summary=summary)
+def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
+    print(Authorization)
+    try:
+        # TODO update below to
+        # Verify the token
+        jwt.decode(Authorization, SECRET, algorithms=["HS256"])
+        input_text = request.input
+        summary = summarization(input_text)
+        return SummarizeResponse(summary=summary)
+    except (jwt.DecodeError, jwt.ExpiredSignatureError):
+        raise HTTPException(status_code=401, detail="Invalid token")
 
 
 @router.post("/answer")
