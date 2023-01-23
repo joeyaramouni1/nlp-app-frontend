@@ -8,6 +8,7 @@ const Login = () => {
     email: "",
     password: "",
   });
+  const [error, setError] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -38,6 +39,8 @@ const Login = () => {
             console.log("logged in with token: ", res.token);
             localStorage.setItem("token", res.token);
             navigate("/");
+          } else {
+            setError(true);
           }
         })
         .catch((error) => console.log(error)); // catch any errors
@@ -74,6 +77,7 @@ const Login = () => {
             onChange={handleChange}
           />
         </FormGroup>
+        {error && <p className="error">Wrong email or password</p>}
         <Button color="primary">Login</Button>
       </Form>
     </div>
