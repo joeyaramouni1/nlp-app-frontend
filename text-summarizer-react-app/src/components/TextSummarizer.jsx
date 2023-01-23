@@ -1,12 +1,15 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 
 function TextSummarizer() {
   // Declare state variables
   const [textInput, setTextInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const navigate = useNavigate();
 
   // Handle changes in the text input
   function handleChange(event) {

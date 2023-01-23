@@ -7,9 +7,10 @@ import HomePage from "./components/HomePage";
 import SignUp from "./components/SignUp";
 import Login from "./components/Login";
 import React from "react";
-import { Routes, Route, BrowserRouter, Router } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import { useState } from "react";
+import withAuth from "./withAuth.js";
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(
@@ -21,6 +22,11 @@ function App() {
     setLoggedIn(false);
   };
 
+  const ProtectedTextSummarizer = withAuth(TextSummarizer);
+  const ProtectedQuestionAnswering = withAuth(QuestionAnswering);
+  const ProtectedVideoPlayer = withAuth(VideoPlayer);
+  const ProtectedVideoUpload = withAuth(VideoUpload);
+
   return (
     <div>
       <NavBar logout={logout} />
@@ -28,10 +34,10 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/users" element={<SignUp />} />
-        {loggedIn && <Route path="/summarize" element={<TextSummarizer />} />}
-        {loggedIn && <Route path="/answer" element={<QuestionAnswering />} />}
-        {loggedIn && <Route path="/watch" element={<VideoPlayer />} />}
-        {loggedIn && <Route path="/upload" element={<VideoUpload />} />}
+        <Route path="/summarize" element={<ProtectedTextSummarizer />} />
+        <Route path="/answer" element={<ProtectedQuestionAnswering />} />
+        <Route path="/watch" element={<ProtectedVideoPlayer />} />
+        <Route path="/upload" element={<ProtectedVideoUpload />} />
       </Routes>
     </div>
   );
