@@ -78,7 +78,7 @@ export default function NavBar() {
         {loggedIn && (
           <ul className="navbar-nav ml-auto">
             <li className="nav-item">
-              <button className="btn btn-danger" onClick={handleLogout}>
+              <button className="btn btn-primary" onClick={handleLogout}>
                 Logout
               </button>
             </li>
