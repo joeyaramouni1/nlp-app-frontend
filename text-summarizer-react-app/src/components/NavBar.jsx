@@ -5,11 +5,12 @@ import { useNavigate } from "react-router-dom";
 
 export default function NavBar() {
   const navigate = useNavigate();
-  const [loggedIn, setLoggedIn] = useState(localStorage.getItem("loggedIn"));
+  const [token, setToken] = useState(localStorage.getItem("token"));
 
   const handleLogout = () => {
-    localStorage.removeItem("loggedIn");
-    setLoggedIn(false);
+    localStorage.removeItem("token");
+    setToken(false);
+    console.log("log out token token: ", token);
     navigate("/");
   };
 
@@ -31,7 +32,7 @@ export default function NavBar() {
       </button>
       <div className="collapse navbar-collapse" id="navbarNav">
         <ul className="navbar-nav">
-          {!loggedIn && (
+          {!token && (
             <>
               <li className="nav-item">
                 <Link className="nav-link" to="/login">
@@ -45,7 +46,7 @@ export default function NavBar() {
               </li>
             </>
           )}
-          {loggedIn && (
+          {token && (
             <>
               <li className="nav-item">
                 <Link className="nav-link" to="/">
@@ -75,7 +76,7 @@ export default function NavBar() {
             </>
           )}
         </ul>
-        {loggedIn && (
+        {token && (
           <ul className="navbar-nav ml-auto">
             <li className="nav-item">
               <button className="btn btn-primary" onClick={handleLogout}>

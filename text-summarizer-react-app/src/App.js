@@ -13,15 +13,6 @@ import { useState } from "react";
 import withAuth from "./withAuth.js";
 
 function App() {
-  const [loggedIn, setLoggedIn] = useState(
-    localStorage.getItem("loggedIn") === "true"
-  );
-
-  const logout = () => {
-    localStorage.removeItem("loggedIn");
-    setLoggedIn(false);
-  };
-
   const ProtectedTextSummarizer = withAuth(TextSummarizer);
   const ProtectedQuestionAnswering = withAuth(QuestionAnswering);
   const ProtectedVideoPlayer = withAuth(VideoPlayer);
@@ -29,7 +20,7 @@ function App() {
 
   return (
     <div>
-      <NavBar logout={logout} />
+      <NavBar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<Login />} />

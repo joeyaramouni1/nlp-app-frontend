@@ -35,7 +35,8 @@ const Login = () => {
         .then((res) => {
           console.log(res.status);
           if (res.status === "success") {
-            localStorage.setItem("loggedIn", true);
+            console.log("logged in with token: ", res.token);
+            localStorage.setItem("token", res.token);
             navigate("/");
           }
         })

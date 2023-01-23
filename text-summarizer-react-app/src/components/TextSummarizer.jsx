@@ -8,6 +8,8 @@ function TextSummarizer() {
   const [textInput, setTextInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const token = localStorage.getItem("token");
+  console.log("text summarizer token: ", token);
 
   const navigate = useNavigate();
 
@@ -22,7 +24,10 @@ function TextSummarizer() {
     fetch("/summarize", {
       method: "POST",
       body: JSON.stringify({ input: textInput }),
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `${token}`,
+      },
     })
       .then((res) => res.json())
       .then((data) => {

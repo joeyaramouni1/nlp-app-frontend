@@ -7,8 +7,8 @@ function withAuth(WrappedComponent) {
 
     useEffect(() => {
       console.log("Use effect hook is being called");
-      console.log(localStorage.getItem("loggedIn"));
-      if (!localStorage.getItem("loggedIn")) {
+      console.log(localStorage.getItem("token"));
+      if (!localStorage.getItem("token")) {
         navigate("/login");
       }
     }, []);
