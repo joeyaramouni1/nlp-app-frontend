@@ -22,6 +22,11 @@ export default function NavBar() {
       <div className="collapse navbar-collapse" id="navbarNav">
         <ul className="navbar-nav">
           <li className="nav-item">
+            <Link className="nav-link" to="/login">
+              Login
+            </Link>
+          </li>
+          <li className="nav-item">
             <Link className="nav-link" to="/users">
               Sign Up
             </Link>
