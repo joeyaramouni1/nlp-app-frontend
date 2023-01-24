@@ -1,9 +1,10 @@
-from fastapi import Depends, HTTPException, APIRouter
-from sqlalchemy.orm import Session
-from passlib.hash import pbkdf2_sha256
-import jwt
-from typing import Union
 from datetime import datetime, timedelta
+from typing import Union
+
+import jwt
+from fastapi import APIRouter, Depends, HTTPException
+from passlib.hash import pbkdf2_sha256
+from sqlalchemy.orm import Session
 
 from . import crud, models, schemas
 from .database import SessionLocal, engine
@@ -52,7 +53,7 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     return {"token": token}
 
 
-@auth.post("/users/login/", status_code = 200, response_model=schemas.TokenData)
+@auth.post("/users/login/", status_code=200, response_model=schemas.TokenData)
 def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user_login.email)
     if db_user is None:
@@ -79,12 +80,10 @@ def read_user(user_id: int, db: Session = Depends(get_db)):
     if db_user is None:
         raise HTTPException(status_code=404, detail="User not found")
     return db_user
-    
+
 
 @auth.post("/users/{user_id}/items/", response_model=schemas.Item)
-def create_item_for_user(
-    user_id: int, item: schemas.ItemCreate, db: Session = Depends(get_db)
-):
+def create_item_for_user(user_id: int, item: schemas.ItemCreate, db: Session = Depends(get_db)):
     return crud.create_user_item(db=db, item=item, user_id=user_id)
 
 

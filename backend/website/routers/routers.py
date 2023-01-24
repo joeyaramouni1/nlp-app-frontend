@@ -1,17 +1,18 @@
 from urllib import response
-from fastapi import APIRouter, UploadFile, HTTPException, Header
 
+import jwt
+from fastapi import APIRouter, Header, HTTPException, UploadFile
+
+from website import response
 from website.nlp import allowed_file, q_and_a, summarization, video_to_text_whisper
 from website.request import AnswerRequest, SummarizeRequest
-from website import response
-import jwt
 
 router = APIRouter()
 
 SECRET = "secretkey"
 
 
-@router.post("/summarize", status_code=200, response_model = response.SummarizeResponse)
+@router.post("/summarize", status_code=200, response_model=response.SummarizeResponse)
 def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
     try:
         jwt.decode(Authorization, SECRET, algorithms=["HS256"])
@@ -26,7 +27,7 @@ def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
         raise HTTPException(status_code=400, detail=f"{e}")
 
 
-@router.post("/answer", status_code=200, response_model = response.AnswerResponse)
+@router.post("/answer", status_code=200, response_model=response.AnswerResponse)
 def answer(request: AnswerRequest, Authorization: str = Header(None)):
     try:
         jwt.decode(Authorization, SECRET, algorithms=["HS256"])
