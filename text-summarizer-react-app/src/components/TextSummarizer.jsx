@@ -49,6 +49,7 @@ function TextSummarizer() {
       })
       .catch((error) => {
         setError(error.message);
+        setIsLoading(false);
       });
   }
 

@@ -7,6 +7,7 @@ function QuestionAnswering() {
   const [questionInput, setQuestionInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   function handleChange(event) {
     switch (event.target.id) {
@@ -23,6 +24,8 @@ function QuestionAnswering() {
 
   function handleClick() {
     setIsLoading(true);
+    setError("");
+    setTextOutput("");
     fetch("/answer", {
       method: "POST",
       body: JSON.stringify({
@@ -31,10 +34,23 @@ function QuestionAnswering() {
       }),
       headers: { "Content-Type": "application/json" },
     })
-      .then((res) => res.json())
-      .then((data) => {
-        setTextOutput(data.answer);
-        console.log(data);
+      .then((res) => {
+        if (res.status == 200) {
+          return res.json().then((res) => {
+            setTextOutput(res.answer);
+            setIsLoading(false);
+          });
+        } else if (res.status == 400) {
+          return res.json().then((res) => {
+            setError(res.detail);
+            setIsLoading(false);
+          });
+        } else {
+          throw new Error("An unknown error occurred");
+        }
+      })
+      .catch((error) => {
+        setError(error.message);
         setIsLoading(false);
       });
   }
@@ -62,6 +78,7 @@ function QuestionAnswering() {
         onChange={handleChange}
       />
       <br />
+      {error && <p className="error"> {error}</p>}
       <button onClick={handleClick}>Answer</button>
       {isLoading && <Spinner animation="border" variant="primary" />}
       <br />

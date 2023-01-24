@@ -26,12 +26,13 @@ def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
         raise HTTPException(status_code=400, detail=f"{e}")
 
 
-
-
-@router.post("/answer")
+@router.post("/answer", status_code=200)
 def answer(request: AnswerRequest):
-    answer = q_and_a(request.text_input, request.question_input)
-    return AnswerResponse(answer=answer)
+    try:
+        answer = q_and_a(request.text_input, request.question_input)
+        return AnswerResponse(answer=answer)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=f"{e}")
 
 
 # TODO should we use async?
