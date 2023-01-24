@@ -64,7 +64,7 @@ def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
         data={"sub": db_user.email},
         expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
     )
-    return {"status": "success", "token": token}
+    return {"token": token}
 
 
 @auth.get("/users/", response_model=list[schemas.User])
