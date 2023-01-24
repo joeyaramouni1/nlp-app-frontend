@@ -8,7 +8,7 @@ const Login = () => {
     email: "",
     password: "",
   });
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData({
@@ -23,7 +23,6 @@ const Login = () => {
       alert("Please enter a valid email address");
     } else {
       // Call your API to handle the login here
-      console.log(formData);
       fetch("/users/login/", {
         method: "POST",
         body: JSON.stringify({
@@ -34,16 +33,13 @@ const Login = () => {
       })
         .then((res) => res.json())
         .then((res) => {
-          console.log(res.status);
           if (res.status === "success") {
-            console.log("logged in with token: ", res.token);
             localStorage.setItem("token", res.token);
             navigate("/");
           } else {
-            setError(true);
+            setError(res.detail);
           }
-        })
-        .catch((error) => console.log(error)); // catch any errors
+        });
     }
   };
 
@@ -77,7 +73,7 @@ const Login = () => {
             onChange={handleChange}
           />
         </FormGroup>
-        {error && <p className="error">Wrong email or password</p>}
+        {error && <p className="error">{error}</p>}
         <Button color="primary">Login</Button>
       </Form>
     </div>

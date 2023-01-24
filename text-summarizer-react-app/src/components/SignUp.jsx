@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Form, FormGroup, Label, Input, Button } from "reactstrap";
+import { useNavigate } from "react-router";
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -15,6 +16,9 @@ const Signup = () => {
     });
   };
 
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validateEmail(formData.email)) {
@@ -27,7 +31,6 @@ const Signup = () => {
       );
     } else {
       // Call your API to handle the signup here
-      console.log(formData);
       fetch("/users/", {
         method: "POST",
         body: JSON.stringify({
@@ -38,7 +41,13 @@ const Signup = () => {
         headers: { "Content-Type": "application/json" },
       })
         .then((res) => res.json())
-        .catch((error) => console.log(error)); // catch any errors
+        .then((res) => {
+          if (res.status == "success") {
+            navigate("/login");
+          } else {
+            setError(res.detail);
+          }
+        });
     }
   };
   const validateEmail = (email) => {
@@ -86,6 +95,7 @@ const Signup = () => {
             onChange={handleChange}
           />
         </FormGroup>
+        {error && <p className="error"> {error}</p>}
         <Button color="primary">Signup</Button>
       </Form>
     </div>
