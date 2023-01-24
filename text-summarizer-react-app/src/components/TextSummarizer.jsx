@@ -38,9 +38,9 @@ function TextSummarizer() {
             setError("");
             setIsLoading(false);
           });
-        } else if (res.status == 401) {
+        } else if (res.status === 401) {
           navigate("/login");
-        } else if (res.status == 400) {
+        } else if (res.status === 400) {
           return res.json().then((data) => {
             setError(data.detail);
             setIsLoading(false);

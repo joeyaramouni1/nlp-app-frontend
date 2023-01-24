@@ -42,12 +42,12 @@ function QuestionAnswering() {
       },
     })
       .then((res) => {
-        if (res.status == 200) {
+        if (res.status === 200) {
           return res.json().then((res) => {
             setTextOutput(res.answer);
             setIsLoading(false);
           });
-        } else if (res.status == 401) {
+        } else if (res.status === 401) {
           navigate("/login");
         } else if (res.status === 400) {
           return res.json().then((res) => {

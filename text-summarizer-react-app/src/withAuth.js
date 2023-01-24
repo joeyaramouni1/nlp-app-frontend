@@ -18,7 +18,7 @@ function withAuth(WrappedComponent) {
       if (exp < currentTime) {
         navigate("/login");
       }
-    }, []);
+    });
 
     return <WrappedComponent {...props} />;
   };

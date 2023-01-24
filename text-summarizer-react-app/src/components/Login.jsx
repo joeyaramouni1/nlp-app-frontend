@@ -32,12 +32,12 @@ const Login = () => {
         headers: { "Content-Type": "application/json" },
       })
         .then((res) => {
-          if (res.status == 200) {
+          if (res.status === 200) {
             return res.json().then((res) => {
               localStorage.setItem("token", res.token);
               navigate("/");
             });
-          } else if (res.status == 404) {
+          } else if (res.status === 404) {
             return res.json().then((res) => {
               setError(res.detail);
             });
