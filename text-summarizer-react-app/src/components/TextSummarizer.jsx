@@ -1,32 +1,58 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 
 function TextSummarizer() {
   // Declare state variables
   const [textInput, setTextInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const token = localStorage.getItem("token");
+  const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   // Handle changes in the text input
   function handleChange(event) {
     setTextInput(event.target.value);
+    setError("");
   }
 
   // Handle button click and send request to the server
   function handleClick() {
+    setTextOutput("");
     setIsLoading(true);
     fetch("/summarize", {
       method: "POST",
       body: JSON.stringify({ input: textInput }),
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `${token}`,
+      },
     })
-      .then((res) => res.json())
-      .then((data) => {
-        setTextOutput(data.summary);
-        setIsLoading(false);
+      .then((res) => {
+        if (res.status === 200) {
+          return res.json().then((data) => {
+            setTextOutput(data.summary);
+            setError("");
+            setIsLoading(false);
+          });
+        } else if (res.status === 401) {
+          navigate("/login");
+        } else if (res.status === 400) {
+          return res.json().then((data) => {
+            setError(data.detail);
+            setIsLoading(false);
+          });
+        } else {
+          throw new Error("An unknown error occurred");
+        }
       })
-      .catch((error) => console.log(error)); // catch any errors
+      .catch((error) => {
+        setError(error.message);
+        setIsLoading(false);
+      });
   }
 
   return (
@@ -42,6 +68,7 @@ function TextSummarizer() {
         onChange={handleChange}
       />
       <br />
+      {error && <p className="error"> {error}</p>}
       <button onClick={handleClick}>Summarize</button>
       {isLoading && <Spinner animation="border" variant="primary" />}
       <br />

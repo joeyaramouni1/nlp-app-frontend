@@ -4,22 +4,32 @@ import QuestionAnswering from "./components/QuestionAnswering";
 import VideoPlayer from "./components/VideoPlayer";
 import VideoUpload from "./components/VideoUpload";
 import HomePage from "./components/HomePage";
+import SignUp from "./components/SignUp";
+import Login from "./components/Login";
 import React from "react";
-import { Routes, Route, BrowserRouter } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import "./App.css";
+import withAuth from "./withAuth.js";
 
 function App() {
+  const ProtectedTextSummarizer = withAuth(TextSummarizer);
+  const ProtectedQuestionAnswering = withAuth(QuestionAnswering);
+  const ProtectedVideoPlayer = withAuth(VideoPlayer);
+  const ProtectedVideoUpload = withAuth(VideoUpload);
+
   return (
-    <BrowserRouter>
+    <div>
       <NavBar />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/summarize" element={<TextSummarizer />} />
-        <Route path="/answer" element={<QuestionAnswering />} />
-        <Route path="/watch" element={<VideoPlayer />} />
-        <Route path="/upload" element={<VideoUpload />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/users" element={<SignUp />} />
+        <Route path="/summarize" element={<ProtectedTextSummarizer />} />
+        <Route path="/answer" element={<ProtectedQuestionAnswering />} />
+        <Route path="/watch" element={<ProtectedVideoPlayer />} />
+        <Route path="/upload" element={<ProtectedVideoUpload />} />
       </Routes>
-    </BrowserRouter>
+    </div>
   );
 }
 

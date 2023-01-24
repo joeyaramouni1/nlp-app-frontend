@@ -1,0 +1,113 @@
+import React, { useState } from "react";
+import { Form, FormGroup, Label, Input, Button } from "reactstrap";
+import { useNavigate } from "react-router";
+
+const Signup = () => {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!validateEmail(formData.email)) {
+      alert("Please enter a valid email address");
+    } else if (formData.password !== formData.confirmPassword) {
+      alert("Password and Confirm Password must match!");
+    } else if (!isStrongPassword(formData.password)) {
+      alert(
+        "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
+      );
+    } else {
+      // Call your API to handle the signup here
+      fetch("/users/signup/", {
+        method: "POST",
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password,
+          confirm_password: formData.confirmPassword,
+        }),
+        headers: { "Content-Type": "application/json" },
+      })
+        .then((res) => {
+          if (res.status === 200) {
+            localStorage.setItem("token", res.token);
+            navigate("/");
+          } else if (res.status === 400 || res.status === 401) {
+            return res.json().then((res) => {
+              setError(res.detail);
+            });
+          } else {
+            throw new Error("An unknown error occurred");
+          }
+        })
+        .catch((error) => {
+          debugger;
+          setError(error.message);
+        });
+    }
+  };
+  const validateEmail = (email) => {
+    const re =
+      /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(String(email).toLowerCase());
+  };
+  const isStrongPassword = (password) => {
+    const re =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    return re.test(password);
+  };
+
+  return (
+    <div className="signup-form">
+      <h2>Signup</h2>
+      <Form onSubmit={handleSubmit}>
+        <FormGroup>
+          <Label for="email">Email</Label>
+          <Input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Enter your email"
+            onChange={handleChange}
+          />
+        </FormGroup>
+        <FormGroup>
+          <Label for="password">Password</Label>
+          <Input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Enter your password"
+            onChange={handleChange}
+          />
+        </FormGroup>
+        <FormGroup>
+          <Label for="confirmPassword">Confirm Password</Label>
+          <Input
+            type="password"
+            name="confirmPassword"
+            id="confirmPassword"
+            placeholder="Enter your password again"
+            onChange={handleChange}
+          />
+        </FormGroup>
+        {error && <p className="error"> {error}</p>}
+        <Button color="primary">Signup</Button>
+      </Form>
+    </div>
+  );
+};
+
+export default Signup;

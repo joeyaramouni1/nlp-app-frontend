@@ -28,3 +28,6 @@ __pycache__/
 
 # video file
 audio_file
+
+# db
+backend/sql_app.db

@@ -1,14 +1,19 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 
 function QuestionAnswering() {
   const [textInput, setTextInput] = useState("");
   const [questionInput, setQuestionInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const token = localStorage.getItem("token");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   function handleChange(event) {
+    setError("");
     switch (event.target.id) {
       case "textInput":
         setTextInput(event.target.value);
@@ -23,18 +28,38 @@ function QuestionAnswering() {
 
   function handleClick() {
     setIsLoading(true);
+    setError("");
+    setTextOutput("");
     fetch("/answer", {
       method: "POST",
       body: JSON.stringify({
         text_input: textInput,
         question_input: questionInput,
       }),
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `${token}`,
+      },
     })
-      .then((res) => res.json())
-      .then((data) => {
-        setTextOutput(data.answer);
-        console.log(data);
+      .then((res) => {
+        if (res.status === 200) {
+          return res.json().then((res) => {
+            setTextOutput(res.answer);
+            setIsLoading(false);
+          });
+        } else if (res.status === 401) {
+          navigate("/login");
+        } else if (res.status === 400) {
+          return res.json().then((res) => {
+            setError(res.detail);
+            setIsLoading(false);
+          });
+        } else {
+          throw new Error("An unknown error occurred");
+        }
+      })
+      .catch((error) => {
+        setError(error.message);
         setIsLoading(false);
       });
   }
@@ -62,6 +87,7 @@ function QuestionAnswering() {
         onChange={handleChange}
       />
       <br />
+      {error && <p className="error"> {error}</p>}
       <button onClick={handleClick}>Answer</button>
       {isLoading && <Spinner animation="border" variant="primary" />}
       <br />

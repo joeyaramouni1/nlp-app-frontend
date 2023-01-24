@@ -7,6 +7,7 @@ from pydub import AudioSegment
 from pydub.utils import make_chunks
 from summarizer import TransformerSummarizer
 from transformers import pipeline
+from fastapi import HTTPException
 
 # summarization
 MIN_LENGTH = 15
@@ -35,10 +36,10 @@ def summarization(text: str) -> str:
         flash: If the number of characters in the text exceeds the threshold set by LENGTH_THRESHOLD.
     """
     if not isinstance(text, str):
-        raise ValueError(f"Paragraph must be of type string")
+        raise HTTPException(status_code=400, detail=f"Paragraph must be of type string")
 
     if len(text) < MIN_LENGTH:
-        raise ValueError(f"Paragraph must have {MIN_LENGTH} or more characters")
+        raise HTTPException(status_code=400, detail=f"Paragraph must have {int(MIN_LENGTH)} or more characters")
 
     gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
     return "".join(gpt2_model(text, min_length=MIN_LENGTH))
@@ -60,13 +61,13 @@ def q_and_a(context: str, question: str) -> str:
     """
 
     if not isinstance(context, str) or not isinstance(question, str):
-        raise ValueError(f"Paragraph and question must be of type string")
+        raise HTTPException(status_code=400, detail=f"Paragraph and question must be of type string")
 
     if len(context) == 0 or len(context) > LENGTH_CONTEXT_THRESHOLD:
-        raise ValueError(f"The paragraph must have minimum 1 and maximum {LENGTH_CONTEXT_THRESHOLD} characters")
+        raise HTTPException(status_code=400, detail=f"The paragraph must have minimum 1 and maximum {int(LENGTH_CONTEXT_THRESHOLD)} characters")
 
     if len(question) == 0 or len(question) > LENGTH_QUESTION_THRESHOLD:
-        raise ValueError(f"The question must have minimum 1 and maximum {LENGTH_QUESTION_THRESHOLD} characters")
+        raise HTTPException(status_code=400, detail=f"The question must have minimum 1 and maximum {int(LENGTH_QUESTION_THRESHOLD)} characters")
 
     question_answering = pipeline("question-answering", model="distilbert-base-cased-distilled-squad")
     return question_answering(context=context, question=question)["answer"]
