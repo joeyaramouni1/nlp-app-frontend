@@ -9,7 +9,7 @@ import Login from "./components/Login";
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
-import withAuth from "./withAuth.js";
+import { withAuth } from "./withAuth.js";
 
 function App() {
   const ProtectedTextSummarizer = withAuth(TextSummarizer);
