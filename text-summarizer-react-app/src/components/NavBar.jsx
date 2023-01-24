@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 export default function NavBar() {
   const navigate = useNavigate();
   const [token, setToken] = useState(localStorage.getItem("token"));
+  const [isCollapsed, setIsCollapsed] = useState(true);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -21,15 +22,17 @@ export default function NavBar() {
       <button
         className="navbar-toggler"
         type="button"
-        data-toggle="collapse"
-        data-target="#navbarNav"
+        onClick={() => setIsCollapsed(!isCollapsed)}
         aria-controls="navbarNav"
-        aria-expanded="false"
+        aria-expanded={!isCollapsed}
         aria-label="Toggle navigation"
       >
         <span className="navbar-toggler-icon"></span>
       </button>
-      <div className="collapse navbar-collapse" id="navbarNav">
+      <div
+        className={`collapse navbar-collapse ${!isCollapsed ? "show" : ""}`}
+        id="navbarNav"
+      >
         <ul className="navbar-nav">
           {!token && (
             <>
