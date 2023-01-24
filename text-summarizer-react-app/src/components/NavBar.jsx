@@ -81,7 +81,7 @@ export default function NavBar() {
         {token && (
           <ul className="navbar-nav ml-auto">
             <li className="nav-item">
-              <button className="btn btn-primary" onClick={handleLogout}>
+              <button className="nav-link btn" onClick={handleLogout}>
                 Logout
               </button>
             </li>
