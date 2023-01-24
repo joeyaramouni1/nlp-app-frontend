@@ -39,7 +39,7 @@ def create_access_token(data: dict, expires_delta: Union[timedelta, None] = None
     return encoded_jwt
 
 
-@auth.post("/users/", status_code=200, response_model=schemas.TokenData)
+@auth.post("/users/signup/", status_code=200, response_model=schemas.TokenData)
 def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user.email)
     if db_user:
