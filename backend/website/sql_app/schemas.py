@@ -60,4 +60,4 @@ class User(UserBase):
 
 
 class TokenData(BaseModel):
-    encoded_jwt: str
+    token: str

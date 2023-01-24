@@ -38,8 +38,8 @@ def create_access_token(data: dict, expires_delta: Union[timedelta, None] = None
     return encoded_jwt
 
 
-@auth.post("/users/", status_code=200)
-def create_user(user: schemas.UserCreate, db: Session = Depends(get_db), response_model=schemas.TokenData):
+@auth.post("/users/", status_code=200, response_model=schemas.TokenData)
+def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user.email)
     if db_user:
         raise HTTPException(status_code=400, detail="Email already registered")
@@ -52,7 +52,7 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db), respons
     return {"token": token}
 
 
-@auth.post("/users/login/", status_code = 200)
+@auth.post("/users/login/", status_code = 200, response_model=schemas.TokenData)
 def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user_login.email)
     if db_user is None:
