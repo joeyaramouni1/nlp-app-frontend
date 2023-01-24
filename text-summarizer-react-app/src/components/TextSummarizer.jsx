@@ -32,15 +32,15 @@ function TextSummarizer() {
       },
     })
       .then((res) => {
-        if (res.status === 401) {
-          return res.json().then((data) => {
-            setError(data.detail);
-            setIsLoading(false);
-          });
-        } else if (res.status === 200) {
+        if (res.status === 200) {
           return res.json().then((data) => {
             setTextOutput(data.summary);
             setError("");
+            setIsLoading(false);
+          });
+        } else if (res.status === 401 || res.status == 400) {
+          return res.json().then((data) => {
+            setError(data.detail);
             setIsLoading(false);
           });
         } else {
