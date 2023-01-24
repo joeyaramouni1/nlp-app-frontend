@@ -10,7 +10,6 @@ export default function NavBar() {
   const handleLogout = () => {
     localStorage.removeItem("token");
     setToken(false);
-    console.log("log out token token: ", token);
     navigate("/");
   };
 

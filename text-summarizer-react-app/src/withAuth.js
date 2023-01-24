@@ -19,7 +19,6 @@ function withAuth(WrappedComponent) {
         navigate("/login");
       }
     }, []);
-    console.log("Token is available and is not expired");
 
     return <WrappedComponent {...props} />;
   };
