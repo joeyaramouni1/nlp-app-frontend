@@ -1,22 +1,26 @@
-import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import jwtDecode from "jwt-decode";
+import { useNavigate } from "react-router";
+import { useEffect } from "react";
+
+function checkToken() {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    return false;
+  }
+  const decodedToken = jwtDecode(token);
+  const exp = decodedToken.exp;
+  const currentTime = new Date().getTime() / 1000;
+  return exp > currentTime;
+}
 
 function withAuth(WrappedComponent) {
   return function AuthHOC(props) {
     const navigate = useNavigate();
 
     useEffect(() => {
-      const token = localStorage.getItem("token");
-      if (!token) {
+      if (!checkToken()) {
         navigate("/login");
         return;
-      }
-      const decodedToken = jwtDecode(token);
-      const exp = decodedToken.exp;
-      const currentTime = new Date().getTime() / 1000;
-      if (exp < currentTime) {
-        navigate("/login");
       }
     });
 
@@ -24,4 +28,4 @@ function withAuth(WrappedComponent) {
   };
 }
 
-export default withAuth;
+export { checkToken, withAuth };
