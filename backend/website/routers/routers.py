@@ -19,12 +19,9 @@ def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
     except (jwt.DecodeError, jwt.ExpiredSignatureError):
         raise HTTPException(status_code=401, detail="Please sign in.")
 
-    try:
-        input_text = request.input
-        summary = summarization(input_text)
-        return response.SummarizeResponse(summary=summary)
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=f"{e}")
+    input_text = request.input
+    summary = summarization(input_text)
+    return response.SummarizeResponse(summary=summary)
 
 
 @router.post("/answer", status_code=200, response_model=response.AnswerResponse)
@@ -32,13 +29,12 @@ def answer(request: AnswerRequest, Authorization: str = Header(None)):
     try:
         jwt.decode(Authorization, SECRET, algorithms=["HS256"])
     except (jwt.DecodeError, jwt.ExpiredSignatureError):
+        print("I am here")
         raise HTTPException(status_code=401, detail="Please sign in.")
 
-    try:
-        answer = q_and_a(request.text_input, request.question_input)
-        return response.AnswerResponse(answer=answer)
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=f"{e}")
+    answer = q_and_a(request.text_input, request.question_input)
+    return response.AnswerResponse(answer=answer)
+
 
 
 # TODO should we use async?
