@@ -12,7 +12,6 @@ SECRET = "secretkey"
 
 @router.post("/summarize", status_code=200)
 def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
-    print(Authorization)
     try:
         jwt.decode(Authorization, SECRET, algorithms=["HS256"])
     except (jwt.DecodeError, jwt.ExpiredSignatureError):
@@ -27,7 +26,12 @@ def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
 
 
 @router.post("/answer", status_code=200)
-def answer(request: AnswerRequest):
+def answer(request: AnswerRequest, Authorization: str = Header(None)):
+    try:
+        jwt.decode(Authorization, SECRET, algorithms=["HS256"])
+    except (jwt.DecodeError, jwt.ExpiredSignatureError):
+        raise HTTPException(status_code=401, detail="Please sign in.")
+        
     try:
         answer = q_and_a(request.text_input, request.question_input)
         return AnswerResponse(answer=answer)

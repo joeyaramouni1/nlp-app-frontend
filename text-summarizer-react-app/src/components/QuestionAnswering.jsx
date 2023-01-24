@@ -1,15 +1,19 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 
 function QuestionAnswering() {
   const [textInput, setTextInput] = useState("");
   const [questionInput, setQuestionInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const token = localStorage.getItem("token");
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   function handleChange(event) {
+    setError("");
     switch (event.target.id) {
       case "textInput":
         setTextInput(event.target.value);
@@ -40,7 +44,9 @@ function QuestionAnswering() {
             setTextOutput(res.answer);
             setIsLoading(false);
           });
-        } else if (res.status == 400) {
+        } else if (res.status == 401) {
+          navigate("/login");
+        } else if (res.status === 400) {
           return res.json().then((res) => {
             setError(res.detail);
             setIsLoading(false);
