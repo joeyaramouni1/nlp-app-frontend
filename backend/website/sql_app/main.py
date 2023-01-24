@@ -28,8 +28,10 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user.email)
     if db_user:
         raise HTTPException(status_code=400, detail="Email already registered")
-    crud.create_user(db=db, user=user)
-    return {"status": "success"}
+    db_user = crud.create_user(db=db, user=user)
+    # Create a JWT token
+    token = jwt.encode({"username": db_user.email}, SECRET, algorithm="HS256")
+    return {"status": "success", "token": token}
 
 
 @auth.get("/users/", response_model=list[schemas.User])

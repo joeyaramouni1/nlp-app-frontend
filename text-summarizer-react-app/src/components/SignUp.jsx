@@ -43,7 +43,8 @@ const Signup = () => {
         .then((res) => res.json())
         .then((res) => {
           if (res.status == "success") {
-            navigate("/login");
+            localStorage.setItem("token", res.token);
+            navigate("/");
           } else {
             setError(res.detail);
           }
