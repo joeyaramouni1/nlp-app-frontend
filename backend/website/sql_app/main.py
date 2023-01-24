@@ -52,7 +52,7 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db), respons
     return {"token": token}
 
 
-@auth.post("/users/login/")
+@auth.post("/users/login/", status_code = 200)
 def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user_login.email)
     if db_user is None:

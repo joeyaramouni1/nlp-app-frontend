@@ -31,14 +31,22 @@ const Login = () => {
         }),
         headers: { "Content-Type": "application/json" },
       })
-        .then((res) => res.json())
         .then((res) => {
-          if (res.status === "success") {
-            localStorage.setItem("token", res.token);
-            navigate("/");
+          if (res.status == 200) {
+            return res.json().then((res) => {
+              localStorage.setItem("token", res.token);
+              navigate("/");
+            });
+          } else if (res.status == 404) {
+            return res.json().then((res) => {
+              setError(res.detail);
+            });
           } else {
-            setError(res.detail);
+            throw Error("An unknown error occurred");
           }
+        })
+        .catch((error) => {
+          setError(error.message);
         });
     }
   };
