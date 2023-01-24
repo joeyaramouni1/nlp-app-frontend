@@ -36,7 +36,10 @@ function QuestionAnswering() {
         text_input: textInput,
         question_input: questionInput,
       }),
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `${token}`,
+      },
     })
       .then((res) => {
         if (res.status == 200) {
