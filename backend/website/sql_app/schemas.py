@@ -43,7 +43,7 @@ class UserCreate(UserBase):
         if 'confirm_password' in values and value != values['confirm_password']:
             raise ValueError('Passwords do not match')
         return value
-        
+
 
 class UserLogin(UserBase):
     email: str
@@ -57,3 +57,7 @@ class User(UserBase):
 
     class Config:
         orm_mode = True
+
+
+class TokenData(BaseModel):
+    encoded_jwt: str

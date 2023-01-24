@@ -21,7 +21,7 @@ def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
         summary = summarization(input_text)
         return SummarizeResponse(summary=summary)
     except (jwt.DecodeError, jwt.ExpiredSignatureError):
-        raise HTTPException(status_code=401, detail="Invalid token")
+        raise HTTPException(status_code=401, detail="Please sign in.")
 
 
 @router.post("/answer")

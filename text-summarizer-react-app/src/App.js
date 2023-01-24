@@ -9,7 +9,6 @@ import Login from "./components/Login";
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
-import { useState } from "react";
 import withAuth from "./withAuth.js";
 
 function App() {

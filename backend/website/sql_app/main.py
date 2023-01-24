@@ -2,12 +2,16 @@ from fastapi import Depends, HTTPException, APIRouter
 from sqlalchemy.orm import Session
 from passlib.hash import pbkdf2_sha256
 import jwt
+from typing import Union
+from datetime import datetime, timedelta
 
 from . import crud, models, schemas
 from .database import SessionLocal, engine
 
 # TODO store in env variable
-SECRET = "secretkey"
+SECRET_KEY = "secretkey"
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -23,14 +27,43 @@ def get_db():
         db.close()
 
 
-@auth.post("/users/")
-def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
+def create_access_token(data: dict, expires_delta: Union[timedelta, None] = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.utcnow() + expires_delta
+    else:
+        expire = datetime.utcnow() + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+
+
+@auth.post("/users/", status_code=200)
+def create_user(user: schemas.UserCreate, db: Session = Depends(get_db), response_model=schemas.TokenData):
     db_user = crud.get_user_by_email(db, email=user.email)
     if db_user:
         raise HTTPException(status_code=400, detail="Email already registered")
     db_user = crud.create_user(db=db, user=user)
     # Create a JWT token
-    token = jwt.encode({"username": db_user.email}, SECRET, algorithm="HS256")
+    token = create_access_token(
+        data={"sub": db_user.email},
+        expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
+    )
+    return {"token": token}
+
+
+@auth.post("/users/login/")
+def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
+    db_user = crud.get_user_by_email(db, email=user_login.email)
+    if db_user is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    elif not pbkdf2_sha256.verify(user_login.password, db_user.hashed_password):
+        raise HTTPException(status_code=404, detail="Password is incorrect")
+    # Create a JWT token
+    token = create_access_token(
+        data={"sub": db_user.email},
+        expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
+    )
     return {"status": "success", "token": token}
 
 
@@ -46,18 +79,6 @@ def read_user(user_id: int, db: Session = Depends(get_db)):
     if db_user is None:
         raise HTTPException(status_code=404, detail="User not found")
     return db_user
-
-
-@auth.post("/users/login/")
-def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
-    db_user = crud.get_user_by_email(db, email=user_login.email)
-    if db_user is None:
-        raise HTTPException(status_code=404, detail="User not found")
-    elif not pbkdf2_sha256.verify(user_login.password, db_user.hashed_password):
-        raise HTTPException(status_code=404, detail="Password is incorrect")
-    # Create a JWT token
-    token = jwt.encode({"username": db_user.email}, SECRET, algorithm="HS256")
-    return {"status": "success", "token": token}
     
 
 @auth.post("/users/{user_id}/items/", response_model=schemas.Item)
