@@ -10,18 +10,22 @@ router = APIRouter()
 SECRET = "secretkey"
 
 
-@router.post("/summarize")
+@router.post("/summarize", status_code=200)
 def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
     print(Authorization)
     try:
-        # TODO update below to
-        # Verify the token
         jwt.decode(Authorization, SECRET, algorithms=["HS256"])
+    except (jwt.DecodeError, jwt.ExpiredSignatureError):
+        raise HTTPException(status_code=401, detail="Please sign in.")
+
+    try:
         input_text = request.input
         summary = summarization(input_text)
         return SummarizeResponse(summary=summary)
-    except (jwt.DecodeError, jwt.ExpiredSignatureError):
-        raise HTTPException(status_code=401, detail="Please sign in.")
+    except ValueError as e:
+        raise HTTPException(status_code=401, detail=f"{e}")
+
+
 
 
 @router.post("/answer")
