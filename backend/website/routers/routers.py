@@ -23,7 +23,7 @@ def summarize(request: SummarizeRequest, Authorization: str = Header(None)):
         summary = summarization(input_text)
         return SummarizeResponse(summary=summary)
     except ValueError as e:
-        raise HTTPException(status_code=401, detail=f"{e}")
+        raise HTTPException(status_code=400, detail=f"{e}")
 
 
 

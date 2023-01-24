@@ -41,15 +41,20 @@ const Signup = () => {
         headers: { "Content-Type": "application/json" },
       })
         .then((res) => {
-          if (res.status == 200) {
+          if (res.status === 200) {
             localStorage.setItem("token", res.token);
             navigate("/");
+          } else if (res.status === 400 || res.status === 401) {
+            return res.json().then((res) => {
+              setError(res.detail);
+            });
           } else {
-            return res.json();
+            throw new Error("An unknown error occurred");
           }
         })
-        .then((res) => {
-          setError(res.detail);
+        .catch((error) => {
+          debugger;
+          setError(error.message);
         });
     }
   };
