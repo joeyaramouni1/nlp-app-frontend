@@ -40,14 +40,16 @@ const Signup = () => {
         }),
         headers: { "Content-Type": "application/json" },
       })
-        .then((res) => res.json())
         .then((res) => {
-          if (res.status == "success") {
+          if (res.status == 200) {
             localStorage.setItem("token", res.token);
             navigate("/");
           } else {
-            setError(res.detail);
+            return res.json();
           }
+        })
+        .then((res) => {
+          setError(res.detail);
         });
     }
   };
