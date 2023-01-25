@@ -19,51 +19,42 @@ const Login = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!validateEmail(formData.email)) {
-      alert("Please enter a valid email address");
-    } else {
-      // Call your API to handle the login here
-      fetch("/users/login/", {
-        method: "POST",
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password,
-        }),
-        headers: { "Content-Type": "application/json" },
+    // Call your API to handle the login here
+    fetch("/users/login/", {
+      method: "POST",
+      body: JSON.stringify({
+        email: formData.email,
+        password: formData.password,
+      }),
+      headers: { "Content-Type": "application/json" },
+    })
+      .then((res) => {
+        if (res.status === 200) {
+          return res.json().then((res) => {
+            localStorage.setItem("token", res.token);
+            navigate("/");
+          });
+        } else if (res.status === 404) {
+          return res.json().then((res) => {
+            setError(res.detail);
+          });
+        } else {
+          throw Error("An unknown error occurred");
+        }
       })
-        .then((res) => {
-          if (res.status === 200) {
-            return res.json().then((res) => {
-              localStorage.setItem("token", res.token);
-              navigate("/");
-            });
-          } else if (res.status === 404) {
-            return res.json().then((res) => {
-              setError(res.detail);
-            });
-          } else {
-            throw Error("An unknown error occurred");
-          }
-        })
-        .catch((error) => {
-          setError(error.message);
-        });
-    }
-  };
-
-  const validateEmail = (email) => {
-    const re =
-      /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-    return re.test(String(email).toLowerCase());
+      .catch((error) => {
+        setError(error.message);
+      });
   };
 
   return (
-    <div className="login-form">
+    <div data-testid="login-form" className="login-form">
       <h2>Login</h2>
       <Form onSubmit={handleSubmit}>
         <FormGroup>
           <Label for="email">Email</Label>
           <Input
+            data-testid="email-input"
             type="email"
             name="email"
             id="email"
@@ -74,6 +65,7 @@ const Login = () => {
         <FormGroup>
           <Label for="password">Password</Label>
           <Input
+            data-testid="password-input"
             type="password"
             name="password"
             id="password"
@@ -81,8 +73,14 @@ const Login = () => {
             onChange={handleChange}
           />
         </FormGroup>
-        {error && <p className="error">{error}</p>}
-        <Button color="primary">Login</Button>
+        {error && (
+          <p data-testid="error-message" className="error">
+            {error}
+          </p>
+        )}
+        <Button data-testid="submit-button" color="primary">
+          Login
+        </Button>
       </Form>
     </div>
   );
