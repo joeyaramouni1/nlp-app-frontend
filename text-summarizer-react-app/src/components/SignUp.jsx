@@ -22,11 +22,11 @@ const Signup = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validateEmail(formData.email)) {
-      alert("Please enter a valid email address");
+      setError("Please enter a valid email address");
     } else if (formData.password !== formData.confirmPassword) {
-      alert("Password and Confirm Password must match!");
+      setError("Password and Confirm Password must match!");
     } else if (!isStrongPassword(formData.password)) {
-      alert(
+      setError(
         "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
       );
     } else {
@@ -42,8 +42,11 @@ const Signup = () => {
       })
         .then((res) => {
           if (res.status === 200) {
-            localStorage.setItem("token", res.token);
-            navigate("/");
+            return res.json().then((res) => {
+              console.log("extracting the token", res.token);
+              localStorage.setItem("token", res.token);
+              navigate("/");
+            });
           } else if (res.status === 400 || res.status === 401) {
             return res.json().then((res) => {
               setError(res.detail);
@@ -53,7 +56,6 @@ const Signup = () => {
           }
         })
         .catch((error) => {
-          debugger;
           setError(error.message);
         });
     }
@@ -70,12 +72,13 @@ const Signup = () => {
   };
 
   return (
-    <div className="signup-form">
+    <div data-testid="signup-form" className="signup-form">
       <h2>Signup</h2>
       <Form onSubmit={handleSubmit}>
         <FormGroup>
           <Label for="email">Email</Label>
           <Input
+            data-testid="email-input"
             type="email"
             name="email"
             id="email"
@@ -86,6 +89,7 @@ const Signup = () => {
         <FormGroup>
           <Label for="password">Password</Label>
           <Input
+            data-testid="password-input"
             type="password"
             name="password"
             id="password"
@@ -96,6 +100,7 @@ const Signup = () => {
         <FormGroup>
           <Label for="confirmPassword">Confirm Password</Label>
           <Input
+            data-testid="confirm-password-input"
             type="password"
             name="confirmPassword"
             id="confirmPassword"
@@ -103,8 +108,14 @@ const Signup = () => {
             onChange={handleChange}
           />
         </FormGroup>
-        {error && <p className="error"> {error}</p>}
-        <Button color="primary">Signup</Button>
+        {error && (
+          <p data-testid="error-message" className="error">
+            {error}
+          </p>
+        )}
+        <Button data-testid="submit-button" color="primary">
+          Signup
+        </Button>
       </Form>
     </div>
   );
