@@ -4,24 +4,25 @@ import TextSummarizer from "../components/TextSummarizer";
 import { MemoryRouter } from "react-router-dom";
 
 describe("TextSummarizer", () => {
-  // Test 1: Check if the component renders correctly
-  test("renders correctly", () => {
-    const { getByLabelText } = render(
+  let getByLabelText;
+  let getByTestId;
+  let getByText;
+
+  beforeEach(() => {
+    ({ getByLabelText, getByTestId, getByText } = render(
       <MemoryRouter>
         <TextSummarizer />
       </MemoryRouter>
-    );
+    ));
+  });
+  // Test 1: Check if the component renders correctly
+  test("renders correctly", () => {
     const input = getByLabelText("Enter Paragraph");
     expect(input).toBeInTheDocument();
   });
 
   // Test 2: Check if the component handles input correctly
   test("handles input correctly", async () => {
-    const { getByLabelText } = render(
-      <MemoryRouter>
-        <TextSummarizer />
-      </MemoryRouter>
-    );
     expect(textInput.value).toBe("");
 
     const input = getByLabelText("Enter Paragraph");
@@ -31,18 +32,13 @@ describe("TextSummarizer", () => {
     expect(input.value).toBe("Test input");
   });
 
-  // Test 3: Check if the button works as expected
+  // Test 3: Check if the summary works as expected
   test("should display the summary when the request is successful", async () => {
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 200,
       json: () => Promise.resolve({ summary: "This is a summary" }),
     });
     global.fetch = mockFetch;
-    const { getByLabelText, getByText } = render(
-      <MemoryRouter>
-        <TextSummarizer />
-      </MemoryRouter>
-    );
     const button = getByText("Summarize");
     const textOutput = getByLabelText("Summary");
 
