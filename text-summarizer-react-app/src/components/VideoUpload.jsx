@@ -31,7 +31,7 @@ function VideoUploader() {
     <div className="form-group">
       <br />
       <br />
-      <input type="file" onChange={handleFileChange} />
+      <input data-testid="file" type="file" onChange={handleFileChange} />
       <button onClick={handleUpload}>Upload</button>
       {isLoading && <div>Loading...</div>}
       <br />
