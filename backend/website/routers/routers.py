@@ -41,10 +41,9 @@ def answer(request: AnswerRequest, Authorization: str = Header(None)):
 # TODO use Pydantic to check the file type
 @router.post("/upload")
 def convert(file: UploadFile):
-    # check if the post request has the file part
     if not file:
-        return {"error": "No file part in the request"}
+        return HTTPException(status_code=400, detail="No file part in the request")
     if not allowed_file(file.filename):
-        return {"error": "Invalid file type"}
+        return HTTPException(status_code=400, detail="Invalid file type")
     convert = video_to_text_whisper(file.file)
     return response.ConvertResponse(convert=convert)

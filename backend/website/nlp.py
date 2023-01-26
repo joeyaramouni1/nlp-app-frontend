@@ -91,19 +91,14 @@ def video_to_text_whisper(file) -> str:
     :param file: The video file.
     :return: The transcribed text from the video file.
     """
-    try:
-        # convert from mp4 --> wav
-        audio = AudioSegment.from_file(file, format=ALLOWED_EXTENSION)
-        audio.export(CONVERTED_FILE_PATH, format=CONVERTED_EXTENSION)
-        model = whisper.load_model("base")
-        result = model.transcribe(CONVERTED_FILE_PATH, fp16=False)
-        # Delete the temporary wav file
-        os.remove(CONVERTED_FILE_PATH)
-
-        return result["text"]
-    except Exception as e:
-        print(f"An error occurred: {e}")
-        return ""
+    # convert from mp4 --> wav
+    audio = AudioSegment.from_file(file, format=ALLOWED_EXTENSION)
+    audio.export(CONVERTED_FILE_PATH, format=CONVERTED_EXTENSION)
+    model = whisper.load_model("base")
+    result = model.transcribe(CONVERTED_FILE_PATH, fp16=False)
+    # Delete the temporary wav file
+    os.remove(CONVERTED_FILE_PATH)
+    return result["text"]
 
 
 def video_to_text_sr(file) -> str:
