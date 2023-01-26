@@ -91,8 +91,10 @@ def video_to_text_whisper(file) -> str:
     :param file: The video file.
     :return: The transcribed text from the video file.
     """
+    if not allowed_file(file.filename):
+        raise HTTPException(status_code=400, detail="Invalid file type")
     # convert from mp4 --> wav
-    audio = AudioSegment.from_file(file, format=ALLOWED_EXTENSION)
+    audio = AudioSegment.from_file(file.file, format=ALLOWED_EXTENSION)
     audio.export(CONVERTED_FILE_PATH, format=CONVERTED_EXTENSION)
     model = whisper.load_model("base")
     result = model.transcribe(CONVERTED_FILE_PATH, fp16=False)
