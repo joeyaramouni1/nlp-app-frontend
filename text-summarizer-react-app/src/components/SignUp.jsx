@@ -43,7 +43,6 @@ const Signup = () => {
         .then((res) => {
           if (res.status === 200) {
             return res.json().then((res) => {
-              console.log("extracting the token", res.token);
               localStorage.setItem("token", res.token);
               navigate("/");
             });
