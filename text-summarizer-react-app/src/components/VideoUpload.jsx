@@ -5,7 +5,7 @@ function VideoUploader() {
   const [file, setFile] = useState(null);
   const [textOutput, setTextOutput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
 
@@ -29,19 +29,19 @@ function VideoUploader() {
           Authorization: `${token}`,
         },
       });
-      const json = await res;
-      console.log(res);
-      if (res.status === 200) {
-        return res.json().then((res) => {
-          setTextOutput(res.convert);
+
+      const output = await res;
+      if (output.status === 200) {
+        return output.json().then((output) => {
+          setTextOutput(output.convert);
           setError("");
           setIsLoading(false);
         });
-      } else if (res.status === 401) {
+      } else if (output.status === 401) {
         navigate("/login");
-      } else if (res.status === 400) {
-        return res.json().then((data) => {
-          setError(data.detail);
+      } else if (output.status === 400) {
+        return output.json().then((output) => {
+          setError(output.detail);
           setIsLoading(false);
         });
       } else {
@@ -52,7 +52,6 @@ function VideoUploader() {
       setIsLoading(false);
     }
   }
-
   return (
     <div className="form-group">
       <br />
@@ -71,6 +70,7 @@ function VideoUploader() {
         </p>
       )}
       <textarea
+        data-testid="text-output"
         className="form-control"
         id="textOutput"
         rows="20"
