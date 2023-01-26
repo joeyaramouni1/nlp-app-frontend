@@ -1,5 +1,5 @@
 import React from "react";
-import { render, fireEvent, act } from "@testing-library/react";
+import { render, fireEvent, act, wait } from "@testing-library/react";
 import VideoUploader from "../components/VideoUpload";
 import { MemoryRouter } from "react-router-dom";
 
@@ -29,16 +29,18 @@ describe("VideoUpload", () => {
     expect(fileInput.files[0].name).toBe("video.mp4");
   });
 
-  // it("should show a loading message while the file is uploading", async () => {
-  //   const fileInput = getByTestId("file");
-  //   fireEvent.change(fileInput, {
-  //     target: { files: [new File([], "video.mp4", { type: "video/mp4" })] },
-  //   });
-  //   const uploadButton = getByText("Upload");
-  //   fireEvent.click(uploadButton);
-  //   expect(getByText("Loading...")).toBeInTheDocument();
-  //   await wait(() => expect(getByText("Loading...")).not.toBeInTheDocument());
-  // });
+  it("should show a loading message while the file is uploading", async () => {
+    const fileInput = getByTestId("file");
+    fireEvent.change(fileInput, {
+      target: { files: [new File([], "video.mp4", { type: "video/mp4" })] },
+    });
+    const uploadButton = getByText("Upload");
+    fireEvent.click(uploadButton);
+    expect(getByText("Loading...")).toBeInTheDocument();
+    setTimeout(() => {
+      expect(getByText("Loading...")).not.toBeInTheDocument();
+    }, 1000);
+  });
 
   test("should display the text output of the uploaded file", async () => {
     //mock fetch call
