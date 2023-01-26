@@ -5,7 +5,6 @@ import { MemoryRouter } from "react-router-dom";
 
 describe("TextSummarizer", () => {
   let getByLabelText;
-  let getByTestId;
   let getByText;
 
   beforeEach(() => {
