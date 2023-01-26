@@ -29,7 +29,6 @@ def answer(request: AnswerRequest, Authorization: str = Header(None)):
     try:
         jwt.decode(Authorization, SECRET, algorithms=["HS256"])
     except (jwt.DecodeError, jwt.ExpiredSignatureError):
-        print("I am here")
         raise HTTPException(status_code=401, detail="Please sign in.")
 
     answer = q_and_a(request.text_input, request.question_input)
