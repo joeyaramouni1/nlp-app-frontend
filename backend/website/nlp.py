@@ -3,11 +3,11 @@ import re
 
 import speech_recognition as sr
 import whisper
+from fastapi import HTTPException
 from pydub import AudioSegment
 from pydub.utils import make_chunks
 from summarizer import TransformerSummarizer
 from transformers import pipeline
-from fastapi import HTTPException
 
 # summarization
 MIN_LENGTH = 15
@@ -64,10 +64,16 @@ def q_and_a(context: str, question: str) -> str:
         raise HTTPException(status_code=400, detail=f"Paragraph and question must be of type string")
 
     if len(context) == 0 or len(context) > LENGTH_CONTEXT_THRESHOLD:
-        raise HTTPException(status_code=400, detail=f"The paragraph must have minimum 1 and maximum {int(LENGTH_CONTEXT_THRESHOLD)} characters")
+        raise HTTPException(
+            status_code=400,
+            detail=f"The paragraph must have minimum 1 and maximum {int(LENGTH_CONTEXT_THRESHOLD)} characters",
+        )
 
     if len(question) == 0 or len(question) > LENGTH_QUESTION_THRESHOLD:
-        raise HTTPException(status_code=400, detail=f"The question must have minimum 1 and maximum {int(LENGTH_QUESTION_THRESHOLD)} characters")
+        raise HTTPException(
+            status_code=400,
+            detail=f"The question must have minimum 1 and maximum {int(LENGTH_QUESTION_THRESHOLD)} characters",
+        )
 
     question_answering = pipeline("question-answering", model="distilbert-base-cased-distilled-squad")
     return question_answering(context=context, question=question)["answer"]

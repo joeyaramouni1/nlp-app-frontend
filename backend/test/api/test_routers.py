@@ -14,7 +14,7 @@ def test_summarize_valid_input(monkeypatch):
     monkeypatch.setattr(routers, "check_token_validity", MagicMock(return_value=True))
     response = client.post(
         "/summarize",
-        headers={"Authorization": "valid_token"},
+        headers={"authorization": "valid_token"},
         json={"input": "This is some long input text that needs to be summarized."},
     )
     assert response.status_code == 200
@@ -36,7 +36,7 @@ def test_answer_valid_input(monkeypatch):
     monkeypatch.setattr(routers, "check_token_validity", MagicMock(return_value=True))
     response = client.post(
         "/answer",
-        headers={"Authorization": "valid_token"},
+        headers={"authorization": "valid_token"},
         json={
             "text_input": "This is some long input text that needs the be answered",
             "question_input": "This is the quesion",
@@ -54,7 +54,7 @@ def test_answer_invalid_input(monkeypatch):
     monkeypatch.setattr(routers, "check_token_validity", MagicMock(return_value=True))
     response = client.post(
         "/answer",
-        headers={"Authorization": "valid_token"},
+        headers={"authorization": "valid_token"},
         json={"text_input": "This is some long input text that needs the be answered", "question_input": ""},
     )
     assert response.status_code == 400

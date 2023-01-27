@@ -28,7 +28,7 @@ function TextSummarizer() {
       body: JSON.stringify({ input: textInput }),
       headers: {
         "Content-Type": "application/json",
-        Authorization: `${token}`,
+        authorization: `${token}`,
       },
     })
       .then((res) => {
