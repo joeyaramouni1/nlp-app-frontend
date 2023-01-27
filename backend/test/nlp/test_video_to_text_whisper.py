@@ -6,7 +6,7 @@ from website.nlp import video_to_text_whisper
 
 
 VALID_FILE_PATH = "website/audio_file/test_video.mp4"
-INVALID_FILE_PATH = "website/audio_file/test_video.txt"
+INVALID_FILE_PATH = "website/audio_file/test_incorrect_input.rtf"
 
 def test_video_to_text_whisper_valid_input():
     # Test valid input
