@@ -9,13 +9,16 @@ function YouTubePlayer() {
     <div>
       <Form>
         <FormControl
+          data-testid="form-control"
           type="text"
           placeholder="Enter YouTube video URL"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
         />
       </Form>
-      {url && <ReactPlayer url={url} controls={true} />}
+      {url && (
+        <ReactPlayer data-testid="react-player" url={url} controls={true} />
+      )}
     </div>
   );
 }

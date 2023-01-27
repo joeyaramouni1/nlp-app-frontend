@@ -89,10 +89,13 @@ function QuestionAnswering() {
       <br />
       {error && <p className="error"> {error}</p>}
       <button onClick={handleClick}>Answer</button>
-      {isLoading && <Spinner animation="border" variant="primary" />}
+      {isLoading && (
+        <Spinner data-testid="spinner" animation="border" variant="primary" />
+      )}
       <br />
       <br />
       <textarea
+        data-testid="Answer"
         className="form-control"
         id="textOutput"
         rows="5"
