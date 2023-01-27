@@ -2,11 +2,30 @@ import os
 import pytest
 from fastapi import HTTPException, UploadFile
 
-from website.nlp import video_to_text_whisper
+from website.nlp import video_to_text_whisper, allowed_file
 
 
 VALID_FILE_PATH = "website/audio_file/test_video.mp4"
 INVALID_FILE_PATH = "website/audio_file/test_incorrect_input.rtf"
+
+
+def test_allowed_file():
+    # Test valid file format
+    filename = "test_video.mp4"
+    assert allowed_file(filename) == True
+
+    # Test invalid file format
+    filename = "test_video.avi"
+    assert allowed_file(filename) == False
+
+    # Test valid file format with uppercase extension
+    filename = "test_video.MP4"
+    assert allowed_file(filename) == True
+
+    # Test file without extension
+    filename = "test_video"
+    assert allowed_file(filename) == False
+
 
 def test_video_to_text_whisper_valid_input():
     # Test valid input
