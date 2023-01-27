@@ -26,5 +26,3 @@ def test_summarization_non_string_input():
         result = summarization(text)
     assert excinfo.value.status_code == 400
     assert "Paragraph must be of type string" in excinfo.value.detail
-
-
