@@ -38,9 +38,9 @@ class UserCreate(UserBase):
             )
         return value
 
-    @validator("password")
+    @validator("confirm_password")
     def validate_passwords_match(cls, value, values):
-        if "confirm_password" in values and value != values["confirm_password"]:
+        if "password" in values and value != values["password"]:
             raise ValueError("Passwords do not match")
         return value
 
