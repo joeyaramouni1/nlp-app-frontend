@@ -1,5 +1,5 @@
 import re
-
+from pydantic import ValidationError
 import pytest
 
 from website.sql_app.schemas import UserCreate
@@ -15,18 +15,18 @@ def test_user_create():
 
 
 def test_user_create_email_not_valid():
-    with pytest.raises(ValueError):
-        UserCreate(email="abcgmail.com", password="P@ssw0rd", confirm_password="password")
+    with pytest.raises(ValidationError, match="value is not a valid email address"):
+        UserCreate(email="abcgmail.com", password="P@ssw0rd", confirm_password="P@ssw0rd")
 
 
 def test_user_create_password_mismatch():
-    with pytest.raises(ValueError, match="Passwords do not match"):
+    with pytest.raises(ValidationError, match="Passwords do not match"):
         UserCreate(email="abc@gmail.com", password="P@ssw0rd", confirm_password="password")
 
 
 def test_user_create_password_complexity():
     with pytest.raises(
-        ValueError,
+        ValidationError,
         match="Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character",
     ):
         UserCreate(email="abc@gmail.com", password="password", confirm_password="password")
