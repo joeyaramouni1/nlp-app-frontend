@@ -15,8 +15,9 @@ def test_user_create():
 
 
 def test_user_create_email_not_valid():
-    with pytest.raises(ValidationError, match="value is not a valid email address"):
-        UserCreate(email="abcgmail.com", password="P@ssw0rd", confirm_password="P@ssw0rd")
+    for email in ["abcgmail.com", "abc@gmailcom"]:
+        with pytest.raises(ValidationError, match="value is not a valid email address"):
+            UserCreate(email=email, password="P@ssw0rd", confirm_password="P@ssw0rd")
 
 
 def test_user_create_password_mismatch():
