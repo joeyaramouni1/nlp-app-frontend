@@ -12,8 +12,8 @@ from fastapi import HTTPException
 # summarization
 MIN_LENGTH = 15
 # q and a
-LENGTH_CONTEXT_THRESHOLD = 1e6
-LENGTH_QUESTION_THRESHOLD = 1e2
+LENGTH_CONTEXT_THRESHOLD = int(1e6)
+LENGTH_QUESTION_THRESHOLD = int(1e2)
 # video to text conversion
 CHUNK_LENGTH_MS = 50_000
 SILENT_LENGTH_MS = 10
