@@ -46,7 +46,7 @@ def test_answer_valid_input(monkeypatch):
     response_data = json.loads(response.content)
     assert "answer" in response_data
     summary = response_data["answer"]
-    assert type(summary) == str
+    assert isinstance(summary, str)
     assert len(summary)
 
 
