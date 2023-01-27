@@ -1,6 +1,7 @@
 import re
-from pydantic import ValidationError
+
 import pytest
+from pydantic import ValidationError
 
 from website.sql_app.schemas import UserCreate
 
