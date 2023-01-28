@@ -35,7 +35,7 @@ def answer(request: AnswerRequest, authorization: str = Header(None)):
 
 
 # TODO should we use async?
-# TODO use Pydantic to check the file type
+# TODO add unit tests
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile, authorization: str = Header(None)):
     check_token_validity(authorization)
