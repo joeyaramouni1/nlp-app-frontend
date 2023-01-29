@@ -11,7 +11,16 @@ services:
   backend-tests:
     build: ./backend
     container_name: backend-c-test
-    command: ["python", "-m", "pytest"]
+    command:
+      [
+        "pytest",
+        "--cov=./",
+        "--cov-report=xml:coverage.xml",
+        "--cov-report",
+        "term",
+        "--cov-fail-under=80",
+        "-s",
+      ]
     volumes:
       - ./backend:/app
 
