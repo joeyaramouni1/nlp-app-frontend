@@ -12,6 +12,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./text-summarizer-react-app/
 
     strategy:
       matrix:
@@ -20,12 +23,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v3
-      - run: cd text-summarizer-react-app
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
+          cache-dependency-path: "./text-summarizer-react-app/package-lock.json"
       - run: npm ci
       - run: npm run build --if-present
       - run: npm test
