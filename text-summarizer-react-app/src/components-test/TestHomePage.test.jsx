@@ -7,7 +7,7 @@ describe("HomePage", () => {
   let getByText;
 
   beforeEach(() => {
-    ({ getByLabelText, getByTestId, getByText } = render(
+    ({ getByText } = render(
       <MemoryRouter>
         <HomePage />
       </MemoryRouter>

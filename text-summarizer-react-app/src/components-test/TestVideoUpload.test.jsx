@@ -1,5 +1,5 @@
 import React from "react";
-import { render, fireEvent, act, wait } from "@testing-library/react";
+import { render, fireEvent, act } from "@testing-library/react";
 import VideoUploader from "../components/VideoUpload";
 import { MemoryRouter } from "react-router-dom";
 
@@ -8,7 +8,7 @@ describe("VideoUpload", () => {
   let getByText;
 
   beforeEach(() => {
-    ({ getByLabelText, getByText, getByTestId } = render(
+    ({ getByText, getByTestId } = render(
       <MemoryRouter>
         <VideoUploader />
       </MemoryRouter>
