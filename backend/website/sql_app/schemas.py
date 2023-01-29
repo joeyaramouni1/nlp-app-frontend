@@ -28,17 +28,18 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     password: str
     confirm_password: str
+
     @validator("password")
-    def validate_password_complexity(cls, value, values):
+    def validate_password_complexity(cls, value, values):  # noqa
         pattern = re.compile(r"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$")
         if not pattern.match(value):
             raise ValueError(
-                "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
+                "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"  # noqa
             )
         return value
 
     @validator("confirm_password")
-    def validate_passwords_match(cls, value, values):
+    def validate_passwords_match(cls, value, values):  # noqa
         if "password" in values and value != values["password"]:
             raise ValueError("Passwords do not match")
         return value

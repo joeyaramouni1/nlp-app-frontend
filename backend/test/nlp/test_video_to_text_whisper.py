@@ -12,19 +12,11 @@ INVALID_FILE_PATH = "website/audio_file/test_incorrect_input.rtf"
 def test_allowed_file():
     # Test valid file format
     filename = "test_video.mp4"
-    assert allowed_file(filename) == True
+    for filename in ["test_video.mp4", "test_video.MP4"]:
+        assert allowed_file(filename)
 
-    # Test invalid file format
-    filename = "test_video.avi"
-    assert allowed_file(filename) == False
-
-    # Test valid file format with uppercase extension
-    filename = "test_video.MP4"
-    assert allowed_file(filename) == True
-
-    # Test file without extension
-    filename = "test_video"
-    assert allowed_file(filename) == False
+    for filename in ["test_video.avi", "test_video"]:
+        assert not allowed_file(filename)
 
 
 def test_video_to_text_whisper_valid_input():

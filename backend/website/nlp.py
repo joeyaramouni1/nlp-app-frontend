@@ -1,11 +1,9 @@
 import os
 import re
 
-import speech_recognition as sr
 import whisper
 from fastapi import HTTPException
 from pydub import AudioSegment
-from pydub.utils import make_chunks
 from summarizer import TransformerSummarizer
 from transformers import pipeline
 
@@ -36,7 +34,7 @@ def summarization(text: str) -> str:
         flash: If the number of characters in the text exceeds the threshold set by LENGTH_THRESHOLD.
     """
     if not isinstance(text, str):
-        raise HTTPException(status_code=400, detail=f"Paragraph must be of type string")
+        raise HTTPException(status_code=400, detail="Paragraph must be of type string")
 
     if len(text) < MIN_LENGTH:
         raise HTTPException(status_code=400, detail=f"Paragraph must have {int(MIN_LENGTH)} or more characters")
@@ -61,7 +59,7 @@ def q_and_a(context: str, question: str) -> str:
     """
 
     if not isinstance(context, str) or not isinstance(question, str):
-        raise HTTPException(status_code=400, detail=f"Paragraph and question must be of type string")
+        raise HTTPException(status_code=400, detail="Paragraph and question must be of type string")
 
     if len(context) == 0 or len(context) > LENGTH_CONTEXT_THRESHOLD:
         raise HTTPException(
