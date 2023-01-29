@@ -31,7 +31,7 @@ const Signup = () => {
       );
     } else {
       // Call your API to handle the signup here
-      fetch("/users/signup/", {
+      fetch("http://0.0.0.0:8000/users/signup/", {
         method: "POST",
         body: JSON.stringify({
           email: formData.email,

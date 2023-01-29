@@ -22,7 +22,7 @@ function VideoUploader() {
     data.append("file", file);
 
     try {
-      const res = await fetch("/upload", {
+      const res = await fetch("http://0.0.0.0:8000/upload", {
         method: "POST",
         body: data,
         headers: {
