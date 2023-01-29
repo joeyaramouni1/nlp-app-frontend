@@ -1,5 +1,14 @@
 version: "3.8"
 services:
+  api:
+    build: ./backend
+    container_name: api-c
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      # - ./app/node_modules
+
   text-summarizer:
     build: ./text-summarizer-react-app
     container_name: text-summarizer-c
