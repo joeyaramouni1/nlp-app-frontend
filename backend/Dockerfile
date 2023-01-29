@@ -2,11 +2,13 @@ FROM python:3.9.4
 
 WORKDIR /app
 
-COPY ./requirements.txt /app/requirements.txt
+COPY poetry.lock pyproject.toml /app/
 
-RUN apt-get update && apt-get install -y ffmpeg
+RUN apt-get update && apt-get install -y ffmpeg curl
 
-RUN pip install -r requirements.txt
+RUN pip3 install poetry==1.1.12
+RUN poetry config virtualenvs.create false
+RUN poetry install
 
 COPY . . 
 
