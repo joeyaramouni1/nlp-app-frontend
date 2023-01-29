@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: |
           cd backend
-          pip3 install poetry==1.1.11
+          pip3 install poetry==1.1.12
           poetry install
           poetry run coverage run -m pytest --cov=app --cov-report=xml:coverage.xml --cov-report=term --cov-fail-under=85 -s
       - name: Lint with flake8
