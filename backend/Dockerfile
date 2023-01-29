@@ -12,6 +12,10 @@ COPY . .
 
 EXPOSE 8000
 
+RUN apt-get clean
+RUN rm -rf /var/lib/apt/lists/*
+
 CMD ["uvicorn", "main:app", "--host=0.0.0.0", "--reload"]
+
 
  
