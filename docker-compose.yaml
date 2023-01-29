@@ -10,14 +10,14 @@ services:
 
   backend-tests:
     build: ./backend
-    container_name: api-test
+    container_name: backend-c-test
     command: ["python", "-m", "pytest"]
     volumes:
       - ./backend:/app
 
   frontend:
     build: ./text-summarizer-react-app
-    container_name: text-summarizer-c
+    container_name: text-summarizer-react-app-c
     ports:
       - "3000:3000"
     volumes:
@@ -27,6 +27,7 @@ services:
 
   frontend-tests:
     build: ./text-summarizer-react-app
+    container_name: text-summarizer-react-app-c-test
     command: ["npm", "test"]
     volumes:
       - ./text-summarizer-react-app:/app
