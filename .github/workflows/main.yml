@@ -1,0 +1,35 @@
+name: CI
+
+on: [pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v2
+        with:
+          context: .
+          push: false
+
+      - name: Run tests in Docker container
+        uses: docker://node:17-alpine
+        with:
+          args: sh -c "cd /app && npm test"
+          env:
+            NODE_ENV: test
+
+      - name: Report status
+        uses: actions/github-script@0.9.1
+        with:
+          script: |
+            const result = process.exitCode === 0 ? 'success' : 'failure'
+            github.repos.createStatus({
+              context: 'CI/CD',
+              state: result,
+              sha: process.env.GITHUB_SHA
+            })
