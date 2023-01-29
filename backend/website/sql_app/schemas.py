@@ -28,7 +28,6 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     password: str
     confirm_password: str
-
     @validator("password")
     def validate_password_complexity(cls, value, values):
         pattern = re.compile(r"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$")
@@ -38,9 +37,9 @@ class UserCreate(UserBase):
             )
         return value
 
-    @validator("password")
+    @validator("confirm_password")
     def validate_passwords_match(cls, value, values):
-        if "confirm_password" in values and value != values["confirm_password"]:
+        if "password" in values and value != values["password"]:
             raise ValueError("Passwords do not match")
         return value
 

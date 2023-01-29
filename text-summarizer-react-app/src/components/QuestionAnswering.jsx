@@ -38,7 +38,7 @@ function QuestionAnswering() {
       }),
       headers: {
         "Content-Type": "application/json",
-        Authorization: `${token}`,
+        authorization: `${token}`,
       },
     })
       .then((res) => {
