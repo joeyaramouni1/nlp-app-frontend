@@ -19,7 +19,6 @@ services:
         "--cov-report",
         "term",
         "--cov-fail-under=80",
-        "-s",
       ]
     volumes:
       - ./backend:/app
