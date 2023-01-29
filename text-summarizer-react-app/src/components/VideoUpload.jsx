@@ -26,7 +26,7 @@ function VideoUploader() {
         method: "POST",
         body: data,
         headers: {
-          Authorization: `${token}`,
+          authorization: `${token}`,
         },
       });
 

@@ -1,4 +1,4 @@
-SOURCE_OBJECTS= website main.py
+SOURCE_OBJECTS= website main.py test
 
 format.black:
 	poetry run black ${SOURCE_OBJECTS}
@@ -19,3 +19,6 @@ lints.pylint:
 	poetry run pylint --rcfile pyproject.toml  ${SOURCE_OBJECTS}
 lints: lints.flake8 lints.format.check
 lints.strict: lints lints.pylint lints.flake8.strict lints.mypy
+
+test.local:
+	pytest --cov=./ --cov-report=xml:coverage.xml --cov-report term --cov-fail-under=80 -s
