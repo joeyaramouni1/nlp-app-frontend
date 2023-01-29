@@ -1,8 +1,8 @@
 from fastapi import FastAPI
+from starlette.middleware.cors import CORSMiddleware
 
 from website.routers import routers
 from website.sql_app import auth
-from starlette.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
