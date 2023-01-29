@@ -1,0 +1,12 @@
+version: "3.8"
+services:
+  text-summarizer:
+    build: ./text-summarizer-react-app
+    container_name: text-summarizer-c
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./text-summarizer-react-app:/app
+      - ./app/node_modules
+    stdin_open: true
+    tty: true
