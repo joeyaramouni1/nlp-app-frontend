@@ -31,3 +31,7 @@ audio_file
 
 # db
 backend/sql_app.db
+
+# coverage
+coverage.xml
+.coverage*
