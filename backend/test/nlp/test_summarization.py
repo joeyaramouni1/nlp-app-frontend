@@ -15,7 +15,7 @@ def test_summarization_valid_input():
 def test_summarization_short_input():
     text = "Short."
     with pytest.raises(HTTPException) as excinfo:
-        result = summarization(text)
+        summarization(text)
     assert excinfo.value.status_code == 400
     assert f"Paragraph must have {MIN_LENGTH} or more characters" in excinfo.value.detail
 
@@ -23,6 +23,6 @@ def test_summarization_short_input():
 def test_summarization_non_string_input():
     text = 123
     with pytest.raises(HTTPException) as excinfo:
-        result = summarization(text)
+        summarization(text)
     assert excinfo.value.status_code == 400
     assert "Paragraph must be of type string" in excinfo.value.detail

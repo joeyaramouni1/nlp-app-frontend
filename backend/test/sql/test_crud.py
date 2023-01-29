@@ -54,7 +54,7 @@ def test_get_user_by_email_not_found(db: Session):
     assert crud.get_user_by_email(db, "not_a_valid_email@gmail.com") is None
 
 
-def test_get_user_with_invalid_email(db: Session):
+def test_get_user_by_email_with_invalid_email(db: Session):
     assert crud.get_user_by_email(db, "not_a_valid_email@gmail.com") is None
 
 

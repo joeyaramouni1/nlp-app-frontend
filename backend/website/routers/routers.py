@@ -1,5 +1,3 @@
-from urllib import response
-
 import jwt
 from fastapi import APIRouter, Header, HTTPException, UploadFile
 

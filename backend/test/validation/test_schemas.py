@@ -29,6 +29,6 @@ def test_user_create_password_mismatch():
 def test_user_create_password_complexity():
     with pytest.raises(
         ValidationError,
-        match="Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character",
+        match="Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character",  # noqa
     ):
         UserCreate(email="abc@gmail.com", password="password", confirm_password="password")
