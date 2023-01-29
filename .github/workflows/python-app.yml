@@ -31,4 +31,5 @@ jobs:
           poetry install
       - name: Test with pytest
         run: |
+          cd backend
           poetry run pytest
