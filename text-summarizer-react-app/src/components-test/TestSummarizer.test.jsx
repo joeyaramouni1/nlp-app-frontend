@@ -8,7 +8,7 @@ describe("TextSummarizer", () => {
   let getByText;
 
   beforeEach(() => {
-    ({ getByLabelText, getByTestId, getByText } = render(
+    ({ getByLabelText, getByText } = render(
       <MemoryRouter>
         <TextSummarizer />
       </MemoryRouter>

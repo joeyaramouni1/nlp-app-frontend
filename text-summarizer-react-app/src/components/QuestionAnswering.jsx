@@ -30,7 +30,7 @@ function QuestionAnswering() {
     setIsLoading(true);
     setError("");
     setTextOutput("");
-    fetch("/answer", {
+    fetch("http://0.0.0.0:8000/answer", {
       method: "POST",
       body: JSON.stringify({
         text_input: textInput,

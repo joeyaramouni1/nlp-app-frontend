@@ -1,0 +1,33 @@
+version: "3.8"
+services:
+  backend:
+    build: ./backend
+    container_name: backend-c
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+
+  backend-tests:
+    build: ./backend
+    container_name: backend-c-test
+    command: ["python", "-m", "pytest"]
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build: ./text-summarizer-react-app
+    container_name: text-summarizer-react-app-c
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./text-summarizer-react-app:/app
+    stdin_open: true
+    tty: true
+
+  frontend-tests:
+    build: ./text-summarizer-react-app
+    container_name: text-summarizer-react-app-c-test
+    command: ["npm", "test"]
+    volumes:
+      - ./text-summarizer-react-app:/app

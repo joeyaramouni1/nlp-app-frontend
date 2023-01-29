@@ -21,9 +21,10 @@ function TextSummarizer() {
 
   // Handle button click and send request to the server
   function handleClick() {
+    setError("");
     setTextOutput("");
     setIsLoading(true);
-    fetch("/summarize", {
+    fetch("http://0.0.0.0:8000/summarize", {
       method: "POST",
       body: JSON.stringify({ input: textInput }),
       headers: {

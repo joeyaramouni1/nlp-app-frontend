@@ -20,7 +20,7 @@ const Login = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     // Call your API to handle the login here
-    fetch("/users/login/", {
+    fetch("http://0.0.0.0:8000/users/login/", {
       method: "POST",
       body: JSON.stringify({
         email: formData.email,

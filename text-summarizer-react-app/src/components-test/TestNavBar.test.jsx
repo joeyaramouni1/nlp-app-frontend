@@ -1,9 +1,10 @@
 import React from "react";
 import NavBar from "../components/NavBar";
-import { render, fireEvent, act } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 describe("NavBar", () => {
+  let getByText;
   beforeEach(() => {
     ({ getByText } = render(
       <MemoryRouter>
