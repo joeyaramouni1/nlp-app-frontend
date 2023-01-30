@@ -24,7 +24,7 @@ jobs:
         uses: actions/upload-artifact@v3
         with:
           name: be-image.tar
-          path: be-image.tar
+          path: ${{ env.GITHUB_WORKSPACE }}/be-image.tar
 
   unit-tests:
     runs-on: ubuntu-latest
@@ -36,7 +36,7 @@ jobs:
           name: be-image.tar
       - name: Load Docker Image
         run: |
-          docker load < be-image.tar
+          docker load < ${{ env.GITHUB_WORKSPACE }}/be-image.tar
       - name: Test in Docker Container
         run: |
           docker run be-image poetry run pytest
