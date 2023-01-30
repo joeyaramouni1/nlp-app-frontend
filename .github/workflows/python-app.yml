@@ -26,10 +26,10 @@ jobs:
           docker build -t be-image .
       - name: Test in Docker Container
         run: |
-          docker run be-image poetry run pytest
+          docker run --rm be-image poetry run pytest
       - name: Lint code
         run: |
-          docker run be-image make lints
+          docker run --rm be-image make lints
       - name: Check formatting
         run: |
-          docker run be-image make format
+          docker run --rm be-image make format
