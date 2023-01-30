@@ -22,13 +22,16 @@ jobs:
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
-      - uses: actions/checkout@v3
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: "npm"
-          cache-dependency-path: "./text-summarizer-react-app/package-lock.json"
-      - run: npm ci
-      - run: npm run build --if-present
-      - run: npm test
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Docker
+        uses: docker://docker:20.10.0
+
+      - name: Build Docker Image
+        run: |
+          docker build -t fe-image .
+          docker run --rm fe-image npm ci
+      - name: Test with Docker
+        run: |
+          docker run --rm fe-image npm test -- --watchAll=false
