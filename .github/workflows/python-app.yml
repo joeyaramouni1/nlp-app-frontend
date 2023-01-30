@@ -27,3 +27,9 @@ jobs:
       - name: Test in Docker Container
         run: |
           docker run be-image poetry run pytest
+      - name: Lint code
+        run: |
+          docker run be-image make lints
+      - name: Check formatting
+        run: |
+          docker run be-image make format
