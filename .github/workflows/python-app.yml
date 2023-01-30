@@ -26,4 +26,4 @@ jobs:
           docker build -t be-image .
       - name: Test in Docker Container
         run: |
-          docker run -it be-image poetry run pytest
+          docker run be-image poetry run pytest
