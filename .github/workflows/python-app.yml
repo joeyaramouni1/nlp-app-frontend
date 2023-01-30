@@ -21,7 +21,7 @@ jobs:
         uses: docker/build-push-action@v2
         with:
           context: backend
-          file: ./Dockerfile
+          file: backend/Dockerfile
           tags: myimage:latest
           outputs: type=docker,dest=/tmp/myimage.tar
       - name: Upload artifact
