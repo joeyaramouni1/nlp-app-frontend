@@ -30,9 +30,9 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t fe-image ./text-summarizer-react-app/
-          docker run --rm fe-image npm ci --prefix ./text-summarizer-react-app/
+          docker build -t fe-image .
+          docker run --rm fe-image npm ci
 
       - name: Test with Docker
         run: |
-          docker run --rm fe-image npm test --prefix ./text-summarizer-react-app/
+          docker run --rm fe-image npm test
