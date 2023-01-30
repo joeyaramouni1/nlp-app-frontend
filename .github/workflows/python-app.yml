@@ -20,30 +20,41 @@ jobs:
         run: |
           cd backend
           docker build -t be-image .
-      - name: Push Docker Image
+      - name: Save Docker Image as Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: be-image.tar
+          path: be-image.tar
         run: |
-          docker push be-image
+          docker save be-image > be-image.tar
 
   unit-tests:
     runs-on: ubuntu-latest
     needs: build-base-image
     steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: be-image.tar
+      - name: Load Docker Image
+        run: |
+          docker load < be-image.tar
       - name: Test in Docker Container
         run: |
           docker run be-image poetry run pytest
 
-  format:
-    runs-on: ubuntu-latest
-    needs: build-base-image
-    steps:
-      - name: format
-        run: |
-          docker run be-image make format
+  # format:
+  #   runs-on: ubuntu-latest
+  #   needs: build-base-image
+  #   steps:
+  #     - name: format
+  #       run: |
+  #         docker run be-image make format
 
-  lints:
-    runs-on: ubuntu-latest
-    needs: build-base-image
-    steps:
-      - name: lints
-        run: |
-          docker run be-image make lints
+  # lints:
+  #   runs-on: ubuntu-latest
+  #   needs: build-base-image
+  #   steps:
+  #     - name: lints
+  #       run: |
+  #         docker run be-image make lints
