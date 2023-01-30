@@ -25,8 +25,6 @@ jobs:
         with:
           name: be-image.tar
           path: be-image.tar
-        run: |
-          docker save be-image > be-image.tar
 
   unit-tests:
     runs-on: ubuntu-latest
