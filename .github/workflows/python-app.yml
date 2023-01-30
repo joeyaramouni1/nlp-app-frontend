@@ -46,7 +46,7 @@ jobs:
           docker image ls -a
       - name: Test in Docker Container
         run: |
-          docker run be-image poetry run pytest
+          docker run myimage poetry run pytest
 
   # format:
   #   runs-on: ubuntu-latest
