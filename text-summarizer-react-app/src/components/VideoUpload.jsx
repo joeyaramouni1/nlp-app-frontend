@@ -67,7 +67,7 @@ function VideoUploader() {
           <TextOutput
             id="summaryOutput"
             value={summaryOutput}
-            rows={15}
+            rows={10}
             testid="summary-output"
           />
           <br />
@@ -91,7 +91,7 @@ function VideoUploader() {
           <TextOutput
             id="answerOutput"
             value={answerOutput}
-            rows={15}
+            rows={5}
             testid="answer-output"
           />
         </>

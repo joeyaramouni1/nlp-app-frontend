@@ -21,7 +21,7 @@ function TextSummarizer() {
         id="textInput"
         label="Enter Paragraph"
         value={textInput}
-        rows={5}
+        rows={10}
         onChange={handleChange}
       />
       <FetchSummaryData
