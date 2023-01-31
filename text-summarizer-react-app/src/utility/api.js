@@ -6,6 +6,8 @@ export const fetchTextSummary = (
   token,
   navigate
 ) => {
+  setError("");
+  setTextOutput("");
   setIsLoading(true);
   fetch("http://0.0.0.0:8000/summarize", {
     method: "POST",

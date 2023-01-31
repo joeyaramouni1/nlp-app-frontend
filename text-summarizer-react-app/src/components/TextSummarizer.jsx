@@ -22,8 +22,6 @@ function TextSummarizer() {
 
   // Handle button click and send request to the server
   function handleClick() {
-    setError("");
-    setTextOutput("");
     fetchTextSummary(
       textInput,
       setTextOutput,
