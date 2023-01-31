@@ -41,7 +41,6 @@ function VideoUploader() {
       });
 
       const output = await res;
-      console.log("we are here");
       if (output.status === 200) {
         return output.json().then((output) => {
           setTextOutput(output.convert);
