@@ -1,7 +1,11 @@
 import React from "react";
 
-function ErrorMessage({ error }) {
-  return error ? <p className="error">{error}</p> : null;
+function ErrorMessage({ error, testid }) {
+  return error ? (
+    <p className="error" data-testid={testid}>
+      {error}
+    </p>
+  ) : null;
 }
 
 export default ErrorMessage;

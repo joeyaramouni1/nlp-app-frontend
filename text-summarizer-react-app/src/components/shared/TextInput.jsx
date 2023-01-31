@@ -1,6 +1,6 @@
 import React from "react";
 
-function TextInput({ id, label, value, rows, onChange }) {
+function TextInput({ id, label, value, rows, onChange, testid }) {
   return (
     <div className="form-group">
       <label className="large-text" htmlFor={id}>
@@ -12,6 +12,7 @@ function TextInput({ id, label, value, rows, onChange }) {
         rows={rows}
         value={value}
         onChange={onChange}
+        data-testid={testid}
       />
     </div>
   );
