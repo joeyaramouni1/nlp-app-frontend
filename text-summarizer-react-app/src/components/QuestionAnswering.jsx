@@ -30,7 +30,7 @@ function QuestionAnswering() {
         id="textInput"
         label="Enter Paragraph"
         value={textInput}
-        rows={5}
+        rows={10}
         onChange={handleChange}
       />
       <TextInput
@@ -50,14 +50,7 @@ function QuestionAnswering() {
           setError(error);
         }}
       />
-      <br />
-      <TextOutput
-        id="textOutput"
-        label="Summary"
-        value={textOutput}
-        rows={5}
-        testid="Answer"
-      />
+      <TextOutput id="textOutput" value={textOutput} rows={5} testid="Answer" />
     </div>
   );
 }

@@ -2,7 +2,6 @@ import React from "react";
 import { render, fireEvent, act } from "@testing-library/react";
 import VideoUploader from "../components/VideoUpload";
 import { MemoryRouter } from "react-router-dom";
-import SpinnerComponent from "../components/shared/SpinnerComponent";
 
 describe("VideoUpload", () => {
   let getByTestId;
@@ -38,7 +37,7 @@ describe("VideoUpload", () => {
     });
     global.fetch = mockFetch;
     const uploadButton = getByText("Upload");
-    const textOutput = getByTestId("text-output");
+    const textOutput = getByTestId("convert-output");
 
     await act(async () => {
       fireEvent.click(uploadButton);
