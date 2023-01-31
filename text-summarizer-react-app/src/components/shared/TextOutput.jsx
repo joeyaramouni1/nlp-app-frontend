@@ -12,6 +12,7 @@ function TextOutput({ id, label, value, rows, testid }) {
         rows={rows}
         value={value}
         data-testid={testid}
+        readOnly
       />
     </div>
   );
