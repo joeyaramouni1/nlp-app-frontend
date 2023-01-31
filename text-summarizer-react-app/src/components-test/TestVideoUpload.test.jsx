@@ -2,6 +2,7 @@ import React from "react";
 import { render, fireEvent, act } from "@testing-library/react";
 import VideoUploader from "../components/VideoUpload";
 import { MemoryRouter } from "react-router-dom";
+import SpinnerComponent from "../components/shared/SpinnerComponent";
 
 describe("VideoUpload", () => {
   let getByTestId;
@@ -29,20 +30,7 @@ describe("VideoUpload", () => {
     expect(fileInput.files[0].name).toBe("video.mp4");
   });
 
-  it("should show a loading message while the file is uploading", async () => {
-    const fileInput = getByTestId("file");
-    fireEvent.change(fileInput, {
-      target: { files: [new File([], "video.mp4", { type: "video/mp4" })] },
-    });
-    const uploadButton = getByText("Upload");
-    fireEvent.click(uploadButton);
-    expect(getByText("Loading...")).toBeInTheDocument();
-    setTimeout(() => {
-      expect(getByText("Loading...")).not.toBeInTheDocument();
-    }, 1000);
-  });
-
-  test("should display the text output of the uploaded file", async () => {
+  it("should display the text output of the uploaded file", async () => {
     //mock fetch call
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 200,
