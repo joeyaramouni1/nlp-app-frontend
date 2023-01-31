@@ -1,13 +1,22 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { fetchTextSummary } from "../utility/api";
+import { Spinner } from "react-bootstrap";
 
 function VideoUploader() {
+  const token = localStorage.getItem("token");
+  const navigate = useNavigate();
+
+  // upload
   const [file, setFile] = useState(null);
   const [textOutput, setTextOutput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-  const token = localStorage.getItem("token");
-  const navigate = useNavigate();
+
+  // summarize
+  const [summarizedText, setSummarizedText] = useState("");
+  const [isSummarizing, setIsSummarizing] = useState(false);
+  const [errorSummary, setErrorSummary] = useState("");
 
   function handleFileChange(event) {
     setError("");
@@ -18,6 +27,7 @@ function VideoUploader() {
     setError("");
     setIsLoading(true);
     setTextOutput("");
+    setSummarizedText("");
     const data = new FormData();
     data.append("file", file);
 
@@ -31,6 +41,7 @@ function VideoUploader() {
       });
 
       const output = await res;
+      console.log("we are here");
       if (output.status === 200) {
         return output.json().then((output) => {
           setTextOutput(output.convert);
@@ -51,6 +62,17 @@ function VideoUploader() {
       setError(error.message);
       setIsLoading(false);
     }
+  }
+
+  function handleSummarize() {
+    fetchTextSummary(
+      textOutput,
+      setSummarizedText,
+      setErrorSummary,
+      setIsSummarizing,
+      token,
+      navigate
+    );
   }
   return (
     <div className="form-group">
@@ -73,10 +95,32 @@ function VideoUploader() {
         data-testid="text-output"
         className="form-control"
         id="textOutput"
-        rows="20"
+        rows="10"
         value={textOutput}
         readOnly
       />
+      <br />
+      <br />
+      {textOutput !== "" && (
+        <div>
+          {errorSummary && <p className="error"> {error}</p>}
+          <button onClick={handleSummarize}>Summarize</button>
+          {isSummarizing && <Spinner animation="border" variant="primary" />}
+          <br />
+          <br />
+          <label className="large-text" htmlFor="summarizedText">
+            Summarized Text
+          </label>
+          <textarea
+            data-testid="summarized-text"
+            className="form-control"
+            id="summarizedText"
+            rows="10"
+            value={summarizedText}
+            readOnly
+          />
+        </div>
+      )}
     </div>
   );
 }
