@@ -80,7 +80,7 @@ function VideoUploader() {
       <br />
       <input data-testid="file" type="file" onChange={handleFileChange} />
       <button onClick={handleUpload}>Upload</button>
-      {isLoading && <div>Loading...</div>}
+      {isLoading && <Spinner animation="border" variant="primary" />}
       <br />
       <br />
       <label className="large-text" htmlFor="textOutput">
