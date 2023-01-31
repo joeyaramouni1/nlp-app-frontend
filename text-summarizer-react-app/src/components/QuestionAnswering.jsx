@@ -56,7 +56,7 @@ function QuestionAnswering() {
         label="Summary"
         value={textOutput}
         rows={5}
-        testid={"Answer"}
+        testid="Answer"
       />
     </div>
   );
