@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import TextOutput from "./shared/TextOutput";
 import FetchConvertData from "./api/FetchConvertData";
 import FetchSummaryData from "./api/FetchSummaryData";
+import FetchAnswerData from "./api/FetchAnswerData";
+import TextInput from "./shared/TextInput";
 
 function VideoUploader() {
   // convert
@@ -10,12 +12,22 @@ function VideoUploader() {
   const [error, setError] = useState("");
 
   // summarize
-  const [summaryError, setSummaryError] = useState("");
   const [summaryOutput, setSummaryOutput] = useState("");
+  const [summaryError, setSummaryError] = useState("");
+
+  // answer
+  const [questionInput, setQuestionInput] = useState("");
+  const [answerOutput, setAnswerOutput] = useState("");
+  const [answerError, setAnswerError] = useState("");
 
   function handleFileChange(event) {
     setError("");
     setFile(event.target.files[0]);
+  }
+
+  function handleTextChange(event) {
+    setQuestionInput(event.target.value);
+    setAnswerError("");
   }
 
   return (
@@ -53,11 +65,34 @@ function VideoUploader() {
             }}
           />
           <TextOutput
-            id="textOutput"
-            label="Summary"
+            id="summaryOutput"
             value={summaryOutput}
             rows={15}
             testid="summary-output"
+          />
+          <br />
+          <TextInput
+            id="questionInput"
+            label="Enter Question"
+            value={questionInput}
+            rows={5}
+            onChange={handleTextChange}
+          />
+          <br />
+          <FetchAnswerData
+            textInput={textOutput}
+            questionInput={questionInput}
+            error={answerError}
+            onResult={(answerOutput, answerError) => {
+              setAnswerOutput(answerOutput);
+              setAnswerError(answerError);
+            }}
+          />
+          <TextOutput
+            id="answerOutput"
+            value={answerOutput}
+            rows={15}
+            testid="answer-output"
           />
         </>
       )}
