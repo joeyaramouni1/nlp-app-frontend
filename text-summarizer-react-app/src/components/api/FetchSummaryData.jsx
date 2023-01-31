@@ -4,15 +4,13 @@ import ErrorMessage from "../shared/ErrorMessage";
 import SpinnerComponent from "../shared/SpinnerComponent";
 import Button from "../shared/Button";
 
-function FetchSummaryData({ textInput, onResult }) {
+function FetchSummaryData({ textInput, error, onResult }) {
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
 
   // Handle button click and send request to the server
   function handleClick() {
-    setError("");
     setIsLoading(true);
     fetch("http://0.0.0.0:8000/summarize", {
       method: "POST",
@@ -25,7 +23,6 @@ function FetchSummaryData({ textInput, onResult }) {
       .then((res) => {
         if (res.status === 200) {
           return res.json().then((data) => {
-            setError("");
             setIsLoading(false);
             onResult(data.summary, "");
           });
@@ -33,7 +30,6 @@ function FetchSummaryData({ textInput, onResult }) {
           navigate("/login");
         } else if (res.status === 400) {
           return res.json().then((data) => {
-            setError(data.detail);
             setIsLoading(false);
             onResult("", data.detail);
           });
@@ -42,7 +38,6 @@ function FetchSummaryData({ textInput, onResult }) {
         }
       })
       .catch((error) => {
-        setError(error.message);
         setIsLoading(false);
         onResult("", error.message);
       });

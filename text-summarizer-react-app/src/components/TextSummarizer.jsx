@@ -26,6 +26,7 @@ function TextSummarizer() {
       />
       <FetchSummaryData
         textInput={textInput}
+        error={error}
         onResult={(summary, error) => {
           setTextOutput(summary);
           setError(error);
