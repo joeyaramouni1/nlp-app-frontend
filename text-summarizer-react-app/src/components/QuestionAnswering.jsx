@@ -2,12 +2,12 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState } from "react";
 import TextInput from "./shared/TextInput";
 import FetchAnswerData from "./api/FetchAnswerData";
-import TextOutput from "./shared/TextOutput";
+import HtmlOutput from "./shared/HtmlOutput";
 
 function QuestionAnswering() {
   const [textInput, setTextInput] = useState("");
   const [questionInput, setQuestionInput] = useState("");
-  const [textOutput, setTextOutput] = useState("");
+  const [htmlOutput, setHtmlOutput] = useState(null);
   const [error, setError] = useState("");
 
   function handleChange(event) {
@@ -45,12 +45,13 @@ function QuestionAnswering() {
         textInput={textInput}
         questionInput={questionInput}
         error={error}
-        onResult={(summary, error) => {
-          setTextOutput(summary);
+        onResult={(html, error) => {
+          setHtmlOutput(html);
           setError(error);
         }}
       />
-      <TextOutput id="textOutput" value={textOutput} rows={5} testid="Answer" />
+      <br />
+      <HtmlOutput html={htmlOutput} testid="answer" />
     </div>
   );
 }

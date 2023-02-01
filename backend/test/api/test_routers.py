@@ -60,7 +60,7 @@ def test_summarize_invalid_input(monkeypatch, summarization_input):
 
 def test_answer_valid_input(monkeypatch, q_and_a_input, q_and_a_output):
     monkeypatch.setattr(routers, "check_token_validity", MagicMock(return_value=True))
-    monkeypatch.setattr(routers, "q_and_a", MagicMock(return_value=q_and_a_output.answer))
+    monkeypatch.setattr(routers, "q_and_a_ktrain", MagicMock(return_value=q_and_a_output.answer))
     response = client.post("/answer", headers={"authorization": "valid_token"}, json=q_and_a_input.dict())
     assert response.status_code == 200
     assert response.json() == q_and_a_output.dict()
@@ -68,6 +68,6 @@ def test_answer_valid_input(monkeypatch, q_and_a_input, q_and_a_output):
 
 def test_answer_invalid_input(monkeypatch, q_and_a_input):
     monkeypatch.setattr(routers, "check_token_validity", MagicMock(return_value=True))
-    monkeypatch.setattr(routers, "q_and_a", MagicMock(side_effect=HTTPException(status_code=400)))
+    monkeypatch.setattr(routers, "q_and_a_ktrain", MagicMock(side_effect=HTTPException(status_code=400)))
     response = client.post("/answer", headers={"authorization": "valid_token"}, json=q_and_a_input.dict())
     assert response.status_code == 400

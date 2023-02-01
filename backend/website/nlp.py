@@ -1,80 +1,78 @@
 import os
 import re
+import shutil
+from cgitb import html
+from typing import List, Tuple
 
+import pandas as pd
 import whisper
 from fastapi import HTTPException
+from ktrain.text import SimpleQA
 from pydub import AudioSegment
 from summarizer import TransformerSummarizer
-from transformers import pipeline
 
-# summarization
-MIN_LENGTH = 15
-# q and a
-LENGTH_CONTEXT_THRESHOLD = int(1e6)
-LENGTH_QUESTION_THRESHOLD = int(1e2)
+from website.request import MIN_LENGTH, AnswerRequest, SummarizeRequest
+
 # video to text conversion
 CHUNK_LENGTH_MS = 50_000
 SILENT_LENGTH_MS = 10
 ALLOWED_EXTENSION = "mp4"
 CONVERTED_EXTENSION = "mp4"
 CONVERTED_FILE_PATH = f"website/audio_file/audio.{CONVERTED_EXTENSION}"
+INDEXDIR = "ktrain"
 
 
-def summarization(text: str) -> str:
-    """
-    Summarizes text using the GPT2-medium transformer model.
-
-    Parameters:
-        text (str): The text to be summarized.
-
-    Returns:
-        str: The summarized text.
-
-    Raises:
-        flash: If the number of characters in the text exceeds the threshold set by LENGTH_THRESHOLD.
-    """
-    if not isinstance(text, str):
-        raise HTTPException(status_code=400, detail="Paragraph must be of type string")
-
-    if len(text) < MIN_LENGTH:
-        raise HTTPException(status_code=400, detail=f"Paragraph must have {int(MIN_LENGTH)} or more characters")
-
+def summarization(summarize_request: SummarizeRequest) -> str:
     gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
-    return "".join(gpt2_model(text, min_length=MIN_LENGTH))
+    return "".join(gpt2_model(summarize_request.input, min_length=MIN_LENGTH))
 
 
-def q_and_a(context: str, question: str) -> str:
-    """
-    This function uses the transformers library to perform question answering on a given context and question.
+def q_and_a_ktrain(answer_request: AnswerRequest) -> str:
+    if os.path.isdir(INDEXDIR):
+        shutil.rmtree(INDEXDIR)
+    # TODO we do not want to reindex when the input text did not change
+    SimpleQA.initialize_index(INDEXDIR)
+    SimpleQA.index_from_list(
+        [answer_request.text_input],
+        INDEXDIR,
+        commit_every=len([answer_request.text_input]),
+        multisegment=True,
+        procs=4,
+        breakup_docs=True,
+    )
+    qa = SimpleQA(INDEXDIR)
+    answers = qa.ask(answer_request.question_input)
+    shutil.rmtree(INDEXDIR)
+    return ktrain_postprocess(answers)
 
-    Parameters:
-        context (str): The context in which the question should be answered.
-        question (str): The question that should be answered.
 
-    Returns:
-        str: The answer to the given question.
-
-    Raises:
-        flash: If the number of characters in the context is greater than the LENGTH_THRESHOLD.
-    """
-
-    if not isinstance(context, str) or not isinstance(question, str):
-        raise HTTPException(status_code=400, detail="Paragraph and question must be of type string")
-
-    if len(context) == 0 or len(context) > LENGTH_CONTEXT_THRESHOLD:
-        raise HTTPException(
-            status_code=400,
-            detail=f"The paragraph must have minimum 1 and maximum {int(LENGTH_CONTEXT_THRESHOLD)} characters",
+def ktrain_postprocess(answers: List[str]) -> Tuple[pd.DataFrame, html]:
+    if not answers:
+        return
+    dfdata = []
+    for a in answers:
+        answer_text = a["answer"]
+        snippet_html = (
+            "<div>"
+            + a["sentence_beginning"]
+            + " <font color='green'>"
+            + a["answer"]
+            + "</font> "
+            + a["sentence_end"]
+            + "</div>"
         )
-
-    if len(question) == 0 or len(question) > LENGTH_QUESTION_THRESHOLD:
-        raise HTTPException(
-            status_code=400,
-            detail=f"The question must have minimum 1 and maximum {int(LENGTH_QUESTION_THRESHOLD)} characters",
+        confidence = a["confidence"]
+        doc_key = a["reference"]
+        dfdata.append([answer_text, snippet_html, confidence, doc_key])
+    df = pd.DataFrame(
+        dfdata,
+        columns=["Candidate Answer", "Context", "Confidence", "Document Reference"],
+    )
+    if "\t" in answers[0]["reference"]:
+        df["Document Reference"] = df["Document Reference"].apply(
+            lambda x: '<a href="{}" target="_blank">{}</a>'.format(x.split("\t")[1], x.split("\t")[0])
         )
-
-    question_answering = pipeline("question-answering", model="distilbert-base-cased-distilled-squad")
-    return question_answering(context=context, question=question)["answer"]
+    return df, df.to_html(render_links=True, escape=False)
 
 
 def allowed_file(filename: str) -> bool:

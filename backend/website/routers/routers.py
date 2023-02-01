@@ -2,7 +2,7 @@ import jwt
 from fastapi import APIRouter, Header, HTTPException, UploadFile
 
 from website import response
-from website.nlp import q_and_a, summarization, video_to_text_whisper
+from website.nlp import q_and_a_ktrain, summarization, video_to_text_whisper
 from website.request import AnswerRequest, SummarizeRequest
 
 router = APIRouter()
@@ -25,11 +25,11 @@ def summarize(request: SummarizeRequest, authorization: str = Header(None)):
     return response.SummarizeResponse(summary=summary)
 
 
-@router.post("/answer", status_code=200, response_model=response.AnswerResponse)
+@router.post("/answer", status_code=200)
 def answer(request: AnswerRequest, authorization: str = Header(None)):
     check_token_validity(authorization)
-    answer = q_and_a(request.text_input, request.question_input)
-    return response.AnswerResponse(answer=answer)
+    answer = q_and_a_ktrain(request.text_input, request.question_input)
+    return {"answer": answer}
 
 
 # TODO should we use async?

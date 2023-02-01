@@ -12,6 +12,7 @@ function FetchAnswerData({ textInput, questionInput, error, onResult }) {
   // Handle button click and send request to the server
   function handleClick() {
     setIsLoading(true);
+    onResult("", "");
     fetch("http://0.0.0.0:8000/answer", {
       method: "POST",
       body: JSON.stringify({

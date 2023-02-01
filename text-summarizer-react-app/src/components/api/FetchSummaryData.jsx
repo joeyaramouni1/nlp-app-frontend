@@ -11,6 +11,7 @@ function FetchSummaryData({ textInput, error, onResult }) {
 
   // Handle button click and send request to the server
   function handleClick() {
+    onResult("", "");
     setIsLoading(true);
     fetch("http://0.0.0.0:8000/summarize", {
       method: "POST",

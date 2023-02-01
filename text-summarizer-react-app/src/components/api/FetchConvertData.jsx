@@ -11,6 +11,7 @@ function FetchConvertData({ file, error, onResult }) {
 
   // Handle button click and send request to the server
   async function handleUpload() {
+    onResult("", "");
     setIsLoading(true);
     const data = new FormData();
     data.append("file", file);

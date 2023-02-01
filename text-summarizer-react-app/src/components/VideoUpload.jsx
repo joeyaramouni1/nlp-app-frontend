@@ -4,6 +4,7 @@ import FetchConvertData from "./api/FetchConvertData";
 import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
 import TextInput from "./shared/TextInput";
+import HtmlOutput from "./shared/HtmlOutput";
 
 function VideoUploader() {
   // convert
@@ -88,12 +89,8 @@ function VideoUploader() {
               setAnswerError(answerError);
             }}
           />
-          <TextOutput
-            id="answerOutput"
-            value={answerOutput}
-            rows={5}
-            testid="answer-output"
-          />
+          <br />
+          <HtmlOutput html={answerOutput} testid="answer" />
         </>
       )}
     </div>

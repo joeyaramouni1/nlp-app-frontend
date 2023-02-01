@@ -1,3 +1,8 @@
+# def q_and_a(answer_request: AnswerRequest) -> str:
+#     question_answering = pipeline("question-answering", model="distilbert-base-cased-distilled-squad")
+#     return question_answering(context=answer_request.text_input, question=answer_request.question_input)["answer"]
+
+
 # def video_to_text_sr(file) -> str:
 #     # convert from mp4 --> wav
 #     audio = AudioSegment.from_file(file, format="mp4")
