@@ -1,8 +1,13 @@
 import os
 import re
+import shutil
+from cgitb import html
+from typing import List
 
+import pandas as pd
 import whisper
 from fastapi import HTTPException
+from ktrain.text import SimpleQA
 from pydub import AudioSegment
 from summarizer import TransformerSummarizer
 from transformers import pipeline
@@ -18,6 +23,7 @@ SILENT_LENGTH_MS = 10
 ALLOWED_EXTENSION = "mp4"
 CONVERTED_EXTENSION = "mp4"
 CONVERTED_FILE_PATH = f"website/audio_file/audio.{CONVERTED_EXTENSION}"
+INDEXDIR = "ktrain"
 
 
 def summarization(text: str) -> str:
@@ -75,6 +81,56 @@ def q_and_a(context: str, question: str) -> str:
 
     question_answering = pipeline("question-answering", model="distilbert-base-cased-distilled-squad")
     return question_answering(context=context, question=question)["answer"]
+
+
+class KTrain(SimpleQA):
+    def answers2df(self, answers: List[str]) -> pd.DataFrame:
+        dfdata = []
+        for a in answers:
+            answer_text = a["answer"]
+            snippet_html = (
+                "<div>"
+                + a["sentence_beginning"]
+                + " <font color='green'>"
+                + a["answer"]
+                + "</font> "
+                + a["sentence_end"]
+                + "</div>"
+            )
+            confidence = a["confidence"]
+            doc_key = a["reference"]
+            dfdata.append([answer_text, snippet_html, confidence, doc_key])
+        df = pd.DataFrame(
+            dfdata,
+            columns=["Candidate Answer", "Context", "Confidence", "Document Reference"],
+        )
+        if "\t" in answers[0]["reference"]:
+            df["Document Reference"] = df["Document Reference"].apply(
+                lambda x: '<a href="{}" target="_blank">{}</a>'.format(x.split("\t")[1], x.split("\t")[0])
+            )
+        return df
+
+    def answers2html(self, answers: List[str]) -> html:
+        if not answers:
+            return
+        df = self.answers2df(answers)
+
+        return df.to_html(render_links=True, escape=False)
+
+
+def q_and_a_ktrain(context: str, question: str) -> str:
+    if os.path.isdir(INDEXDIR):
+        shutil.rmtree(INDEXDIR)
+    KTrain.initialize_index(INDEXDIR)
+    KTrain.index_from_list(
+        [context], INDEXDIR, commit_every=len([context]), multisegment=True, procs=4, breakup_docs=True
+    )
+    qa = KTrain(INDEXDIR)
+    answers = qa.ask(question)
+    shutil.rmtree(INDEXDIR)
+    answer_html = qa.answers2html(answers)
+    print(answer_html)
+    return answer_html
 
 
 def allowed_file(filename: str) -> bool:
