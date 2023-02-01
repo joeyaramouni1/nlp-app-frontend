@@ -121,6 +121,7 @@ class KTrain(SimpleQA):
 def q_and_a_ktrain(context: str, question: str) -> str:
     if os.path.isdir(INDEXDIR):
         shutil.rmtree(INDEXDIR)
+    # TODO we do not want to reindex when the input text did not change
     KTrain.initialize_index(INDEXDIR)
     KTrain.index_from_list(
         [context], INDEXDIR, commit_every=len([context]), multisegment=True, procs=4, breakup_docs=True
