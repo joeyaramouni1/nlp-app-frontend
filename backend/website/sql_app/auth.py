@@ -12,7 +12,7 @@ from .database import SessionLocal, engine
 # TODO store in env variable
 SECRET_KEY = "secretkey"
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 240
+ACCESS_TOKEN_EXPIRE_MINUTES = 100_000
 
 models.Base.metadata.create_all(bind=engine)
 
