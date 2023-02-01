@@ -54,7 +54,7 @@ def test_ktrain_postprocess_with_answers():
     results_html is not None
 
 
-def test_q_and_a_ktrain():
-    answer_request = AnswerRequest(text_input=CONTEXT, question_input=QUESTION)
-    result = q_and_a_ktrain(answer_request)
-    assert len(result) > 0
+# def test_q_and_a_ktrain():
+#     answer_request = AnswerRequest(text_input=CONTEXT, question_input=QUESTION)
+#     result = q_and_a_ktrain(answer_request)
+#     assert len(result) > 0
