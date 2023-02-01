@@ -1,7 +1,6 @@
 import pandas as pd
 
-from website.nlp import ktrain_postprocess, q_and_a_ktrain
-from website.request import AnswerRequest
+from website.nlp import ktrain_postprocess
 
 CONTEXT = (
     "Deep learning is a subset of machine learning, which is essentially a neural network with three or more layers."

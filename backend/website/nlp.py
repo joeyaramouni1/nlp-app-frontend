@@ -10,7 +10,6 @@ from fastapi import HTTPException
 from ktrain.text import SimpleQA
 from pydub import AudioSegment
 from summarizer import TransformerSummarizer
-from transformers import pipeline
 
 from website.request import MIN_LENGTH, AnswerRequest, SummarizeRequest
 
@@ -26,11 +25,6 @@ INDEXDIR = "ktrain"
 def summarization(summarize_request: SummarizeRequest) -> str:
     gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
     return "".join(gpt2_model(summarize_request.input, min_length=MIN_LENGTH))
-
-
-# def q_and_a(answer_request: AnswerRequest) -> str:
-#     question_answering = pipeline("question-answering", model="distilbert-base-cased-distilled-squad")
-#     return question_answering(context=answer_request.text_input, question=answer_request.question_input)["answer"]
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> str:

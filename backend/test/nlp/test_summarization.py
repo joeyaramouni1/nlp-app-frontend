@@ -1,7 +1,7 @@
-from website.nlp import summarization
-from website.request import SummarizeRequest
+# from website.nlp import summarization
+# from website.request import SummarizeRequest
 
-TEXT = "This is a long paragraph that needs summarization. It contains multiple sentences and ideas."
+# TEXT = "This is a long paragraph that needs summarization. It contains multiple sentences and ideas."
 
 
 # def test_summarization_valid_input():
