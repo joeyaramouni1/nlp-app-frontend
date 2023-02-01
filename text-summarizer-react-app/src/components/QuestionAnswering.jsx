@@ -50,8 +50,11 @@ function QuestionAnswering() {
           setError(error);
         }}
       />
+      <br />
       {htmlOutput ? (
-        <div dangerouslySetInnerHTML={{ __html: htmlOutput }} />
+        <div>
+          <div dangerouslySetInnerHTML={{ __html: htmlOutput }} />
+        </div>
       ) : null}
     </div>
   );
