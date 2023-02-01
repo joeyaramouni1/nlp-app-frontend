@@ -88,11 +88,10 @@ function VideoUploader() {
               setAnswerError(answerError);
             }}
           />
-          <TextOutput
-            id="answerOutput"
-            value={answerOutput}
-            rows={5}
-            testid="answer-output"
+          <br />
+          <div
+            dangerouslySetInnerHTML={{ __html: answerOutput }}
+            data-testid="Answer"
           />
         </>
       )}
