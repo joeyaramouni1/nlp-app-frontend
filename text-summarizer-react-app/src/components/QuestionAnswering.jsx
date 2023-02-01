@@ -22,7 +22,6 @@ function QuestionAnswering() {
         break;
     }
   }
-  console.log(htmlOutput);
 
   return (
     <div className="form-group">
@@ -53,7 +52,10 @@ function QuestionAnswering() {
       <br />
       {htmlOutput ? (
         <div>
-          <div dangerouslySetInnerHTML={{ __html: htmlOutput }} />
+          <div
+            dangerouslySetInnerHTML={{ __html: htmlOutput }}
+            data-testid="Answer"
+          />
         </div>
       ) : null}
     </div>
