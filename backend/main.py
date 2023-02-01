@@ -9,7 +9,7 @@ app = FastAPI()
 origins = [
     "http://localhost:3000",
 ]
-# FIXME learn about security and update the below
+# FIXME learn about security and update below
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
