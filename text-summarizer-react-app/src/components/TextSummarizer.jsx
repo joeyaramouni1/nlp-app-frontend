@@ -5,7 +5,7 @@ import TextOutput from "./shared/TextOutput";
 import FetchSummaryData from "./api/FetchSummaryData";
 
 function TextSummarizer() {
-  // Declare state variables
+  // declare state variables
   const [textInput, setTextInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
   const [error, setError] = useState("");
