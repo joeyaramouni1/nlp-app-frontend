@@ -28,9 +28,9 @@ def summarization(summarize_request: SummarizeRequest) -> str:
     return "".join(gpt2_model(summarize_request.input, min_length=MIN_LENGTH))
 
 
-def q_and_a(answer_request: AnswerRequest) -> str:
-    question_answering = pipeline("question-answering", model="distilbert-base-cased-distilled-squad")
-    return question_answering(context=answer_request.text_input, question=answer_request.question_input)["answer"]
+# def q_and_a(answer_request: AnswerRequest) -> str:
+#     question_answering = pipeline("question-answering", model="distilbert-base-cased-distilled-squad")
+#     return question_answering(context=answer_request.text_input, question=answer_request.question_input)["answer"]
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> str:
