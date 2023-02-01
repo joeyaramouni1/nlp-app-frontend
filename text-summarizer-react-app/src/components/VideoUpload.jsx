@@ -4,6 +4,7 @@ import FetchConvertData from "./api/FetchConvertData";
 import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
 import TextInput from "./shared/TextInput";
+import HtmlOutput from "./shared/HtmlOutput";
 
 function VideoUploader() {
   // convert
@@ -89,10 +90,7 @@ function VideoUploader() {
             }}
           />
           <br />
-          <div
-            dangerouslySetInnerHTML={{ __html: answerOutput }}
-            data-testid="Answer"
-          />
+          <HtmlOutput html={answerOutput} testid="answer" />
         </>
       )}
     </div>

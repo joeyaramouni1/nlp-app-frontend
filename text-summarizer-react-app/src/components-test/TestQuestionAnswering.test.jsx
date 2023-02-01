@@ -71,7 +71,7 @@ describe("QuestionAnswering", () => {
     expect(mockFetch).toBeCalled();
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    const htmlOutput = getByTestId("Answer");
+    const htmlOutput = getByTestId("answer");
     expect(htmlOutput.innerHTML).toBe("<p>This is a valid answer.</p>");
   });
 });

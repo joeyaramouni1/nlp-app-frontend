@@ -2,6 +2,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState } from "react";
 import TextInput from "./shared/TextInput";
 import FetchAnswerData from "./api/FetchAnswerData";
+import HtmlOutput from "./shared/HtmlOutput";
 
 function QuestionAnswering() {
   const [textInput, setTextInput] = useState("");
@@ -50,14 +51,7 @@ function QuestionAnswering() {
         }}
       />
       <br />
-      {htmlOutput ? (
-        <div>
-          <div
-            dangerouslySetInnerHTML={{ __html: htmlOutput }}
-            data-testid="Answer"
-          />
-        </div>
-      ) : null}
+      <HtmlOutput html={htmlOutput} testid="answer" />
     </div>
   );
 }
