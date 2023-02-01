@@ -1,4 +1,3 @@
-
 launch.be:
 	docker-compose up --build  backend
 
