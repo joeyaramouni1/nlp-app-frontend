@@ -25,11 +25,11 @@ def summarize(request: SummarizeRequest, authorization: str = Header(None)):
     return response.SummarizeResponse(summary=summary)
 
 
-@router.post("/answer", status_code=200)
+@router.post("/answer", status_code=200, response_model=response.ConvertResponse)
 def answer(request: AnswerRequest, authorization: str = Header(None)):
     check_token_validity(authorization)
     answer = q_and_a_ktrain(request.text_input, request.question_input)
-    return {"answer": answer}
+    return response.ConvertResponse(answer=answer)
 
 
 # TODO should we use async?
