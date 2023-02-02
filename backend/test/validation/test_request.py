@@ -32,7 +32,7 @@ def test_answer_text_input_validator_invalid():
     text_input = "a" * (LENGTH_CONTEXT_THRESHOLD + 1)
     with pytest.raises(HTTPException) as exception:
         AnswerRequest(text_input=text_input, question_input="This is a test question input")
-    assert str(exception.value.detail) == (f"text_input must be between 0 and {LENGTH_CONTEXT_THRESHOLD} exclusive")
+    assert str(exception.value.detail) == (f"Text input must be between {MIN_LENGTH} and {LENGTH_CONTEXT_THRESHOLD} characters")
 
 
 def test_answer_question_input_validator_valid():
@@ -46,5 +46,5 @@ def test_question_input_validator_invalid():
     with pytest.raises(HTTPException) as exception:
         AnswerRequest(text_input="This is a test text input", question_input=question_input)
     assert str(exception.value.detail) == (
-        f"question_input must be between 0 and {LENGTH_QUESTION_THRESHOLD} exclusive"
+        f"Question input must be between {MIN_LENGTH} and {LENGTH_QUESTION_THRESHOLD} characters"
     )
