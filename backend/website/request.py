@@ -4,7 +4,7 @@ from pydantic import BaseModel, validator
 # summarization
 MIN_LENGTH = 15
 # q and a
-LENGTH_CONTEXT_THRESHOLD = int(1e6)
+LENGTH_CONTEXT_THRESHOLD = int(1e4)
 LENGTH_QUESTION_THRESHOLD = int(1e2)
 
 
@@ -24,16 +24,16 @@ class AnswerRequest(BaseModel):
 
     @validator("text_input")
     def text_input_validator(cls, v):  # noqa
-        if len(v) == 0 or len(v) >= LENGTH_CONTEXT_THRESHOLD:
+        if len(v) < MIN_LENGTH or len(v) >= LENGTH_CONTEXT_THRESHOLD:
             raise HTTPException(
-                status_code=400, detail=(f"text_input must be between 0 and {LENGTH_CONTEXT_THRESHOLD} exclusive")
+                status_code=400, detail=(f"Text input must be between {MIN_LENGTH} and {LENGTH_CONTEXT_THRESHOLD} characters")
             )
         return v
 
     @validator("question_input")
     def question_input_validator(cls, v):  # noqa
-        if len(v) == 0 or len(v) >= LENGTH_QUESTION_THRESHOLD:
+        if len(v) < MIN_LENGTH or len(v) >= LENGTH_QUESTION_THRESHOLD:
             raise HTTPException(
-                status_code=400, detail=(f"question_input must be between 0 and {LENGTH_QUESTION_THRESHOLD} exclusive")
+                status_code=400, detail=(f"Question input must be between {MIN_LENGTH} and {LENGTH_QUESTION_THRESHOLD} characters")
             )
         return v
