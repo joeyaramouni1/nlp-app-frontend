@@ -4,7 +4,7 @@ from pydantic import BaseModel, validator
 # summarization
 MIN_LENGTH = 15
 # q and a
-LENGTH_CONTEXT_THRESHOLD = int(1e4)
+LENGTH_CONTEXT_THRESHOLD = int(1e6)
 LENGTH_QUESTION_THRESHOLD = int(1e2)
 
 
