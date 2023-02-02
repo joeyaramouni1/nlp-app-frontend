@@ -1,0 +1,40 @@
+.context-qa {
+  position: absolute;
+  left: 10%;
+  top: 10%;
+  width: 40%;
+  height: 40%;
+}
+
+.question-qa {
+  position: absolute;
+  left: 60%;
+  top: 10%;
+  width: 30%;
+}
+
+.fetch-qa {
+  position: absolute;
+  left: 60%;
+  top: 35%;
+}
+
+.button-qa {
+  position: absolute;
+  left: 10%;
+  top: 85%;
+}
+
+.error-qa {
+  position: absolute;
+  left: 110%;
+  top: 12%;
+  white-space: nowrap;
+}
+
+.output-qa {
+  position: absolute;
+  left: 10%;
+  top: 70%;
+  width: 80%;
+}

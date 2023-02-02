@@ -48,8 +48,10 @@ function FetchAnswerData({ textInput, questionInput, error, onResult }) {
 
   return (
     <>
-      <div className="align-items">
+      <div className="buttons-qa">
         <Button onClick={handleClick} children="Answer" isLoading={isLoading} />
+      </div>
+      <div className="error-qa">
         <ErrorMessage error={error} />
       </div>
     </>

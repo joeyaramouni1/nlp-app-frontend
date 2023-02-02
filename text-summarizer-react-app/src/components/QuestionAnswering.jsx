@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import TextInput from "./shared/TextInput";
 import FetchAnswerData from "./api/FetchAnswerData";
 import HtmlOutput from "./shared/HtmlOutput";
+import "../styles/QuestionAnswering.css";
 
 function QuestionAnswering() {
   const [textInput, setTextInput] = useState("");
@@ -25,33 +26,39 @@ function QuestionAnswering() {
   }
 
   return (
-    <div className="form-group">
-      <TextInput
-        id="textInput"
-        label="Enter Paragraph"
-        value={textInput}
-        rows={10}
-        onChange={handleChange}
-      />
-      <TextInput
-        id="questionInput"
-        label="Enter Question"
-        value={questionInput}
-        rows={5}
-        onChange={handleChange}
-      />
-      <br />
-      <FetchAnswerData
-        textInput={textInput}
-        questionInput={questionInput}
-        error={error}
-        onResult={(html, error) => {
-          setHtmlOutput(html);
-          setError(error);
-        }}
-      />
-      <br />
-      <HtmlOutput html={htmlOutput} testid="answer" />
+    <div className="parent-qa">
+      <div className="context-qa">
+        <TextInput
+          id="textInput"
+          label="Enter Paragraph"
+          value={textInput}
+          rows={15}
+          onChange={handleChange}
+        />
+      </div>
+      <div className="question-qa">
+        <TextInput
+          id="questionInput"
+          label="Enter Question"
+          value={questionInput}
+          rows={5}
+          onChange={handleChange}
+        />
+      </div>
+      <div className="fetch-qa">
+        <FetchAnswerData
+          textInput={textInput}
+          questionInput={questionInput}
+          error={error}
+          onResult={(html, error) => {
+            setHtmlOutput(html);
+            setError(error);
+          }}
+        />
+      </div>
+      <div className="output-qa">
+        <HtmlOutput html={htmlOutput} testid="answer" />
+      </div>
     </div>
   );
 }
