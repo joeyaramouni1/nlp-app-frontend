@@ -20,15 +20,14 @@ def check_token_validity(authorization: str = Header(None)) -> None:
 @router.post("/summarize", status_code=200, response_model=response.SummarizeResponse)
 def summarize(request: SummarizeRequest, authorization: str = Header(None)):
     check_token_validity(authorization)
-    input_text = request.input
-    summary = summarization(input_text)
+    summary = summarization(request)
     return response.SummarizeResponse(summary=summary)
 
 
 @router.post("/answer", status_code=200)
 def answer(request: AnswerRequest, authorization: str = Header(None)):
     check_token_validity(authorization)
-    answer = q_and_a_ktrain(request.text_input, request.question_input)
+    answer = q_and_a_ktrain(request)
     return {"answer": answer}
 
 
