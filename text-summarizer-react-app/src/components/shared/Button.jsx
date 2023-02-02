@@ -1,4 +1,5 @@
 import React from "react";
+import SpinnerComponent from "./SpinnerComponent";
 
 function Button({ onClick, children, testid, isLoading }) {
   return (
@@ -8,15 +9,7 @@ function Button({ onClick, children, testid, isLoading }) {
       className={`${isLoading ? "disabled" : ""} btn btn-primary`}
       disabled={isLoading}
     >
-      {isLoading ? (
-        <span
-          className="spinner-border spinner-border-sm mr-2"
-          role="status"
-          aria-hidden="true"
-        ></span>
-      ) : (
-        children
-      )}
+      <SpinnerComponent isLoading={isLoading} children={children} />
     </button>
   );
 }
