@@ -43,7 +43,7 @@ def q_and_a_ktrain(answer_request: AnswerRequest) -> str:
     qa = SimpleQA(INDEXDIR)
     answers = qa.ask(answer_request.question_input)
     shutil.rmtree(INDEXDIR)
-    return ktrain_postprocess(answers)
+    return ktrain_postprocess(answers)[1]
 
 
 def ktrain_postprocess(answers: List[str]) -> Tuple[pd.DataFrame, html]:
