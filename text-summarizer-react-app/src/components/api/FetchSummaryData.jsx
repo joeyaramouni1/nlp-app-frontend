@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ErrorMessage from "../shared/ErrorMessage";
-import SpinnerComponent from "../shared/SpinnerComponent";
 import Button from "../shared/Button";
 
 function FetchSummaryData({ textInput, error, onResult }) {
@@ -47,8 +46,11 @@ function FetchSummaryData({ textInput, error, onResult }) {
   return (
     <>
       <ErrorMessage error={error} />
-      <Button onClick={handleClick} children="Summarize" />
-      <SpinnerComponent isLoading={isLoading} />
+      <Button
+        onClick={handleClick}
+        children="Summarize"
+        isLoading={isLoading}
+      />
     </>
   );
 }

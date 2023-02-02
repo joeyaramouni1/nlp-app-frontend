@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ErrorMessage from "../shared/ErrorMessage";
-import SpinnerComponent from "../shared/SpinnerComponent";
 import Button from "../shared/Button";
 
 function FetchConvertData({ file, error, onResult }) {
@@ -50,8 +49,7 @@ function FetchConvertData({ file, error, onResult }) {
   return (
     <>
       <ErrorMessage error={error} testid={"error-message"} />
-      <Button onClick={handleUpload} children="Upload" />
-      <SpinnerComponent isLoading={isLoading} />
+      <Button onClick={handleUpload} children="Upload" isLoading={isLoading} />
     </>
   );
 }
