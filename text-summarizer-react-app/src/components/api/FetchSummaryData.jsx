@@ -45,12 +45,14 @@ function FetchSummaryData({ textInput, error, onResult }) {
 
   return (
     <>
-      <ErrorMessage error={error} />
-      <Button
-        onClick={handleClick}
-        children="Summarize"
-        isLoading={isLoading}
-      />
+      <div className="align-items">
+        <Button
+          onClick={handleClick}
+          children="Summarize"
+          isLoading={isLoading}
+        />
+        <ErrorMessage error={error} />
+      </div>
     </>
   );
 }

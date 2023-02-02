@@ -48,8 +48,14 @@ function FetchConvertData({ file, error, onResult }) {
 
   return (
     <>
-      <ErrorMessage error={error} testid={"error-message"} />
-      <Button onClick={handleUpload} children="Upload" isLoading={isLoading} />
+      <div className="align-items">
+        <Button
+          onClick={handleUpload}
+          children="Upload"
+          isLoading={isLoading}
+        />
+        <ErrorMessage error={error} testid={"error-message"} />
+      </div>
     </>
   );
 }
