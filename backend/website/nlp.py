@@ -66,7 +66,7 @@ def ktrain_postprocess(answers: List[str]) -> Tuple[pd.DataFrame, html]:
         dfdata.append([answer_text, snippet_html, confidence, doc_key])
     df = pd.DataFrame(
         dfdata,
-        columns=["Candidate Answer", "Context", "Confidence", "Document Reference"],
+        columns=["Candidate Answer", "Context", "Relative Confidence", "Document Reference"],
     )
     if "\t" in answers[0]["reference"]:
         df["Document Reference"] = df["Document Reference"].apply(
