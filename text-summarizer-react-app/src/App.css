@@ -1,3 +1,10 @@
+body {
+  background-image: url("./images/background-image.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
 /* text input & output */
 .large-text {
   font-size: 25px;
