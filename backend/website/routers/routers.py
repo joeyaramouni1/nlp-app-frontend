@@ -27,7 +27,7 @@ def summarize(request: SummarizeRequest, authorization: str = Header(None)):
 @router.post("/answer", status_code=200)
 def answer(request: AnswerRequest, authorization: str = Header(None)):
     check_token_validity(authorization)
-    answer = q_and_a_ktrain(request)[0]
+    answer = q_and_a_ktrain(request)
     return {"answer": answer}
 
 
