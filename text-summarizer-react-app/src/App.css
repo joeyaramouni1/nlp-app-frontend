@@ -23,3 +23,16 @@
   background-color: #f2f2f2;
   font-weight: bold;
 }
+
+.disabled {
+  cursor: not-allowed !important;
+  opacity: 0.65;
+}
+
+.btn {
+  height: 35px;
+  width: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
