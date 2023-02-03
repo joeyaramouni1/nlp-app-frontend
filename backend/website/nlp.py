@@ -2,7 +2,7 @@ import os
 import re
 import shutil
 from cgitb import html
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 import pandas as pd
 import whisper
@@ -10,7 +10,6 @@ from fastapi import HTTPException
 from ktrain.text import SimpleQA
 from pydub import AudioSegment
 from summarizer import TransformerSummarizer
-from typing import Optional
 
 from website.request import MIN_LENGTH, AnswerRequest, SummarizeRequest
 

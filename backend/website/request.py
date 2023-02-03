@@ -26,7 +26,8 @@ class AnswerRequest(BaseModel):
     def text_input_validator(cls, v):  # noqa
         if len(v) < MIN_LENGTH or len(v) >= LENGTH_CONTEXT_THRESHOLD:
             raise HTTPException(
-                status_code=400, detail=(f"Text input must be between {MIN_LENGTH} and {LENGTH_CONTEXT_THRESHOLD} characters")
+                status_code=400,
+                detail=(f"Text input must be between {MIN_LENGTH} and {LENGTH_CONTEXT_THRESHOLD} characters"),  # noqa
             )
         return v
 
@@ -34,6 +35,9 @@ class AnswerRequest(BaseModel):
     def question_input_validator(cls, v):  # noqa
         if len(v) < MIN_LENGTH or len(v) >= LENGTH_QUESTION_THRESHOLD:
             raise HTTPException(
-                status_code=400, detail=(f"Question input must be between {MIN_LENGTH} and {LENGTH_QUESTION_THRESHOLD} characters")
+                status_code=400,
+                detail=(
+                    f"Question input must be between {MIN_LENGTH} and {LENGTH_QUESTION_THRESHOLD} characters"
+                ),  # noqa
             )
         return v
