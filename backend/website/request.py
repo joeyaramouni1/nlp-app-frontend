@@ -5,7 +5,7 @@ from pydantic import BaseModel, validator
 MIN_LENGTH = 15
 # q and a
 LENGTH_CONTEXT_THRESHOLD = int(1e6)
-LENGTH_QUESTION_THRESHOLD = int(1e2)
+LENGTH_QUESTION_THRESHOLD = int(1e3)
 
 
 class SummarizeRequest(BaseModel):
