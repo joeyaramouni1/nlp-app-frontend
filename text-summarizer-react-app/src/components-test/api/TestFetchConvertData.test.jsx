@@ -24,7 +24,7 @@ describe("FetchConvertData component", () => {
       "Here is the converion",
       "",
       "convert",
-      "Upload"
+      "Convert"
     );
   });
 
@@ -35,7 +35,7 @@ describe("FetchConvertData component", () => {
       "",
       "received an error",
       "convert",
-      "Upload"
+      "Convert"
     );
   });
 });

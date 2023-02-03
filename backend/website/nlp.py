@@ -2,7 +2,7 @@ import os
 import re
 import shutil
 from cgitb import html
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 import pandas as pd
 import whisper
@@ -27,7 +27,7 @@ def summarization(summarize_request: SummarizeRequest) -> str:
     return "".join(gpt2_model(summarize_request.input, min_length=MIN_LENGTH))
 
 
-def q_and_a_ktrain(answer_request: AnswerRequest) -> str:
+def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
     if os.path.isdir(INDEXDIR):
         shutil.rmtree(INDEXDIR)
     # TODO we do not want to reindex when the input text did not change
@@ -43,10 +43,11 @@ def q_and_a_ktrain(answer_request: AnswerRequest) -> str:
     qa = SimpleQA(INDEXDIR)
     answers = qa.ask(answer_request.question_input)
     shutil.rmtree(INDEXDIR)
-    return ktrain_postprocess(answers)
+    results = ktrain_postprocess(answers)
+    return results[1] if results else results
 
 
-def ktrain_postprocess(answers: List[str]) -> Tuple[pd.DataFrame, html]:
+def ktrain_postprocess(answers: List[str]) -> Optional[Tuple[pd.DataFrame, html]]:
     if not answers:
         return
     dfdata = []
@@ -66,7 +67,7 @@ def ktrain_postprocess(answers: List[str]) -> Tuple[pd.DataFrame, html]:
         dfdata.append([answer_text, snippet_html, confidence, doc_key])
     df = pd.DataFrame(
         dfdata,
-        columns=["Candidate Answer", "Context", "Confidence", "Document Reference"],
+        columns=["Candidate Answer", "Context", "Relative Confidence", "Document Reference"],
     )
     if "\t" in answers[0]["reference"]:
         df["Document Reference"] = df["Document Reference"].apply(

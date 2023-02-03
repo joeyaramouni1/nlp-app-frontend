@@ -1,12 +1,16 @@
 import React from "react";
+import SpinnerComponent from "./SpinnerComponent";
 
-function Button({ onClick, children, testid }) {
+function Button({ onClick, children, testid, isLoading }) {
   return (
-    <div className="form-group">
-      <button onClick={onClick} data-testid={testid}>
-        {children}
-      </button>
-    </div>
+    <button
+      onClick={onClick}
+      data-testid={testid}
+      className={`${isLoading ? "disabled" : ""} btn btn-spin btn-primary`}
+      disabled={isLoading}
+    >
+      <SpinnerComponent isLoading={isLoading} children={children} />
+    </button>
   );
 }
 

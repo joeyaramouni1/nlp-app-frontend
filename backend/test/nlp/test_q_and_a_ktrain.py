@@ -46,7 +46,7 @@ def test_ktrain_postprocess_with_answers():
                 '<a href="http://www.reference2.com" target="_blank">Key 2</a>',
             ],
         ],
-        columns=["Candidate Answer", "Context", "Confidence", "Document Reference"],
+        columns=["Candidate Answer", "Context", "Relative Confidence", "Document Reference"],
     )
     result_df, results_html = ktrain_postprocess(answers)
     assert expected_df.equals(result_df)

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ErrorMessage from "../shared/ErrorMessage";
-import SpinnerComponent from "../shared/SpinnerComponent";
 import Button from "../shared/Button";
 
 function FetchAnswerData({ textInput, questionInput, error, onResult }) {
@@ -49,9 +48,12 @@ function FetchAnswerData({ textInput, questionInput, error, onResult }) {
 
   return (
     <>
-      <ErrorMessage error={error} />
-      <Button onClick={handleClick} children="Answer" />
-      <SpinnerComponent isLoading={isLoading} testid="spinner" />
+      <div className="buttons-qa">
+        <Button onClick={handleClick} children="Answer" isLoading={isLoading} />
+      </div>
+      <div className="error-qa">
+        <ErrorMessage error={error} />
+      </div>
     </>
   );
 }

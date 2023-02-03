@@ -1,10 +1,14 @@
 import React from "react";
-import { Spinner } from "react-bootstrap";
 
-function SpinnerComponent({ isLoading, testid }) {
+function SpinnerComponent({ isLoading, testid = "spinner", children }) {
   return isLoading ? (
-    <Spinner animation="border" variant="primary" data-testid={testid} />
-  ) : null;
+    <span
+      className="spinner-border spinner-border-sm mr-2"
+      data-testid={testid}
+    />
+  ) : (
+    children
+  );
 }
 
 export default SpinnerComponent;

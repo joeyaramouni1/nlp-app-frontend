@@ -17,7 +17,7 @@ describe("VideoUpload", () => {
 
   it("should display the file input and upload button", () => {
     expect(getByTestId("file")).toBeInTheDocument();
-    expect(getByText("Upload")).toBeInTheDocument();
+    expect(getByText("Convert")).toBeInTheDocument();
   });
 
   it("should update the file state when a file is selected", () => {
@@ -36,7 +36,7 @@ describe("VideoUpload", () => {
       json: () => Promise.resolve({ convert: "This is the conversion" }),
     });
     global.fetch = mockFetch;
-    const uploadButton = getByText("Upload");
+    const uploadButton = getByText("Convert");
     const textOutput = getByTestId("convert-output");
 
     await act(async () => {
@@ -49,7 +49,7 @@ describe("VideoUpload", () => {
   });
 
   it("should display an error message if the upload fails", async () => {
-    const uploadButton = getByText("Upload");
+    const uploadButton = getByText("Convert");
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 400,
       json: () => Promise.resolve({ detail: "Error during conversion" }),

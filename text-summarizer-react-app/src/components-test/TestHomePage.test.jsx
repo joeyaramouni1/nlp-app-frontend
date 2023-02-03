@@ -20,7 +20,7 @@ describe("HomePage", () => {
     ).toBeInTheDocument();
     expect(
       getByText(
-        "It will allow you to summarize text, answer questions, and more!"
+        "It will allow you to summarize text, answer questions, convert video to text, and more!"
       )
     ).toBeInTheDocument();
     expect(getByText("Start Analyzing")).toBeInTheDocument();
