@@ -48,12 +48,14 @@ function FetchConvertData({ file, error, onResult }) {
 
   return (
     <>
-      <div className="align-items">
+      <div className="button-vu">
         <Button
           onClick={handleUpload}
-          children="Upload"
+          children="Convert"
           isLoading={isLoading}
         />
+      </div>
+      <div className="error-vu">
         <ErrorMessage error={error} testid={"error-message"} />
       </div>
     </>
