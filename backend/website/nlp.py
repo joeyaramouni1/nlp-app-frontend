@@ -10,6 +10,7 @@ from fastapi import HTTPException
 from ktrain.text import SimpleQA
 from pydub import AudioSegment
 from summarizer import TransformerSummarizer
+from typing import Optional
 
 from website.request import MIN_LENGTH, AnswerRequest, SummarizeRequest
 
@@ -27,7 +28,7 @@ def summarization(summarize_request: SummarizeRequest) -> str:
     return "".join(gpt2_model(summarize_request.input, min_length=MIN_LENGTH))
 
 
-def q_and_a_ktrain(answer_request: AnswerRequest) -> str:
+def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
     if os.path.isdir(INDEXDIR):
         shutil.rmtree(INDEXDIR)
     # TODO we do not want to reindex when the input text did not change
@@ -43,10 +44,11 @@ def q_and_a_ktrain(answer_request: AnswerRequest) -> str:
     qa = SimpleQA(INDEXDIR)
     answers = qa.ask(answer_request.question_input)
     shutil.rmtree(INDEXDIR)
-    return ktrain_postprocess(answers)[1]
+    results = ktrain_postprocess(answers)
+    return results[1] if results else results
 
 
-def ktrain_postprocess(answers: List[str]) -> Tuple[pd.DataFrame, html]:
+def ktrain_postprocess(answers: List[str]) -> Optional[Tuple[pd.DataFrame, html]]:
     if not answers:
         return
     dfdata = []
