@@ -8,16 +8,21 @@ function FetchSaveData({ textInput }) {
   const token = localStorage.getItem("token");
   const userId = jwtDecode(token).sub;
   const navigate = useNavigate();
-  const [confirmation, setConfirmation] = useState("");
-  const [error, setError] = useState("");
   const [title, setTitle] = useState("");
+  const [message, setMessage] = useState("");
+  const [showMessage, setShowMessage] = useState(false);
+  const [error, setError] = useState(false);
 
   // Handle button click and send request to the server
   function handleClick() {
     if (!title) {
-      setError("Please enter a title");
+      setError(true);
+      setMessage("Please enter a title");
+      setShowMessage(true);
       return;
     }
+
+    console.log(error);
 
     setIsLoading(true);
     fetch(`http://0.0.0.0:8000/users/${userId}/items/`, {
@@ -32,16 +37,19 @@ function FetchSaveData({ textInput }) {
       },
     })
       .then((res) => {
-        console.log("we are here!!");
         if (res.status === 200) {
           setIsLoading(false);
-          setConfirmation("Item has been successfully added!");
+          setMessage("Item has been successfully added");
+          setError(false);
+          setShowMessage(true);
         } else if (res.status === 401) {
           navigate("/login");
         } else if (res.status === 400) {
           return res.json().then((data) => {
-            setConfirmation(data.detail);
+            setMessage(data.detail);
             setIsLoading(false);
+            setError(true);
+            setShowMessage(true);
           });
         } else {
           throw new Error("An unknown error occurred");
@@ -49,32 +57,31 @@ function FetchSaveData({ textInput }) {
       })
       .catch((error) => {
         setIsLoading(false);
-        setError(error.message);
+        setMessage(error.message);
+        setError(true);
+        setShowMessage(true);
       });
   }
 
-  console.log("message", confirmation);
-  console.log("error", error);
-
   return (
-    <>
+    <div>
       <div className="title-save">
         <input
           type="text"
-          placeholder="Title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          placeholder="Enter title"
         />
       </div>
       <div className="button-save">
         <Button onClick={handleClick} children="Save" isLoading={isLoading} />
       </div>
-      {error ? (
-        <div className="error-save">{error}</div>
-      ) : (
-        <div className="message-save">{confirmation}</div>
+      {showMessage && (
+        <div className={error ? "error-save" : "confirmation-save"}>
+          {message}
+        </div>
       )}
-    </>
+    </div>
   );
 }
 
