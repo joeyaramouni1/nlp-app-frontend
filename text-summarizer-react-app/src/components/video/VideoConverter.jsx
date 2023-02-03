@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import TextOutput from "../shared/TextOutput";
 import FetchConvertData from "../api/FetchConvertData";
-import "../../styles/VideoUpload.css";
+import "../../styles/video/VideoConverter.css";
 
 function VideoConverter({ onResult }) {
   // convert

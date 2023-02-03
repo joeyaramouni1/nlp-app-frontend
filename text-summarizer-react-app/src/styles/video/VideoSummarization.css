@@ -1,0 +1,19 @@
+.fetch-summarizer-vu {
+  position: absolute;
+  left: 10%;
+  top: 78%;
+  width: 30%;
+}
+
+.error-summarizer {
+  position: absolute;
+  left: 30%;
+  top: 10%;
+}
+
+.summarizer-output-vu {
+  position: absolute;
+  left: 60%;
+  top: 20%;
+  width: 30%;
+}

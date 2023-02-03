@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import FetchAnswerData from "../api/FetchAnswerData";
 import TextInput from "../shared/TextInput";
 import HtmlOutput from "../shared/HtmlOutput";
-import "../../styles/VideoUpload.css";
+import "../../styles/video/VideoQA.css";
 
 function VideoQA({ textOutput }) {
   // answer

@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import "../styles/VideoUpload.css";
 import VideoConverter from "./video/VideoConverter";
 import VideoSummarization from "./video/VideoSummarization";
 import VideoQA from "./video/VideoQA";
+import VideoSaver from "./video/VideoSaver";
 
 function VideoUploader() {
   // convert
@@ -17,6 +17,7 @@ function VideoUploader() {
       />
       <VideoSummarization textOutput={textOutput} />
       <VideoQA textOutput={textOutput} />
+      <VideoSaver textOutput={textOutput} />
     </div>
   );
 }

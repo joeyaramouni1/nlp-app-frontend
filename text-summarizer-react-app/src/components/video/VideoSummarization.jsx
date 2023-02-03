@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import TextOutput from "../shared/TextOutput";
 import FetchSummaryData from "../api/FetchSummaryData";
-import "../../styles/VideoUpload.css";
+import "../../styles/video/VideoSummarization.css";
 
-function VideoUploader({ textOutput }) {
+function VideoSummarization({ textOutput }) {
   // summarize
   const [summaryOutput, setSummaryOutput] = useState("");
   const [summaryError, setSummaryError] = useState("");
@@ -37,4 +37,4 @@ function VideoUploader({ textOutput }) {
   );
 }
 
-export default VideoUploader;
+export default VideoSummarization;
