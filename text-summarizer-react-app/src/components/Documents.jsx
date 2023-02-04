@@ -19,9 +19,18 @@ const ItemList = ({ items }) => (
 export default function ItemContainer() {
   const [items, setItems] = useState([]);
   const token = localStorage.getItem("token");
-  const userId = jwtDecode(token).sub;
+  let userId;
+
+  try {
+    userId = jwtDecode(token).sub;
+  } catch (error) {
+    console.error(error);
+  }
 
   useEffect(() => {
+    if (!userId) {
+      return;
+    }
     fetch(`http://0.0.0.0:8000/users/${userId}/items/`, {
       headers: {
         Authorization: token,

@@ -15,6 +15,7 @@ function App() {
   const ProtectedTextSummarizer = withAuth(TextSummarizer);
   const ProtectedQuestionAnswering = withAuth(QuestionAnswering);
   const ProtectedVideoUpload = withAuth(VideoUpload);
+  const ProtectedDocuments = withAuth(Documents);
 
   return (
     <div>
@@ -26,7 +27,7 @@ function App() {
         <Route path="/summarize" element={<ProtectedTextSummarizer />} />
         <Route path="/answer" element={<ProtectedQuestionAnswering />} />
         <Route path="/upload" element={<ProtectedVideoUpload />} />
-        <Route path="/documents" element={<Documents />} />
+        <Route path="/documents" element={<ProtectedDocuments />} />
       </Routes>
     </div>
   );
