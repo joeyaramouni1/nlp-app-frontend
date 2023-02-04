@@ -30,7 +30,7 @@ export default function ItemContainer() {
       .then((response) => response.json())
       .then((items) => setItems(items))
       .catch((error) => console.error(error));
-  }, []);
+  });
 
   return <ItemList items={items} />;
 }
