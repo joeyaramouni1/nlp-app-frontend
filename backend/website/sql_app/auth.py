@@ -3,6 +3,7 @@ from typing import Union
 
 import jwt
 from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi.responses import JSONResponse
 from passlib.hash import pbkdf2_sha256
 from sqlalchemy.orm import Session
 
@@ -76,6 +77,14 @@ def create_item_for_user(
 ):
     check_token_validity(authorization)
     return crud.create_user_item(db=db, item=item, user_id=user_id)
+
+
+@auth.get("/users/{user_id}/items/")
+def extract_items_for_user(user_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
+    check_token_validity(authorization)
+    user = db.query(models.User).filter(models.User.id == user_id).first()
+    items_list = [item.to_dict() for item in user.items]
+    return JSONResponse(content=items_list)
 
 
 @auth.get("/users/", response_model=list[schemas.User])
