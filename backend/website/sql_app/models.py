@@ -24,3 +24,6 @@ class Item(Base):
     owner_id = Column(Integer, ForeignKey("users.id"))
 
     owner = relationship("User", back_populates="items")
+
+    def to_dict(self):
+        return {"id": self.id, "title": self.title, "description": self.description, "owner_id": self.owner_id}

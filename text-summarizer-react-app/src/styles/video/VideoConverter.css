@@ -1,0 +1,27 @@
+.upload-video-vu {
+  position: absolute;
+  left: 15%;
+  top: 12%;
+  width: 30%;
+}
+
+.fetch-conversion-vu {
+  position: absolute;
+  left: 37%;
+  top: 12%;
+  width: 30%;
+}
+
+.error-vu {
+  position: absolute;
+  left: 30%;
+  top: 12%;
+  width: 30%;
+}
+
+.output-video-vu {
+  position: absolute;
+  left: 10%;
+  top: 20%;
+  width: 30%;
+}

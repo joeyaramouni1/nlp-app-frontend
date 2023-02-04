@@ -2,6 +2,7 @@ import React from "react";
 import { render, fireEvent, act } from "@testing-library/react";
 import VideoUploader from "../components/VideoUpload";
 import { MemoryRouter } from "react-router-dom";
+import jwtDecode from "jwt-decode";
 
 describe("VideoUpload", () => {
   let getByTestId;
@@ -30,12 +31,21 @@ describe("VideoUpload", () => {
   });
 
   it("should display the text output of the uploaded file", async () => {
-    //mock fetch call
+    // mock the token
+    const token =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+    localStorage.setItem("token", token);
+
+    // mock the decoded content of the token
+    jest.spyOn(jwtDecode, "default").mockImplementation(() => ({ sub: 123 }));
+
+    // mock fetch call
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 200,
       json: () => Promise.resolve({ convert: "This is the conversion" }),
     });
     global.fetch = mockFetch;
+
     const uploadButton = getByText("Convert");
     const textOutput = getByTestId("convert-output");
 
@@ -45,7 +55,6 @@ describe("VideoUpload", () => {
     expect(mockFetch).toBeCalled();
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(textOutput.value).toBe("This is the conversion");
-    // expecting text area output with the converted text
   });
 
   it("should display an error message if the upload fails", async () => {

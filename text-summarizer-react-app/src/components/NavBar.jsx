@@ -70,6 +70,11 @@ export default function NavBar() {
                   Video Analysis
                 </Link>
               </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/documents">
+                  Saved Documents
+                </Link>
+              </li>
             </>
           )}
         </ul>
