@@ -17,13 +17,19 @@ def db():
 
 @pytest.fixture
 def user_db():
-    return models.User(id=123, email="abc@gmail.com")
+    return models.User(id=987, email="fsk@gmail.com")
 
 
 @pytest.fixture
 def user_create():
     user_create = {"email": "abc@example.com", "password": "P@ssw0rd", "confirm_password": "P@ssw0rd"}
     return schemas.UserCreate(**user_create)
+
+
+@pytest.fixture
+def user_item_create():
+    user_item_create = {"title": "abc", "description": "abc"}
+    return schemas.ItemCreate(**user_item_create)
 
 
 def test_get_user(db: Session, user_db):
@@ -65,4 +71,19 @@ def test_create_user(db: Session, user_create):
     db_user_from_db = db.query(models.User).filter(models.User.email == user_create.email).first()
     assert db_user_from_db == db_user
     db.delete(db_user)
+    db.commit()
+
+
+def test_create_user_item(db: Session, user_db, user_item_create):
+    # create user
+    db.add(user_db)
+    db.commit()
+    # add item
+    db_item = crud.create_user_item(db, user_item_create, user_db.id)
+    db_user_from_db = db.query(models.User).filter(models.User.email == user_db.email).first()
+    db_item_from_db = db_user_from_db.items[0]
+    assert db_item == db_item_from_db
+    assert db_item.title == db_item_from_db.title
+    assert db_item.description == db_item_from_db.description
+    db.delete(user_db)
     db.commit()
