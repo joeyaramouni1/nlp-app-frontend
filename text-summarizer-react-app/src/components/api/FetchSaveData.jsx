@@ -6,7 +6,12 @@ import jwtDecode from "jwt-decode";
 function FetchSaveData({ textInput }) {
   const [isLoading, setIsLoading] = useState(false);
   const token = localStorage.getItem("token");
-  const userId = jwtDecode(token).sub;
+  let userId;
+  try {
+    userId = jwtDecode(token).sub;
+  } catch (error) {
+    console.log(error);
+  }
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
@@ -15,14 +20,14 @@ function FetchSaveData({ textInput }) {
 
   // Handle button click and send request to the server
   function handleClick() {
-    if (!title) {
+    if (!userId) {
+      return;
+    } else if (!title) {
       setError(true);
       setMessage("Please enter a title");
       setShowMessage(true);
       return;
     }
-
-    console.log(error);
 
     setIsLoading(true);
     fetch(`http://0.0.0.0:8000/users/${userId}/items/`, {

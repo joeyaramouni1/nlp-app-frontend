@@ -1,8 +1,7 @@
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
-from website.routers import routers
-from website.sql_app import auth
+from website.routers import auth, items, lingua
 
 app = FastAPI()
 
@@ -18,5 +17,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(auth.auth)
-app.include_router(routers.router)
+app.include_router(auth.router)
+app.include_router(items.router)
+app.include_router(lingua.router)

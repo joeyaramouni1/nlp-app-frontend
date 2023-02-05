@@ -26,6 +26,7 @@ function VideoQA({ textOutput }) {
               value={questionInput}
               rows={5}
               onChange={handleTextChange}
+              testid="question"
             />
           </div>
           <div className="fetch-qa-vu">

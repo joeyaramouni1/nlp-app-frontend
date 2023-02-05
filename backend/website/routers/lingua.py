@@ -1,20 +1,11 @@
-import jwt
-from fastapi import APIRouter, Header, HTTPException, UploadFile
+from fastapi import APIRouter, Header, UploadFile
 
 from website import response
 from website.nlp import q_and_a_ktrain, summarization, video_to_text_whisper
 from website.request import AnswerRequest, SummarizeRequest
+from website.utils.security import check_token_validity
 
 router = APIRouter()
-
-SECRET = "secretkey"
-
-
-def check_token_validity(authorization: str = Header(None)) -> None:
-    try:
-        jwt.decode(authorization, SECRET, algorithms=["HS256"])
-    except (jwt.DecodeError, jwt.ExpiredSignatureError):
-        raise HTTPException(status_code=401, detail="Please sign in.")
 
 
 @router.post("/summarize", status_code=200, response_model=response.SummarizeResponse)
