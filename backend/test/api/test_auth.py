@@ -4,8 +4,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from main import app
-from website.sql_app import auth, crud, models, schemas
-from website.sql_app.auth import create_access_token, pbkdf2_sha256
+from website.routers import auth
+from website.routers.auth import create_access_token, pbkdf2_sha256
+from website.sql_app import crud, models, schemas
 
 client = TestClient(app)
 

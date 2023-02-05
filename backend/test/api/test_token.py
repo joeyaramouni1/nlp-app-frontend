@@ -6,8 +6,8 @@ import jwt
 import pytest
 from fastapi import HTTPException
 
-from website.routers.routers import SECRET, check_token_validity
-from website.sql_app.auth import ALGORITHM, SECRET_KEY, create_access_token
+from website.routers.auth import ALGORITHM, SECRET_KEY, create_access_token
+from website.utils.security import SECRET, check_token_validity
 
 
 def test_create_access_token_with_default_expiration():
