@@ -6,9 +6,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from passlib.hash import pbkdf2_sha256
 from sqlalchemy.orm import Session
 
+from website.utils.db_helper import get_db
+
 from ..sql_app import crud, models, schemas
 from ..sql_app.database import engine
-from website.utils.db_helper import get_db
 
 # TODO store in env variable
 SECRET_KEY = "secretkey"
@@ -18,7 +19,6 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 100_000
 models.Base.metadata.create_all(bind=engine)
 
 router = APIRouter()
-
 
 
 def create_access_token(data: dict, expires_delta: Union[timedelta, None] = None):
