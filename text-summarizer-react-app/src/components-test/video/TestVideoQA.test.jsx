@@ -14,7 +14,7 @@ describe("<VideoQA />", () => {
     expect(queryByTestId("answer")).toBeNull();
   });
 
-  it("should not render input/output if textOutput is empty", () => {
+  it("should render input/output if textOutput is not empty", () => {
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 200,
       json: () =>
