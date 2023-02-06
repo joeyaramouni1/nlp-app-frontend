@@ -8,14 +8,14 @@ from website.utils.security import check_token_validity
 router = APIRouter()
 
 
-@router.post("/summarize", status_code=200, response_model=response.SummarizeResponse)
+@router.post("/api/summarize", status_code=200, response_model=response.SummarizeResponse)
 def summarize(request: SummarizeRequest, authorization: str = Header(None)):
     check_token_validity(authorization)
     summary = summarization(request)
     return response.SummarizeResponse(summary=summary)
 
 
-@router.post("/answer", status_code=200)
+@router.post("/api/answer", status_code=200)
 def answer(request: AnswerRequest, authorization: str = Header(None)):
     check_token_validity(authorization)
     answer = q_and_a_ktrain(request)
@@ -24,7 +24,7 @@ def answer(request: AnswerRequest, authorization: str = Header(None)):
 
 # TODO should we use async?
 # TODO add unit tests
-@router.post("/upload", status_code=200, response_model=response.ConvertResponse)
+@router.post("/api/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile, authorization: str = Header(None)):
     check_token_validity(authorization)
     convert = video_to_text_whisper(file)

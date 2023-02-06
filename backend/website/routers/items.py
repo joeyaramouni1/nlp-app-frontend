@@ -9,7 +9,7 @@ from website.utils.db_helper import get_db
 router = APIRouter()
 
 
-@router.post("/users/{user_id}/items/")
+@router.post("/api/users/{user_id}/items/")
 def create_item_for_user(
     user_id: int, item: schemas.ItemCreate, db: Session = Depends(get_db), authorization: str = Header(None)
 ):
@@ -17,7 +17,7 @@ def create_item_for_user(
     return crud.create_user_item(db=db, item=item, user_id=user_id)
 
 
-@router.get("/users/{user_id}/items/")
+@router.get("/api/users/{user_id}/items/")
 def extract_items_for_user(user_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
     check_token_validity(authorization)
     user = db.query(models.User).filter(models.User.id == user_id).first()
