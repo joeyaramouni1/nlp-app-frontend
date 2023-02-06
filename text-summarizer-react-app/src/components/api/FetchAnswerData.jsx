@@ -12,7 +12,7 @@ function FetchAnswerData({ textInput, questionInput, error, onResult }) {
   function handleClick() {
     setIsLoading(true);
     onResult("", "");
-    fetch("http://0.0.0.0:8000/answer", {
+    fetch("/answer", {
       method: "POST",
       body: JSON.stringify({
         text_input: textInput,

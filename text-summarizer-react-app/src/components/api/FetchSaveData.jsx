@@ -30,7 +30,7 @@ function FetchSaveData({ textInput }) {
     }
 
     setIsLoading(true);
-    fetch(`http://0.0.0.0:8000/users/${userId}/items/`, {
+    fetch(`/users/${userId}/items/`, {
       method: "POST",
       body: JSON.stringify({
         title: title,
