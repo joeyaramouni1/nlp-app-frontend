@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
@@ -8,6 +8,10 @@ export default function NavBar() {
   const navigate = useNavigate();
   const token = checkToken();
   const [isCollapsed, setIsCollapsed] = useState(true);
+
+  useEffect(() => {
+    setIsCollapsed(true);
+  }, [window.location.pathname]);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
