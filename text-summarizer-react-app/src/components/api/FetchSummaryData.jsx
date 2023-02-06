@@ -12,7 +12,7 @@ function FetchSummaryData({ textInput, error, onResult }) {
   function handleClick() {
     onResult("", "");
     setIsLoading(true);
-    fetch("http://0.0.0.0:8000/summarize", {
+    fetch("/summarize", {
       method: "POST",
       body: JSON.stringify({ input: textInput }),
       headers: {

@@ -31,7 +31,7 @@ export default function ItemContainer() {
     if (!userId) {
       return;
     }
-    fetch(`http://0.0.0.0:8000/users/${userId}/items/`, {
+    fetch(`/users/${userId}/items/`, {
       headers: {
         Authorization: token,
       },

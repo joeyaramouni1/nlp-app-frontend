@@ -16,7 +16,7 @@ function FetchConvertData({ file, error, onResult }) {
     data.append("file", file);
 
     try {
-      const res = await fetch("http://0.0.0.0:8000/upload", {
+      const res = await fetch("/upload", {
         method: "POST",
         body: data,
         headers: {
