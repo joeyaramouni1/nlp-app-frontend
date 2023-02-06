@@ -35,3 +35,6 @@ backend/sql_app.db
 # coverage
 coverage.xml
 .coverage*
+
+# ec2 key
+ec2_keys
