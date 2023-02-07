@@ -2,7 +2,7 @@ import React from "react";
 import { render, fireEvent, act } from "@testing-library/react";
 import VideoUploader from "../components/VideoUpload";
 import { MemoryRouter } from "react-router-dom";
-import jwtDecode from "jwt-decode";
+import { mockToken } from "./utils/mockToken";
 
 describe("VideoUpload", () => {
   let getByTestId;
@@ -31,14 +31,7 @@ describe("VideoUpload", () => {
   });
 
   it("should display the text output of the uploaded file", async () => {
-    // mock the token
-    const token =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
-    localStorage.setItem("token", token);
-
-    // mock the decoded content of the token
-    jest.spyOn(jwtDecode, "default").mockImplementation(() => ({ sub: 123 }));
-
+    mockToken();
     // mock fetch call
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 200,
