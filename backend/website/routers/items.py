@@ -14,7 +14,8 @@ def create_item_for_user(
     user_id: int, item: schemas.ItemCreate, db: Session = Depends(get_db), authorization: str = Header(None)
 ):
     check_token_validity(authorization)
-    return crud.create_user_item(db=db, item=item, user_id=user_id)
+    crud.create_user_item(db=db, item=item, user_id=user_id)
+    return
 
 
 @router.get("/api/users/{user_id}/items/")
