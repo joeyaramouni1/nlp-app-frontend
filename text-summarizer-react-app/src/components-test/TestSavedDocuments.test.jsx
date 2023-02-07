@@ -37,7 +37,7 @@ describe("SavedDocuments", () => {
     expect(container.textContent).toContain("Item 1");
     expect(container.textContent).toContain("Description 1");
   });
-  it("renders No saved SavedDocuments when there are no items", async () => {
+  it("renders No Saved Documents when there are no items", async () => {
     const items = [];
     setFetchMock(items);
 
@@ -46,6 +46,6 @@ describe("SavedDocuments", () => {
     });
 
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(container.textContent).toContain("No saved SavedDocuments");
+    expect(container.textContent).toContain("No Saved Documents");
   });
 });
