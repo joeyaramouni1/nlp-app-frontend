@@ -16,7 +16,7 @@ const ItemList = ({ items }) => (
   </div>
 );
 
-export default function ItemContainer() {
+export default function Documents() {
   const [items, setItems] = useState([]);
   const token = localStorage.getItem("token");
   let userId;
@@ -44,6 +44,6 @@ export default function ItemContainer() {
   return items.length > 0 ? (
     <ItemList items={items} />
   ) : (
-    <div>No saved documents</div>
+    <div>{console.log("no item found")}No saved documents</div>
   );
 }
