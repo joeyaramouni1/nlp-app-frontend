@@ -63,16 +63,12 @@ def ktrain_postprocess(answers: List[str]) -> Optional[Tuple[pd.DataFrame, html]
             + "</div>"
         )
         confidence = a["confidence"]
-        doc_key = a["reference"]
-        dfdata.append([answer_text, snippet_html, confidence, doc_key])
+        dfdata.append([answer_text, snippet_html, confidence])
     df = pd.DataFrame(
         dfdata,
-        columns=["Candidate Answer", "Context", "Relative Confidence", "Document Reference"],
+        columns=["Candidate Answer", "Context", "Conf."],
     )
-    if "\t" in answers[0]["reference"]:
-        df["Document Reference"] = df["Document Reference"].apply(
-            lambda x: '<a href="{}" target="_blank">{}</a>'.format(x.split("\t")[1], x.split("\t")[0])
-        )
+    df["Conf."] = round(df["Conf."], 2)
     return df, df.to_html(render_links=True, escape=False)
 
 

@@ -1,29 +1,60 @@
 .button-save {
   position: absolute;
   left: 32%;
-  top: 83.5%;
-  width: 30%;
+  top: 600px;
+}
+
+.title-save input[type="text"] {
+  width: 100px;
 }
 
 .title-save {
   position: absolute;
-  left: 29.5%;
-  top: 78%;
-  width: 30%;
+  margin-left: 32.5%;
+  top: 545px;
 }
 
 .error-save {
   position: absolute;
   left: 31%;
-  top: 89%;
-  width: 30%;
+  top: 575px;
   color: red;
 }
 
 .confirmation-save {
   position: absolute;
   left: 27.5%;
-  top: 89%;
-  width: 30%;
+  top: 575px;
   color: green;
+}
+
+@media (max-width: 830px) {
+  .button-save {
+    left: 10%;
+    top: 600px;
+    width: 30%;
+  }
+
+  .title-save {
+    margin-left: 30%;
+    left: 50px;
+    top: 603px;
+    width: 100px;
+  }
+
+  .error-save {
+    position: absolute;
+    left: 10%;
+    top: 635px;
+    color: red;
+    white-space: nowrap;
+  }
+
+  .confirmation-save {
+    position: absolute;
+    left: 10%;
+    top: 635px;
+    color: green;
+    white-space: nowrap;
+  }
 }

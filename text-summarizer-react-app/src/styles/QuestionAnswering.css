@@ -1,7 +1,11 @@
+.parent-qa {
+  position: relative;
+}
+
 .context-qa {
   position: absolute;
   left: 10%;
-  top: 10%;
+  top: 30px;
   width: 40%;
   height: 40%;
 }
@@ -9,32 +13,57 @@
 .question-qa {
   position: absolute;
   left: 60%;
-  top: 10%;
+  top: 30px;
   width: 30%;
-}
-
-.fetch-qa {
-  position: absolute;
-  left: 60%;
-  top: 35%;
 }
 
 .button-qa {
   position: absolute;
-  left: 10%;
-  top: 85%;
+  left: 60%;
+  top: 215px;
 }
 
 .error-qa {
   position: absolute;
-  left: 110%;
-  top: 12%;
+  margin-left: 60%;
+  left: 120px;
+  top: 218px;
   white-space: nowrap;
 }
 
 .output-qa {
   position: absolute;
   left: 10%;
-  top: 70%;
+  top: 500px;
   width: 80%;
+}
+
+@media (max-width: 767px) {
+  .context-qa {
+    width: 80%;
+  }
+
+  .question-qa {
+    left: 10%;
+    top: 460px;
+    width: 80%;
+  }
+
+  .button-qa {
+    left: 10%;
+    top: 650px;
+  }
+
+  .error-qa {
+    margin-left: 10%;
+    top: 655px;
+    white-space: nowrap;
+  }
+
+  .output-qa {
+    position: absolute;
+    left: 0%;
+    top: 710px;
+    width: 100%;
+  }
 }

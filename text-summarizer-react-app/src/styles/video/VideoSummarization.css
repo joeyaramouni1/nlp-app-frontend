@@ -1,19 +1,35 @@
-.fetch-summarizer-vu {
-  position: absolute;
-  left: 10%;
-  top: 78%;
-  width: 30%;
+.parent-vu {
+  position: relative;
 }
 
-.error-summarizer {
+.fetch-summarizer-vu .button-summarizer {
   position: absolute;
-  left: 30%;
-  top: 10%;
+  left: 10%;
+  top: 545px;
+}
+
+.fetch-summarizer-vu .error-summarizer {
+  position: absolute;
+  left: 10%;
+  top: 545px;
 }
 
 .summarizer-output-vu {
   position: absolute;
   left: 60%;
-  top: 20%;
+  top: 120px;
   width: 30%;
+}
+
+@media (max-width: 830px) {
+  .fetch-summarizer-vu .button-summarizer {
+    left: 10%;
+    top: 670px;
+  }
+
+  .summarizer-output-vu {
+    left: 10%;
+    top: 720px;
+    width: 80%;
+  }
 }

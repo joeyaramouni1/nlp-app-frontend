@@ -1,32 +1,44 @@
+.parent-summarizer {
+  position: relative;
+}
+
 .input-summarizer {
   position: absolute;
   left: 10%;
-  top: 10%;
+  top: 30px;
   width: 30%;
 }
 
-.fetch-summarizer {
+.buttons-summarizer {
   position: absolute;
   left: 10%;
-  top: 85%;
-}
-
-.button-summarizer {
-  position: absolute;
-  left: 10%;
-  top: 85%;
+  top: 575px;
 }
 
 .error-summarizer {
   position: absolute;
-  left: 110%;
-  top: 12%;
+  margin-left: 10%;
+  left: 120px;
+  top: 580px;
   white-space: nowrap;
 }
 
 .output-summarizer {
   position: absolute;
   left: 60%;
-  top: 10%;
+  top: 30px;
   width: 30%;
+}
+
+@media (max-width: 767px) {
+  .input-summarizer {
+    width: 80%;
+  }
+
+  .output-summarizer {
+    left: 10%;
+    top: 620px;
+    width: 80%;
+    bottom: 100px;
+  }
 }

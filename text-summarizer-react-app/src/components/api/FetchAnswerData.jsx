@@ -48,7 +48,7 @@ function FetchAnswerData({ textInput, questionInput, error, onResult }) {
 
   return (
     <>
-      <div className="buttons-qa">
+      <div className="button-qa">
         <Button onClick={handleClick} children="Answer" isLoading={isLoading} />
       </div>
       <div className="error-qa">

@@ -15,7 +15,7 @@ function VideoConverter({ onResult }) {
   }
 
   return (
-    <div>
+    <div className="parent-vu">
       <div className="upload-video-vu">
         <input data-testid="file" type="file" onChange={handleFileChange} />
       </div>

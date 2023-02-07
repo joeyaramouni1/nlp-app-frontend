@@ -45,7 +45,7 @@ function FetchSummaryData({ textInput, error, onResult }) {
 
   return (
     <>
-      <div className="buttons-summarizer">
+      <div className="button-summarizer">
         <Button
           onClick={handleClick}
           children="Summarize"
