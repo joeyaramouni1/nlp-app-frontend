@@ -1,27 +1,29 @@
-.upload-video-vu {
-  position: absolute;
-  left: 15%;
-  top: 12%;
-  width: 30%;
+.parent-vu {
+  position: relative;
 }
 
-.fetch-conversion-vu {
+.upload-video-vu {
   position: absolute;
-  left: 37%;
-  top: 12%;
-  width: 30%;
+  left: 10%;
+  top: 70px;
+}
+
+.button-vu {
+  position: absolute;
+  left: 55%;
+  top: 65px;
 }
 
 .error-vu {
   position: absolute;
-  left: 30%;
-  top: 12%;
-  width: 30%;
+  margin-left: 55%;
+  left: 120px;
+  top: 68px;
 }
 
 .output-video-vu {
   position: absolute;
   left: 10%;
-  top: 20%;
+  top: 120px;
   width: 30%;
 }

@@ -1,19 +1,24 @@
-.fetch-summarizer-vu {
+.parent-vu {
+  position: relative;
+}
+
+.fetch-summarizer-vu .button-summarizer {
   position: absolute;
   left: 10%;
-  top: 78%;
+  top: 545px;
   width: 30%;
 }
 
-.error-summarizer {
+.fetch-summarizer-vu .error-summarizer {
   position: absolute;
-  left: 30%;
-  top: 10%;
+  left: 10%;
+  top: 545px;
+  width: 30%;
 }
 
 .summarizer-output-vu {
   position: absolute;
   left: 60%;
-  top: 20%;
+  top: 120px;
   width: 30%;
 }

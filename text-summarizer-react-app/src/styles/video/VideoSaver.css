@@ -1,21 +1,21 @@
 .button-save {
   position: absolute;
   left: 32%;
-  top: 83.5%;
+  top: 600px;
   width: 30%;
 }
 
 .title-save {
   position: absolute;
   left: 29.5%;
-  top: 78%;
+  top: 545px;
   width: 30%;
 }
 
 .error-save {
   position: absolute;
   left: 31%;
-  top: 89%;
+  top: 575px;
   width: 30%;
   color: red;
 }
@@ -23,7 +23,7 @@
 .confirmation-save {
   position: absolute;
   left: 27.5%;
-  top: 89%;
+  top: 575px;
   width: 30%;
   color: green;
 }

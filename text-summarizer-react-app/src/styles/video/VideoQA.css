@@ -1,26 +1,32 @@
+.parent-vu {
+  position: relative;
+}
+
 .question-qa-vu {
   position: absolute;
   left: 60%;
-  top: 62%;
+  top: 440px;
   width: 30%;
 }
 
-.fetch-qa-vu {
+.fetch-qa-vu .button-qa {
   position: absolute;
   left: 60%;
-  top: 87%;
+  top: 625px;
   width: 30%;
 }
 
-.error-qa {
+.fetch-qa-vu .error-qa {
   position: absolute;
-  left: 30%;
-  top: 10%;
+  margin-left: 60%;
+  left: 100px;
+  top: 600px;
+  width: 30%;
 }
 
 .output-qa-vu {
   position: absolute;
   left: 10%;
-  top: 100%;
+  top: 700px;
   width: 80%;
 }
