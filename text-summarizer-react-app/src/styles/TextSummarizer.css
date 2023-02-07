@@ -29,3 +29,16 @@
   top: 30px;
   width: 30%;
 }
+
+@media (max-width: 767px) {
+  .input-summarizer {
+    width: 80%;
+  }
+
+  .output-summarizer {
+    left: 10%;
+    top: 620px;
+    width: 80%;
+    bottom: 100px;
+  }
+}
