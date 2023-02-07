@@ -40,7 +40,7 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     db_user = crud.create_user(db=db, user=user)
     # Create a JWT token
     token = create_access_token(
-        data={"sub": db_user.email},
+        data={"sub": db_user.id},
         expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
     )
     return {"token": token}

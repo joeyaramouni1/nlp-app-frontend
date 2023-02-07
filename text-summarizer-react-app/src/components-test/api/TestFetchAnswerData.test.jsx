@@ -1,5 +1,5 @@
 import FetchAnswerData from "../../components/api/FetchAnswerData";
-import { setup, testApiCall } from "./utils";
+import { setup, testApiCall } from "../utils/fetchData";
 
 describe("FetchAnswerData component", () => {
   it("renders correctly", () => {

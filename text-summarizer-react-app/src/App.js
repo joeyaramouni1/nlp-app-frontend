@@ -5,7 +5,7 @@ import VideoUpload from "./components/VideoUpload";
 import HomePage from "./components/HomePage";
 import SignUp from "./components/SignUp";
 import Login from "./components/Login";
-import Documents from "./components/Documents";
+import SavedDocuments from "./components/SavedDocuments";
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
@@ -15,7 +15,7 @@ function App() {
   const ProtectedTextSummarizer = withAuth(TextSummarizer);
   const ProtectedQuestionAnswering = withAuth(QuestionAnswering);
   const ProtectedVideoUpload = withAuth(VideoUpload);
-  const ProtectedDocuments = withAuth(Documents);
+  const ProtectedSavedDocuments = withAuth(SavedDocuments);
 
   return (
     <div>
@@ -27,7 +27,7 @@ function App() {
         <Route path="/summarize" element={<ProtectedTextSummarizer />} />
         <Route path="/answer" element={<ProtectedQuestionAnswering />} />
         <Route path="/upload" element={<ProtectedVideoUpload />} />
-        <Route path="/documents" element={<ProtectedDocuments />} />
+        <Route path="/saved-documents" element={<ProtectedSavedDocuments />} />
       </Routes>
     </div>
   );

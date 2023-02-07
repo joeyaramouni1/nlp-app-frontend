@@ -1,5 +1,5 @@
 import FetchConvertData from "../../components/api/FetchConvertData";
-import { setup, testApiCall } from "./utils";
+import { setup, testApiCall } from "../utils/fetchData";
 
 describe("FetchConvertData component", () => {
   it("renders correctly", () => {

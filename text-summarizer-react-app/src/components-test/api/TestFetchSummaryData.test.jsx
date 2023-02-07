@@ -1,5 +1,5 @@
 import FetchSummaryData from "../../components/api/FetchSummaryData";
-import { setup, testApiCall } from "./utils";
+import { setup, testApiCall } from "../utils/fetchData";
 
 describe("FetchCSummaryData component", () => {
   it("renders correctly", () => {
