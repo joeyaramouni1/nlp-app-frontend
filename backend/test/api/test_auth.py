@@ -30,8 +30,10 @@ def new_token():
 
 
 def test_create_user_valid_input(monkeypatch, new_user, new_token):
+    created_user = {**new_user.dict(), **{"id": 1, "is_active": True}}
+    created_user = schemas.User(**created_user)
     monkeypatch.setattr(crud, "get_user_by_email", MagicMock(return_value=False))
-    monkeypatch.setattr(crud, "create_user", MagicMock(return_value=new_user))
+    monkeypatch.setattr(crud, "create_user", MagicMock(return_value=created_user))
     monkeypatch.setattr(auth, "create_access_token", MagicMock(return_value=new_token))
     response = client.post("/api/users/signup/", json=new_user.dict())
     assert response.status_code == 200
