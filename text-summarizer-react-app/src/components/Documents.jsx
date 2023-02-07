@@ -44,6 +44,6 @@ export default function Documents() {
   return items.length > 0 ? (
     <ItemList items={items} />
   ) : (
-    <div>{console.log("no item found")}No saved documents</div>
+    <div>No saved documents</div>
   );
 }
