@@ -63,7 +63,6 @@ def ktrain_postprocess(answers: List[str]) -> Optional[Tuple[pd.DataFrame, html]
             + "</div>"
         )
         confidence = a["confidence"]
-        doc_key = a["reference"]
         dfdata.append([answer_text, snippet_html, confidence])
     df = pd.DataFrame(
         dfdata,
