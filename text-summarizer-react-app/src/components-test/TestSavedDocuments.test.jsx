@@ -1,7 +1,7 @@
 import React from "react";
 import { render, unmountComponentAtNode } from "react-dom";
 import { act } from "react-dom/test-utils";
-import Documents from "../components/Documents";
+import SavedDocuments from "../components/SavedDocuments";
 import { mockToken } from "./utils/mockToken";
 
 const setFetchMock = (items) => {
@@ -12,7 +12,7 @@ const setFetchMock = (items) => {
   );
 };
 
-describe("Documents", () => {
+describe("SavedDocuments", () => {
   mockToken();
   let container = null;
   beforeEach(() => {
@@ -30,22 +30,22 @@ describe("Documents", () => {
 
     setFetchMock(items);
     act(() => {
-      render(<Documents />, container);
+      render(<SavedDocuments />, container);
     });
 
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(container.textContent).toContain("Item 1");
     expect(container.textContent).toContain("Description 1");
   });
-  it("renders No saved documents when there are no items", async () => {
+  it("renders No saved SavedDocuments when there are no items", async () => {
     const items = [];
     setFetchMock(items);
 
     act(() => {
-      render(<Documents />, container);
+      render(<SavedDocuments />, container);
     });
 
     await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(container.textContent).toContain("No saved documents");
+    expect(container.textContent).toContain("No saved SavedDocuments");
   });
 });

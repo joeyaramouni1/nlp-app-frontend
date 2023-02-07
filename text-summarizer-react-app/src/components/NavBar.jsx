@@ -75,7 +75,7 @@ export default function NavBar() {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/documents">
+                <Link className="nav-link" to="/saved-documents">
                   Saved Documents
                 </Link>
               </li>

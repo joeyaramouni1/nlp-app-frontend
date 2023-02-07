@@ -16,7 +16,7 @@ const ItemList = ({ items }) => (
   </div>
 );
 
-export default function Documents() {
+export default function SavedDocuments() {
   const [items, setItems] = useState([]);
   const token = localStorage.getItem("token");
   let userId;
@@ -44,6 +44,6 @@ export default function Documents() {
   return items.length > 0 ? (
     <ItemList items={items} />
   ) : (
-    <div>No saved documents</div>
+    <div>No Saved Documents</div>
   );
 }
