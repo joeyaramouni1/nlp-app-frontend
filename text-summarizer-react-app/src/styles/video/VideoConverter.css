@@ -10,7 +10,7 @@
 
 .button-vu {
   position: absolute;
-  left: 55%;
+  margin-left: 40%;
   top: 65px;
 }
 
@@ -26,4 +26,16 @@
   left: 10%;
   top: 120px;
   width: 30%;
+}
+
+@media (max-width: 830px) {
+  .button-vu {
+    margin-left: 10%;
+    top: 120px;
+  }
+
+  .output-video-vu {
+    top: 170px;
+    width: 80%;
+  }
 }

@@ -6,14 +6,12 @@
   position: absolute;
   left: 10%;
   top: 545px;
-  width: 30%;
 }
 
 .fetch-summarizer-vu .error-summarizer {
   position: absolute;
   left: 10%;
   top: 545px;
-  width: 30%;
 }
 
 .summarizer-output-vu {
@@ -21,4 +19,17 @@
   left: 60%;
   top: 120px;
   width: 30%;
+}
+
+@media (max-width: 830px) {
+  .fetch-summarizer-vu .button-summarizer {
+    left: 10%;
+    top: 670px;
+  }
+
+  .summarizer-output-vu {
+    left: 10%;
+    top: 720px;
+    width: 80%;
+  }
 }
