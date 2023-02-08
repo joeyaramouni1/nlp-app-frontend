@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
@@ -8,10 +8,6 @@ export default function NavBar() {
   const navigate = useNavigate();
   const token = checkToken();
   const [isCollapsed, setIsCollapsed] = useState(true);
-
-  useEffect(() => {
-    setIsCollapsed(true);
-  }, [window.location.pathname]);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -55,27 +51,47 @@ export default function NavBar() {
           {token && (
             <>
               <li className="nav-item">
-                <Link className="nav-link" to="/">
+                <Link
+                  className="nav-link"
+                  to="/"
+                  onClick={() => setIsCollapsed(true)}
+                >
                   Home
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/summarize">
+                <Link
+                  className="nav-link"
+                  to="/summarize"
+                  onClick={() => setIsCollapsed(true)}
+                >
                   Summarization
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/answer">
+                <Link
+                  className="nav-link"
+                  to="/answer"
+                  onClick={() => setIsCollapsed(true)}
+                >
                   Question Answering
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/upload">
+                <Link
+                  className="nav-link"
+                  to="/upload"
+                  onClick={() => setIsCollapsed(true)}
+                >
                   Video Analysis
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/saved-documents">
+                <Link
+                  className="nav-link"
+                  to="/saved-documents"
+                  onClick={() => setIsCollapsed(true)}
+                >
                   Saved Documents
                 </Link>
               </li>
