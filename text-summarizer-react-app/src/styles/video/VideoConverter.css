@@ -16,7 +16,7 @@
 
 .error-vu {
   position: absolute;
-  margin-left: 55%;
+  margin-left: 40%;
   left: 120px;
   top: 68px;
 }
@@ -32,6 +32,12 @@
   .button-vu {
     margin-left: 10%;
     top: 120px;
+  }
+
+  .error-vu {
+    margin-left: 10%;
+    left: 120px;
+    top: 122px;
   }
 
   .output-video-vu {

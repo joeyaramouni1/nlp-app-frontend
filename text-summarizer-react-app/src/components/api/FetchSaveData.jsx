@@ -1,7 +1,8 @@
 import React, { useState } from "react";
+import Swal from "sweetalert2";
+import jwtDecode from "jwt-decode";
 import { useNavigate } from "react-router-dom";
 import Button from "../shared/Button";
-import jwtDecode from "jwt-decode";
 
 function FetchSaveData({ textInput }) {
   const [isLoading, setIsLoading] = useState(false);
@@ -14,78 +15,79 @@ function FetchSaveData({ textInput }) {
   }
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
-  const [message, setMessage] = useState("");
-  const [showMessage, setShowMessage] = useState(false);
-  const [error, setError] = useState(false);
 
   // Handle button click and send request to the server
-  function handleClick() {
+  async function handleClick() {
     if (!userId) {
       return;
-    } else if (!title) {
-      setError(true);
-      setMessage("Please enter a title");
-      setShowMessage(true);
-      return;
     }
+    try {
+      const { value: enteredTitle } = await Swal.fire({
+        title: "Enter the title for your video",
+        input: "text",
+        inputValue: title,
+        showCancelButton: true,
+        inputValidator: (value) => {
+          if (!value) {
+            return "You need to enter a title!";
+          }
+        },
+      });
+      if (enteredTitle) {
+        setTitle(enteredTitle);
+        setIsLoading(true);
 
-    setIsLoading(true);
-    fetch(`/users/${userId}/items/`, {
-      method: "POST",
-      body: JSON.stringify({
-        title: title,
-        description: textInput,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-        authorization: `${token}`,
-      },
-    })
-      .then((res) => {
-        if (res.status === 200) {
+        const response = await fetch(`/users/${userId}/items/`, {
+          method: "POST",
+          body: JSON.stringify({
+            title: enteredTitle,
+            description: textInput,
+          }),
+          headers: {
+            "Content-Type": "application/json",
+            authorization: `${token}`,
+          },
+        });
+
+        if (response.status === 200) {
           setIsLoading(false);
-          setMessage("Item has been successfully added");
-          setError(false);
-          setShowMessage(true);
-        } else if (res.status === 401) {
+          Swal.fire({
+            title: "Item added",
+            text: "The item has been successfully added.",
+            icon: "success",
+            confirmButtonText: "OK",
+          });
+        } else if (response.status === 401) {
           navigate("/login");
-        } else if (res.status === 400) {
-          return res.json().then((data) => {
-            setMessage(data.detail);
-            setIsLoading(false);
-            setError(true);
-            setShowMessage(true);
+        } else if (response.status === 400) {
+          const data = await response.json();
+          setIsLoading(false);
+          Swal.fire({
+            title: "Error",
+            text: data.detail,
+            icon: "error",
+            confirmButtonText: "OK",
           });
         } else {
           throw new Error("An unknown error occurred");
         }
-      })
-      .catch((error) => {
-        setIsLoading(false);
-        setMessage(error.message);
-        setError(true);
-        setShowMessage(true);
+      }
+    } catch (error) {
+      setIsLoading(false);
+      Swal.fire({
+        title: "Error",
+        text: error.message,
+        icon: "error",
+        confirmButtonText: "OK",
       });
+    }
   }
 
   return (
     <div>
-      <div className="title-save">
-        <input
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Enter title"
-        />
-      </div>
       <div className="button-save">
         <Button onClick={handleClick} children="Save" isLoading={isLoading} />
       </div>
-      {showMessage && (
-        <div className={error ? "error-save" : "confirmation-save"}>
-          {message}
-        </div>
-      )}
     </div>
   );
 }

@@ -20,6 +20,8 @@
   margin-left: 60%;
   left: 120px;
   top: 625px;
+  max-width: 200px;
+  white-space: normal;
 }
 
 .output-qa-vu {
@@ -45,8 +47,6 @@
     margin-left: 10%;
     left: 120px;
     top: 1220px;
-    max-width: 300px;
-    white-space: normal;
   }
 
   .output-qa-vu {
