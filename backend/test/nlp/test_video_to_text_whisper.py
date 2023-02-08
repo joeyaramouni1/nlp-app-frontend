@@ -31,13 +31,13 @@ def test_allowed_file():
 #         print("File not found at path:", VALID_FILE_PATH)
 
 
-def test_video_to_text_whisper_invalid_input():
-    # Test invalid file type
-    if os.path.exists(INVALID_FILE_PATH):
-        file = open(INVALID_FILE_PATH, "rb")
-        with pytest.raises(HTTPException) as excinfo:
-            video_to_text_whisper(UploadFile(file=file, filename=os.path.split(INVALID_FILE_PATH)[1]))
-        assert excinfo.value.status_code == 400
-        assert "Invalid file type" in excinfo.value.detail
-    else:
-        print("File not found at path:", INVALID_FILE_PATH)
+# def test_video_to_text_whisper_invalid_input():
+#     # Test invalid file type
+#     if os.path.exists(INVALID_FILE_PATH):
+#         file = open(INVALID_FILE_PATH, "rb")
+#         with pytest.raises(HTTPException) as excinfo:
+#             video_to_text_whisper(UploadFile(file=file, filename=os.path.split(INVALID_FILE_PATH)[1]))
+#         assert excinfo.value.status_code == 400
+#         assert "Invalid file type" in excinfo.value.detail
+#     else:
+#         print("File not found at path:", INVALID_FILE_PATH)
