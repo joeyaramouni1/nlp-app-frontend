@@ -6,7 +6,7 @@ function Button({ onClick, children, testid, isLoading }) {
     <button
       onClick={onClick}
       data-testid={testid}
-      className={`${isLoading ? "disabled" : ""} btn btn-spin btn-primary`}
+      className={`${isLoading ? "disabled" : ""} btn btn-spin btn-primary mb-5`}
       disabled={isLoading}
     >
       <SpinnerComponent isLoading={isLoading} children={children} />
