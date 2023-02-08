@@ -13,7 +13,6 @@ function FetchSaveData({ textInput }) {
     console.log(error);
   }
   const navigate = useNavigate();
-  const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [showMessage, setShowMessage] = useState(false);
   const [error, setError] = useState(false);
@@ -22,7 +21,9 @@ function FetchSaveData({ textInput }) {
   function handleClick() {
     if (!userId) {
       return;
-    } else if (!title) {
+    }
+    const title = prompt("Please enter a title");
+    if (!title) {
       setError(true);
       setMessage("Please enter a title");
       setShowMessage(true);
@@ -70,14 +71,6 @@ function FetchSaveData({ textInput }) {
 
   return (
     <div>
-      <div className="title-save">
-        <input
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Enter title"
-        />
-      </div>
       <div className="button-save">
         <Button onClick={handleClick} children="Save" isLoading={isLoading} />
       </div>
