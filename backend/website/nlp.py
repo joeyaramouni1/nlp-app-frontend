@@ -6,7 +6,6 @@ from typing import List, Optional, Tuple
 
 import pandas as pd
 import whisper
-from fastapi import HTTPException
 from ktrain.text import SimpleQA
 from pydub import AudioSegment
 from summarizer import TransformerSummarizer
@@ -18,7 +17,8 @@ CHUNK_LENGTH_MS = 50_000
 SILENT_LENGTH_MS = 10
 ALLOWED_EXTENSION = "mp4"
 CONVERTED_EXTENSION = "mp4"
-CONVERTED_FILE_PATH = f"website/audio_file/audio.{CONVERTED_EXTENSION}"
+FILE_DIRECTOR = "website/audio_file"
+CONVERTED_FILE_PATH = f"{FILE_DIRECTOR}/audio.{CONVERTED_EXTENSION}"
 INDEXDIR = "ktrain"
 
 
@@ -90,8 +90,10 @@ def video_to_text_whisper(file) -> str:
     :param file: The video file.
     :return: The transcribed text from the video file.
     """
-    if not allowed_file(file.filename):
-        raise HTTPException(status_code=400, detail="Invalid file type")
+    # if not allowed_file(file.filename):
+    #     raise HTTPException(status_code=400, detail="Invalid file type")
+    if not os.path.exists(FILE_DIRECTOR):
+        os.mkdir(FILE_DIRECTOR)
     # convert from mp4 --> wav
     audio = AudioSegment.from_file(file.file, format=ALLOWED_EXTENSION)
     audio.export(CONVERTED_FILE_PATH, format=CONVERTED_EXTENSION)
