@@ -40,7 +40,7 @@ def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
         procs=4,
         breakup_docs=True,
     )
-    qa = SimpleQA(INDEXDIR)
+    qa = SimpleQA(INDEXDIR, framework="pt")
     answers = qa.ask(answer_request.question_input)
     shutil.rmtree(INDEXDIR)
     results = ktrain_postprocess(answers)
