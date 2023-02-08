@@ -15,7 +15,6 @@ function FetchSaveData({ textInput }) {
   }
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
-  const [error, setError] = useState(false);
 
   // Handle button click and send request to the server
   async function handleClick() {
