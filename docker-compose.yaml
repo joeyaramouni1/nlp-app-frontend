@@ -24,7 +24,9 @@ services:
       - ./backend:/app
 
   frontend:
-    build: ./text-summarizer-react-app
+    build:
+      context: ./text-summarizer-react-app
+      target: dev
     container_name: text-summarizer-react-app-c
     ports:
       - "3000:3000"
@@ -36,7 +38,9 @@ services:
     tty: true
 
   frontend-tests:
-    build: ./text-summarizer-react-app
+    build:
+      context: ./text-summarizer-react-app
+      target: dev
     container_name: text-summarizer-react-app-c-test
     command: ["npm", "test"]
     volumes:
