@@ -24,10 +24,10 @@ jobs:
           docker build -t backend ./backend
       - name: Run Backend Container
         run: |
-          docker run --name backend-c -p 8000:8000 -v $(pwd)/backend:/app backend
+          docker run --name backend-c -d -p 8000:8000 -v $(pwd)/backend:/app backend
       - name: Build Frontend Docker Image
         run: |
           docker build -t text-summarizer-react-app --target dev ./text-summarizer-react-app
       - name: Run Frontend Container
         run: |
-          docker run --name text-summarizer-react-app-c -p 3000:3000 -v $(pwd)/text-summarizer-react-app:/app -e REACT_APP_API_URL=$REACT_APP_API_URL -t text-summarizer-react-app
+          docker run --name text-summarizer-react-app-c -d -p 3000:3000 -v $(pwd)/text-summarizer-react-app:/app -e REACT_APP_API_URL=$REACT_APP_API_URL -t text-summarizer-react-app
