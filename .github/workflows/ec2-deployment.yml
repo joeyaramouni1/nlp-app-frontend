@@ -1,0 +1,33 @@
+# This workflow will install Python dependencies, run tests and lint with a single version of Python
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+
+name: EC2 Deployment
+
+on:
+  push:
+    branches: ["master"]
+
+  pull_request:
+    branches: ["master"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build Backend Docker Image
+        run: |
+          docker build -t backend ./backend
+      - name: Run Backend Container
+        run: |
+          docker run --name backend-c -p 8000:8000 -v $(pwd)/backend:/app backend
+      - name: Build Frontend Docker Image
+        run: |
+          docker build -t text-summarizer-react-app --target dev ./text-summarizer-react-app
+      - name: Run Backend Container
+        run: |
+          docker run --name text-summarizer-react-app-c -p 3000:3000 -v $(pwd)/text-summarizer-react-app:/app -e REACT_APP_API_URL=$REACT_APP_API_URL --stdin-open --tty text-summarizer-react-app
