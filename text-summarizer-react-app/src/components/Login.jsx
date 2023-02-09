@@ -3,6 +3,7 @@ import { Form, FormGroup, Label, Input, Button } from "reactstrap";
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+  const apiUrl = process.env.REACT_APP_API_URL;
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
@@ -20,7 +21,7 @@ const Login = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     // Call your API to handle the login here
-    fetch("/users/login/", {
+    fetch(apiUrl + "/users/login/", {
       method: "POST",
       body: JSON.stringify({
         email: formData.email,

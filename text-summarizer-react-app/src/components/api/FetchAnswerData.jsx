@@ -4,6 +4,7 @@ import ErrorMessage from "../shared/ErrorMessage";
 import Button from "../shared/Button";
 
 function FetchAnswerData({ textInput, questionInput, error, onResult }) {
+  const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ function FetchAnswerData({ textInput, questionInput, error, onResult }) {
   function handleClick() {
     setIsLoading(true);
     onResult("", "");
-    fetch("/answer", {
+    fetch(apiUrl + "/answer", {
       method: "POST",
       body: JSON.stringify({
         text_input: textInput,

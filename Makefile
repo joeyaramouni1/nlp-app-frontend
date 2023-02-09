@@ -1,7 +1,7 @@
-launch.be:
+be:
 	docker-compose up --build  backend
 
-launch.fe:
+fe:
 	docker-compose up --build  frontend
 
 test.be:	

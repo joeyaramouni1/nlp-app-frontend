@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import Button from "../shared/Button";
 
 function FetchSaveData({ textInput }) {
+  const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
   const token = localStorage.getItem("token");
   let userId;
@@ -37,7 +38,7 @@ function FetchSaveData({ textInput }) {
         setTitle(enteredTitle);
         setIsLoading(true);
 
-        const response = await fetch(`/users/${userId}/items/`, {
+        const response = await fetch(apiUrl + `/users/${userId}/items/`, {
           method: "POST",
           body: JSON.stringify({
             title: enteredTitle,

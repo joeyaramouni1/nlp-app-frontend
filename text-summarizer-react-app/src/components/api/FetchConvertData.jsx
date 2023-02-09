@@ -4,6 +4,7 @@ import ErrorMessage from "../shared/ErrorMessage";
 import Button from "../shared/Button";
 
 function FetchConvertData({ file, error, onResult }) {
+  const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
@@ -16,7 +17,7 @@ function FetchConvertData({ file, error, onResult }) {
     data.append("file", file);
 
     try {
-      const res = await fetch("/upload", {
+      const res = await fetch(apiUrl + "/upload", {
         method: "POST",
         body: data,
         headers: {

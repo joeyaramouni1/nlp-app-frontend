@@ -1,9 +1,4 @@
-import os
-
-import pytest
-from fastapi import HTTPException, UploadFile
-
-from website.nlp import allowed_file, video_to_text_whisper
+from website.nlp import allowed_file
 
 VALID_FILE_PATH = "website/audio_file/test_video.mp4"
 INVALID_FILE_PATH = "website/audio_file/test_incorrect_input.rtf"
