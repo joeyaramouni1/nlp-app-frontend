@@ -2,7 +2,6 @@
   "name": "text-summarizer-react-app",
   "version": "0.1.0",
   "private": true,
-  "proxy": "http://backend:8000/api/",
   "dependencies": {
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/user-event": "^13.5.0",
@@ -27,6 +26,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "start:prod": "node server.js",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
