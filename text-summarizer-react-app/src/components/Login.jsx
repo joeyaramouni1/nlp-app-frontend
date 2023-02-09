@@ -21,7 +21,7 @@ const Login = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     // Call your API to handle the login here
-    fetch(apiUrl + "users/login/", {
+    fetch(apiUrl + "/users/login/", {
       method: "POST",
       body: JSON.stringify({
         email: formData.email,
