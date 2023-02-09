@@ -3,6 +3,7 @@ import { Form, FormGroup, Label, Input, Button } from "reactstrap";
 import { useNavigate } from "react-router";
 
 const Signup = () => {
+  const apiUrl = process.env.REACT_APP_API_URL;
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -31,7 +32,7 @@ const Signup = () => {
       );
     } else {
       // Call your API to handle the signup here
-      fetch("/users/signup/", {
+      fetch(apiUrl + "/users/signup/", {
         method: "POST",
         body: JSON.stringify({
           email: formData.email,

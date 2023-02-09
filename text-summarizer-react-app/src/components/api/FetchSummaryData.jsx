@@ -4,6 +4,7 @@ import ErrorMessage from "../shared/ErrorMessage";
 import Button from "../shared/Button";
 
 function FetchSummaryData({ textInput, error, onResult }) {
+  const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ function FetchSummaryData({ textInput, error, onResult }) {
   function handleClick() {
     onResult("", "");
     setIsLoading(true);
-    fetch("/summarize", {
+    fetch(apiUrl + "/summarize", {
       method: "POST",
       body: JSON.stringify({ input: textInput }),
       headers: {
