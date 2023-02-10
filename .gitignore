@@ -40,4 +40,4 @@ coverage.xml
 ec2_keys
 
 # terraform
-terraform
+.terraform
