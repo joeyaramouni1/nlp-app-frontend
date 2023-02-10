@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v3
       - name: Build Frontend Docker Image
         run: |
-          sudo docker build -t text-summarizer-react-app --target prd ./text-summarizer-react-app
+          sudo docker build -t text-summarizer-react-app --target prod ./text-summarizer-react-app
       - name: Run Frontend Container
         run: |
           sudo docker run --name text-summarizer-react-app-c -d -p 3000:3000 -e REACT_APP_API_URL=$REACT_APP_API_URL -t text-summarizer-react-app
