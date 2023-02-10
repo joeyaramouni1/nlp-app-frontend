@@ -13,15 +13,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@v3
+      - name: Build Frontend Docker Image
+        run: |
+          sudo docker build -t text-summarizer-react-app --target dev ./text-summarizer-react-app
+      - name: Run Frontend Container
+        run: |
+          sudo docker run --name text-summarizer-react-app-c -d -p 3000:3000 -v $(pwd)/text-summarizer-react-app:/app -e REACT_APP_API_URL=$REACT_APP_API_URLx -t text-summarizer-react-app
       - name: Build Backend Docker Image
         run: |
           sudo docker build -t backend ./backend
       - name: Run Backend Container
         run: |
           sudo docker run --name backend-c -d -p 8000:8000 -v $(pwd)/backend:/app backend
-      - name: Build Frontend Docker Image
-        run: |
-          sudo docker build -t text-summarizer-react-app --target dev ./text-summarizer-react-app
-      - name: Run Frontend Container
-        run: |
-          sudo docker run --name text-summarizer-react-app-c -d -p 3000:3000 -v $(pwd)/text-summarizer-react-app:/app -e REACT_APP_API_URL=$REACT_APP_API_URL -t text-summarizer-react-app
