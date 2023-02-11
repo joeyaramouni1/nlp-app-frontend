@@ -36,4 +36,8 @@ coverage.xml
 ec2_keys
 
 # terraform
-.terraform
+*.log
+*.tfstate*
+.terraform/
+*.lock.hcl
+terraform.tfvars
