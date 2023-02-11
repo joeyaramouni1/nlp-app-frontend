@@ -1,9 +1,9 @@
 {
-  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app",
+  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app_nlp_fe",
   "containerDefinitions": [
     {
-      "name": "app",
-      "image": "473233792149.dkr.ecr.us-east-1.amazonaws.com/app_repo",
+      "name": "app_nlp_fe",
+      "image": "473233792149.dkr.ecr.us-east-1.amazonaws.com/app_nlp_repo_fe",
       "cpu": 256,
       "memory": 512,
       "portMappings": [
@@ -19,7 +19,7 @@
       "volumesFrom": []
     }
   ],
-  "family": "app",
+  "family": "app_nlp_fe",
   "taskRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
   "executionRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
   "networkMode": "awsvpc",
@@ -47,7 +47,7 @@
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "256",
   "memory": "512",
-  "registeredAt": "2023-02-10T22:46:25.106Z",
+  "registeredAt": "2023-02-11T19:52:32.770Z",
   "registeredBy": "arn:aws:iam::473233792149:user/Joey",
   "tags": []
 }

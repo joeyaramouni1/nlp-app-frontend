@@ -1,21 +1,20 @@
 name: Deploy to Amazon ECS
 on:
-  []
-  # push:
-  #   branches:
-  #     - master
+  push:
+    branches:
+      - master
 env:
   AWS_REGION: us-east-1
-  ECS_CLUSTER: app_cluster
-  CONTAINER_NAME: app
-  ECS_SERVICE: app_service
+  ECS_CLUSTER: app_nlp_cluster_fe
+  CONTAINER_NAME: app_nlp_fe
+  ECS_SERVICE: app_nlp_service_fe
   ECS_TD: .github/workflows/td.json
 
 jobs:
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
-    environment: dev
+    environment: prod
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -34,11 +33,10 @@ jobs:
       - name: Build, tag, and push image to Amazon ECR
         id: build-image
         env:
-          ECR_REGISTRY: "473233792149.dkr.ecr.us-east-1.amazonaws.com"
-          ECR_REPOSITORY: "app_repo"
+          ECR_REGISTRY: "473233792149.dkr.ecr.us-east-1.amazonaws.com/app_nlp_repo_fe"
+          ECR_REPOSITORY: "app_nlp_repo_fe"
           IMAGE_TAG: latest
         run: |
-          cd text-summarizer-react-app
           docker build --target prod -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
           echo "::set-output name=image::$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
