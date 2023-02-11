@@ -1,8 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-text-summarizer-react-app/node_modules
-backend/env
+node_modules
 /.pnp
 .pnp.js
 
@@ -10,7 +9,7 @@ backend/env
 /coverage
 
 # production
-*/build
+build
 
 # misc
 .DS_Store
@@ -28,9 +27,6 @@ __pycache__/
 
 # video file
 audio_file
-
-# db
-backend/sql_app.db
 
 # coverage
 coverage.xml
