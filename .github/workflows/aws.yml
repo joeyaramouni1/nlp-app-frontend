@@ -1,8 +1,9 @@
 name: Deploy to Amazon ECS
 on:
-  push:
-    branches:
-      - master
+  []
+  # push:
+  #   branches:
+  #     - master
 env:
   AWS_REGION: us-east-1
   ECS_CLUSTER: app_cluster

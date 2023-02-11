@@ -1,37 +1,14 @@
 version: "3.8"
 services:
-  backend:
-    build: ./backend
-    container_name: backend-c
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./backend:/app
-
-  backend-tests:
-    build: ./backend
-    container_name: backend-c-test
-    command:
-      [
-        "pytest",
-        "--cov=./",
-        "--cov-report=xml:coverage.xml",
-        "--cov-report",
-        "term",
-        "--cov-fail-under=80",
-      ]
-    volumes:
-      - ./backend:/app
-
   frontend:
     build:
-      context: ./text-summarizer-react-app
+      context: .
       target: dev
-    container_name: text-summarizer-react-app-c
+    container_name: frontend-c
     ports:
       - "3000:3000"
     volumes:
-      - ./text-summarizer-react-app:/app
+      - .:/app
     environment:
       - REACT_APP_API_URL=$REACT_APP_API_URL
     stdin_open: true
@@ -39,9 +16,9 @@ services:
 
   frontend-tests:
     build:
-      context: ./text-summarizer-react-app
+      context: .
       target: dev
-    container_name: text-summarizer-react-app-c-test
+    container_name: frontend-c-test
     command: ["npm", "test"]
     volumes:
-      - ./text-summarizer-react-app:/app
+      - .:/app
