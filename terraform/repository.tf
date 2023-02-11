@@ -1,5 +1,5 @@
-resource "aws_ecr_repository" "repo" {
-  name                 = "app_repo"
+resource "aws_ecr_repository" "nlp_repo_fe" {
+  name                 = "app_nlp_repo_fe"
   image_tag_mutability = "MUTABLE"
 
   image_scanning_configuration {
