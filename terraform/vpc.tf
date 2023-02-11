@@ -11,20 +11,6 @@ resource "aws_subnet" "sn1" {
   map_public_ip_on_launch = true
 }
 
-resource "aws_subnet" "sn2" {
-  cidr_block              = "10.0.2.0/24"
-  vpc_id                  = aws_vpc.vpc.id
-  availability_zone       = "us-east-1b"
-  map_public_ip_on_launch = true
-}
-
-resource "aws_subnet" "sn3" {
-  cidr_block              = "10.0.3.0/24"
-  vpc_id                  = aws_vpc.vpc.id
-  availability_zone       = "us-east-1c"
-  map_public_ip_on_launch = true
-}
-
 resource "aws_security_group" "sg" {
   name   = "sg"
   vpc_id = aws_vpc.vpc.id
@@ -74,14 +60,4 @@ resource "aws_route_table" "rt" {
 resource "aws_route_table_association" "route1" {
   route_table_id = aws_route_table.rt.id
   subnet_id      = aws_subnet.sn1.id
-}
-
-resource "aws_route_table_association" "route2" {
-  route_table_id = aws_route_table.rt.id
-  subnet_id      = aws_subnet.sn2.id
-}
-
-resource "aws_route_table_association" "route3" {
-  route_table_id = aws_route_table.rt.id
-  subnet_id      = aws_subnet.sn3.id
 }
