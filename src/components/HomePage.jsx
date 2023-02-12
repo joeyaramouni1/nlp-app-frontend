@@ -13,7 +13,7 @@ const HomePage = () => {
       </p>
       <p className="lead">
         <a className="btn btn-primary btn-lg" href="/summarize" role="button">
-          Start Analyzing
+          Get Started
         </a>
       </p>
     </div>

@@ -23,7 +23,7 @@ describe("HomePage", () => {
         "It will allow you to summarize text, answer questions, convert video to text, and more!"
       )
     ).toBeInTheDocument();
-    expect(getByText("Start Analyzing")).toBeInTheDocument();
+    expect(getByText("Get Started")).toBeInTheDocument();
   });
 
   it('contains a header with the text "Welcome to Text Analysis"', () => {
@@ -32,8 +32,8 @@ describe("HomePage", () => {
     expect(header).toBeInTheDocument();
   });
 
-  it('contains a button with the text "Start Analyzing"', () => {
-    const button = getByText("Start Analyzing");
+  it('contains a button with the text "Get Started"', () => {
+    const button = getByText("Get Started");
     expect(button.tagName).toEqual("A");
     expect(button).toHaveAttribute("href", "/summarize");
     expect(button).toBeInTheDocument();
