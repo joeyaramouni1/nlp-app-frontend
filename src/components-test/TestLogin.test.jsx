@@ -5,7 +5,6 @@ import { MemoryRouter } from "react-router-dom";
 
 describe("Login component", () => {
   let getByTestId;
-  let getByText;
 
   beforeEach(() => {
     ({ getByTestId, getByText } = render(
@@ -39,7 +38,6 @@ describe("Login component", () => {
 
   it("should get correct error when inputs not valid", async () => {
     const button = getByTestId("login-button");
-    const [emailInput, passwordInput] = createInput("abc@gmail.com", "abc");
 
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 404,
@@ -58,10 +56,6 @@ describe("Login component", () => {
   });
   it("should receive token and redirect to home page when inputs are valid", async () => {
     const button = getByTestId("login-button");
-    const [emailInput, passwordInput] = createInput(
-      "abc@gmail.com",
-      "@Abcdefg1"
-    );
 
     //mock fetch call
     const mockFetch = jest.fn().mockResolvedValueOnce({
