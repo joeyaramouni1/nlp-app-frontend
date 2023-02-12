@@ -15,13 +15,13 @@ describe("Signup component", () => {
   });
 
   const createInput = (email, password, confirmPassword) => {
-    const emailInput = getByTestId("email-input");
+    const emailInput = getByTestId("email-signup");
     fireEvent.change(emailInput, { target: { value: email } });
 
-    const passwordInput = getByTestId("password-input");
+    const passwordInput = getByTestId("password-signup");
     fireEvent.change(passwordInput, { target: { value: password } });
 
-    const confirmPasswordInput = getByTestId("confirm-password-input");
+    const confirmPasswordInput = getByTestId("confirm-password-signup");
     fireEvent.change(confirmPasswordInput, {
       target: { value: confirmPassword },
     });
@@ -34,12 +34,8 @@ describe("Signup component", () => {
     confirmPassword,
     errorMessage
   ) => {
-    const button = getByTestId("submit-button");
-    const [emailInput, passwordInput, confirmPasswordInput] = createInput(
-      email,
-      password,
-      confirmPassword
-    );
+    const button = getByTestId("button-signup");
+    createInput(email, password, confirmPassword);
 
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 400,
@@ -49,20 +45,20 @@ describe("Signup component", () => {
     global.fetch = mockFetch;
 
     await act(async () => {
-      fireEvent.submit(button);
+      fireEvent.click(button);
     });
     await new Promise((resolve) => setTimeout(resolve, 0));
-    const error = getByTestId("error-message");
+    const error = getByTestId("error-signup");
     expect(error).toBeInTheDocument();
     expect(error.textContent).toBe(errorMessage);
   };
   it("should render a form", () => {
-    const form = getByTestId("signup-form");
+    const form = getByTestId("parent-signup");
     expect(form).toBeInTheDocument();
   });
 
   it("should update state when email input is changed", () => {
-    const emailInput = getByTestId("email-input");
+    const emailInput = getByTestId("email-signup");
 
     fireEvent.change(emailInput, { target: { value: "test@example.com" } });
     expect(emailInput.value).toBe("test@example.com");
@@ -95,12 +91,8 @@ describe("Signup component", () => {
     );
   });
   it("should receive token and redirect to home page when inputs are valid", async () => {
-    const button = getByTestId("submit-button");
-    const [emailInput, passwordInput, confirmPasswordInput] = createInput(
-      "abc@gmail.com",
-      "@Abcdefg1",
-      "@Abcdefg1"
-    );
+    const button = getByTestId("button-signup");
+    createInput("abc@gmail.com", "@Abcdefg1", "@Abcdefg1");
 
     //mock fetch call
     const mockFetch = jest.fn().mockResolvedValueOnce({
@@ -110,7 +102,7 @@ describe("Signup component", () => {
     global.fetch = mockFetch;
 
     await act(async () => {
-      fireEvent.submit(button);
+      fireEvent.click(button);
     });
     await new Promise((resolve) => setTimeout(resolve, 0));
     //assert that token is saved in local storage

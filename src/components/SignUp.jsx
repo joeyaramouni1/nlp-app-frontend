@@ -1,6 +1,9 @@
 import React, { useState } from "react";
-import { Form, FormGroup, Label, Input, Button } from "reactstrap";
+import { FormGroup, Label, Input } from "reactstrap";
 import { useNavigate } from "react-router";
+import ErrorMessage from "../components/shared/ErrorMessage";
+import Button from "../components/shared/Button";
+import "../styles/SignUp.css";
 
 const Signup = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -72,13 +75,15 @@ const Signup = () => {
   };
 
   return (
-    <div data-testid="signup-form" className="signup-form">
-      <h2>Signup</h2>
-      <Form onSubmit={handleSubmit}>
+    <div data-testid="parent-signup" className="parent-signup">
+      <div className="title-signup">
+        <h2>Signup</h2>
+      </div>
+      <div className="credentials-signup">
         <FormGroup>
           <Label for="email">Email</Label>
           <Input
-            data-testid="email-input"
+            data-testid="email-signup"
             type="email"
             name="email"
             id="email"
@@ -89,7 +94,7 @@ const Signup = () => {
         <FormGroup>
           <Label for="password">Password</Label>
           <Input
-            data-testid="password-input"
+            data-testid="password-signup"
             type="password"
             name="password"
             id="password"
@@ -97,10 +102,11 @@ const Signup = () => {
             onChange={handleChange}
           />
         </FormGroup>
+
         <FormGroup>
           <Label for="confirmPassword">Confirm Password</Label>
           <Input
-            data-testid="confirm-password-input"
+            data-testid="confirm-password-signup"
             type="password"
             name="confirmPassword"
             id="confirmPassword"
@@ -108,15 +114,17 @@ const Signup = () => {
             onChange={handleChange}
           />
         </FormGroup>
-        {error && (
-          <p data-testid="error-message" className="error">
-            {error}
-          </p>
-        )}
-        <Button data-testid="submit-button" color="primary">
-          Signup
-        </Button>
-      </Form>
+      </div>
+      <div className="error-signup">
+        <ErrorMessage error={error} testid="error-signup" />
+      </div>
+      <div className="button-signup">
+        <Button
+          onClick={handleSubmit}
+          children="Signup"
+          testid="button-signup"
+        ></Button>
+      </div>
     </div>
   );
 };
