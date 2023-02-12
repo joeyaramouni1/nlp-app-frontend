@@ -7,7 +7,7 @@ describe("Login component", () => {
   let getByTestId;
 
   beforeEach(() => {
-    ({ getByTestId, getByText } = render(
+    ({ getByTestId } = render(
       <MemoryRouter>
         <Login />
       </MemoryRouter>
