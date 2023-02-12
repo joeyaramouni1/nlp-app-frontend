@@ -37,12 +37,20 @@ export default function NavBar() {
           {!token && (
             <>
               <li className="nav-item">
-                <Link className="nav-link" to="/login">
+                <Link
+                  className="nav-link"
+                  to="/login"
+                  onClick={() => setIsCollapsed(true)}
+                >
                   Login
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/users">
+                <Link
+                  className="nav-link"
+                  to="/users"
+                  onClick={() => setIsCollapsed(true)}
+                >
                   Sign Up
                 </Link>
               </li>
