@@ -7,6 +7,7 @@ import "../styles/SignUp.css";
 
 const Signup = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -24,12 +25,16 @@ const Signup = () => {
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
+    setIsLoading(true);
     e.preventDefault();
     if (!validateEmail(formData.email)) {
+      setIsLoading(false);
       setError("Please enter a valid email address");
     } else if (formData.password !== formData.confirmPassword) {
+      setIsLoading(false);
       setError("Password and Confirm Password must match!");
     } else if (!isStrongPassword(formData.password)) {
+      setIsLoading(false);
       setError(
         "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
       );
@@ -47,11 +52,13 @@ const Signup = () => {
         .then((res) => {
           if (res.status === 200) {
             return res.json().then((res) => {
+              setIsLoading(false);
               localStorage.setItem("token", res.token);
               navigate("/");
             });
           } else if (res.status === 400 || res.status === 401) {
             return res.json().then((res) => {
+              setIsLoading(false);
               setError(res.detail);
             });
           } else {
@@ -59,6 +66,7 @@ const Signup = () => {
           }
         })
         .catch((error) => {
+          setIsLoading(false);
           setError(error.message);
         });
     }
@@ -123,6 +131,7 @@ const Signup = () => {
           onClick={handleSubmit}
           children="Signup"
           testid="button-signup"
+          isLoading={isLoading}
         ></Button>
       </div>
     </div>

@@ -7,6 +7,7 @@ import "../styles/Login.css";
 
 const Login = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
@@ -22,6 +23,7 @@ const Login = () => {
   };
 
   const handleSubmit = (e) => {
+    setIsLoading(true);
     console.log("button pressed");
     e.preventDefault();
     // Call your API to handle the login here
@@ -37,12 +39,14 @@ const Login = () => {
         if (res.status === 200) {
           console.log("received 200");
           return res.json().then((res) => {
+            setIsLoading(false);
             localStorage.setItem("token", res.token);
             navigate("/");
           });
         } else if (res.status === 404) {
           console.log("received 404");
           return res.json().then((res) => {
+            setIsLoading(false);
             setError(res.detail);
           });
         } else {
@@ -50,6 +54,7 @@ const Login = () => {
         }
       })
       .catch((error) => {
+        setIsLoading(false);
         setError(error.message);
       });
   };
@@ -93,6 +98,7 @@ const Login = () => {
           onClick={handleSubmit}
           children="Login"
           testid="button-login"
+          isLoading={isLoading}
         ></Button>
       </div>
     </div>
