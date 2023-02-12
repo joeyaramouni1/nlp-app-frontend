@@ -1,0 +1,29 @@
+.parent-signup {
+  position: relative;
+}
+
+.title-signup {
+  position: absolute;
+  left: 5%;
+  top: 10px;
+}
+
+.credentials-signup {
+  position: absolute;
+  left: 5%;
+  top: 70px;
+  width: 250px;
+}
+
+.button-signup {
+  position: absolute;
+  left: 5%;
+  top: 340px;
+}
+
+.error-signup {
+  position: absolute;
+  margin-left: 5%;
+  left: 120px;
+  top: 343px;
+}

@@ -1,9 +1,13 @@
 import React, { useState } from "react";
-import { Form, FormGroup, Label, Input, Button } from "reactstrap";
+import { FormGroup, Label, Input } from "reactstrap";
 import { useNavigate } from "react-router-dom";
+import ErrorMessage from "../components/shared/ErrorMessage";
+import Button from "../components/shared/Button";
+import "../styles/Login.css";
 
 const Login = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
@@ -19,6 +23,7 @@ const Login = () => {
   };
 
   const handleSubmit = (e) => {
+    setIsLoading(true);
     e.preventDefault();
     // Call your API to handle the login here
     fetch(apiUrl + "/users/login/", {
@@ -32,11 +37,13 @@ const Login = () => {
       .then((res) => {
         if (res.status === 200) {
           return res.json().then((res) => {
+            setIsLoading(false);
             localStorage.setItem("token", res.token);
             navigate("/");
           });
         } else if (res.status === 404) {
           return res.json().then((res) => {
+            setIsLoading(false);
             setError(res.detail);
           });
         } else {
@@ -44,18 +51,21 @@ const Login = () => {
         }
       })
       .catch((error) => {
+        setIsLoading(false);
         setError(error.message);
       });
   };
 
   return (
-    <div data-testid="login-form" className="login-form">
-      <h2>Login</h2>
-      <Form onSubmit={handleSubmit}>
+    <div data-testid="parent-login" className="parent-login">
+      <div className="title-login">
+        <h2>Login</h2>
+      </div>
+      <div className="credentials-login">
         <FormGroup>
           <Label for="email">Email</Label>
           <Input
-            data-testid="email-input"
+            data-testid="email-login"
             type="email"
             name="email"
             id="email"
@@ -66,7 +76,7 @@ const Login = () => {
         <FormGroup>
           <Label for="password">Password</Label>
           <Input
-            data-testid="password-input"
+            data-testid="password-login"
             type="password"
             name="password"
             id="password"
@@ -74,15 +84,18 @@ const Login = () => {
             onChange={handleChange}
           />
         </FormGroup>
-        {error && (
-          <p data-testid="error-message" className="error">
-            {error}
-          </p>
-        )}
-        <Button data-testid="submit-button" color="primary">
-          Login
-        </Button>
-      </Form>
+      </div>
+      <div className="error-login">
+        <ErrorMessage error={error} testid="error-login" />
+      </div>
+      <div className="button-login">
+        <Button
+          onClick={handleSubmit}
+          children="Login"
+          testid="button-login"
+          isLoading={isLoading}
+        ></Button>
+      </div>
     </div>
   );
 };

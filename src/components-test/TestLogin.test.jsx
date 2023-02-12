@@ -15,30 +15,29 @@ describe("Login component", () => {
   });
 
   const createInput = (email, password) => {
-    const emailInput = getByTestId("email-input");
+    const emailInput = getByTestId("email-login");
     fireEvent.change(emailInput, { target: { value: email } });
 
-    const passwordInput = getByTestId("password-input");
+    const passwordInput = getByTestId("password-login");
     fireEvent.change(passwordInput, { target: { value: password } });
 
     return [emailInput, passwordInput];
   };
 
   it("should render a form", () => {
-    const form = getByTestId("login-form");
+    const form = getByTestId("parent-login");
     expect(form).toBeInTheDocument();
   });
 
   it("should update state when email input is changed", () => {
-    const emailInput = getByTestId("email-input");
+    const emailInput = getByTestId("email-login");
 
     fireEvent.change(emailInput, { target: { value: "test@example.com" } });
     expect(emailInput.value).toBe("test@example.com");
   });
 
   it("should get correct error when inputs not valid", async () => {
-    const button = getByTestId("submit-button");
-    const [emailInput, passwordInput] = createInput("abc@gmail.com", "abc");
+    const button = getByTestId("button-login");
 
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 404,
@@ -48,19 +47,15 @@ describe("Login component", () => {
     global.fetch = mockFetch;
 
     await act(async () => {
-      fireEvent.submit(button);
+      fireEvent.click(button);
     });
     await new Promise((resolve) => setTimeout(resolve, 0));
-    const error = getByTestId("error-message");
+    const error = getByTestId("error-login");
     expect(error).toBeInTheDocument();
     expect(error.textContent).toBe("Incorrect credentials");
   });
   it("should receive token and redirect to home page when inputs are valid", async () => {
-    const button = getByTestId("submit-button");
-    const [emailInput, passwordInput] = createInput(
-      "abc@gmail.com",
-      "@Abcdefg1"
-    );
+    const button = getByTestId("button-login");
 
     //mock fetch call
     const mockFetch = jest.fn().mockResolvedValueOnce({
@@ -70,7 +65,7 @@ describe("Login component", () => {
     global.fetch = mockFetch;
 
     await act(async () => {
-      fireEvent.submit(button);
+      fireEvent.click(button);
     });
     await new Promise((resolve) => setTimeout(resolve, 0));
     //assert that token is saved in local storage
