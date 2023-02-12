@@ -1,6 +1,8 @@
 import React, { useState } from "react";
-import { Form, FormGroup, Label, Input, Button } from "reactstrap";
+import { FormGroup, Label, Input } from "reactstrap";
 import { useNavigate } from "react-router-dom";
+import ErrorMessage from "../components/shared/ErrorMessage";
+import Button from "../components/shared/Button";
 
 const Login = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -19,6 +21,7 @@ const Login = () => {
   };
 
   const handleSubmit = (e) => {
+    console.log("button pressed");
     e.preventDefault();
     // Call your API to handle the login here
     fetch(apiUrl + "/users/login/", {
@@ -31,11 +34,13 @@ const Login = () => {
     })
       .then((res) => {
         if (res.status === 200) {
+          console.log("received 200");
           return res.json().then((res) => {
             localStorage.setItem("token", res.token);
             navigate("/");
           });
         } else if (res.status === 404) {
+          console.log("received 404");
           return res.json().then((res) => {
             setError(res.detail);
           });
@@ -48,14 +53,16 @@ const Login = () => {
       });
   };
 
+  console.log(error);
+
   return (
     <div data-testid="login-form" className="login-form">
       <h2>Login</h2>
-      <Form onSubmit={handleSubmit}>
+      <div className="login-email">
         <FormGroup>
           <Label for="email">Email</Label>
           <Input
-            data-testid="email-input"
+            data-testid="login-email"
             type="email"
             name="email"
             id="email"
@@ -63,10 +70,12 @@ const Login = () => {
             onChange={handleChange}
           />
         </FormGroup>
+      </div>
+      <div className="login-password">
         <FormGroup>
           <Label for="password">Password</Label>
           <Input
-            data-testid="password-input"
+            data-testid="login-password"
             type="password"
             name="password"
             id="password"
@@ -74,15 +83,17 @@ const Login = () => {
             onChange={handleChange}
           />
         </FormGroup>
-        {error && (
-          <p data-testid="error-message" className="error">
-            {error}
-          </p>
-        )}
-        <Button data-testid="submit-button" color="primary">
-          Login
-        </Button>
-      </Form>
+      </div>
+      <div className="login-error">
+        <ErrorMessage error={error} testid="login-error" />
+      </div>
+      <div className="login-button">
+        <Button
+          onClick={handleSubmit}
+          children="Login"
+          testid="login-button"
+        ></Button>
+      </div>
     </div>
   );
 };

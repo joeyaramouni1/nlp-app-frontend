@@ -5,9 +5,10 @@ import { MemoryRouter } from "react-router-dom";
 
 describe("Login component", () => {
   let getByTestId;
+  let getByText;
 
   beforeEach(() => {
-    ({ getByTestId } = render(
+    ({ getByTestId, getByText } = render(
       <MemoryRouter>
         <Login />
       </MemoryRouter>
@@ -15,10 +16,10 @@ describe("Login component", () => {
   });
 
   const createInput = (email, password) => {
-    const emailInput = getByTestId("email-input");
+    const emailInput = getByTestId("login-email");
     fireEvent.change(emailInput, { target: { value: email } });
 
-    const passwordInput = getByTestId("password-input");
+    const passwordInput = getByTestId("login-password");
     fireEvent.change(passwordInput, { target: { value: password } });
 
     return [emailInput, passwordInput];
@@ -30,14 +31,14 @@ describe("Login component", () => {
   });
 
   it("should update state when email input is changed", () => {
-    const emailInput = getByTestId("email-input");
+    const emailInput = getByTestId("login-email");
 
     fireEvent.change(emailInput, { target: { value: "test@example.com" } });
     expect(emailInput.value).toBe("test@example.com");
   });
 
   it("should get correct error when inputs not valid", async () => {
-    const button = getByTestId("submit-button");
+    const button = getByTestId("login-button");
     const [emailInput, passwordInput] = createInput("abc@gmail.com", "abc");
 
     const mockFetch = jest.fn().mockResolvedValueOnce({
@@ -48,15 +49,15 @@ describe("Login component", () => {
     global.fetch = mockFetch;
 
     await act(async () => {
-      fireEvent.submit(button);
+      fireEvent.click(button);
     });
     await new Promise((resolve) => setTimeout(resolve, 0));
-    const error = getByTestId("error-message");
+    const error = getByTestId("login-error");
     expect(error).toBeInTheDocument();
     expect(error.textContent).toBe("Incorrect credentials");
   });
   it("should receive token and redirect to home page when inputs are valid", async () => {
-    const button = getByTestId("submit-button");
+    const button = getByTestId("login-button");
     const [emailInput, passwordInput] = createInput(
       "abc@gmail.com",
       "@Abcdefg1"
@@ -70,7 +71,7 @@ describe("Login component", () => {
     global.fetch = mockFetch;
 
     await act(async () => {
-      fireEvent.submit(button);
+      fireEvent.click(button);
     });
     await new Promise((resolve) => setTimeout(resolve, 0));
     //assert that token is saved in local storage
