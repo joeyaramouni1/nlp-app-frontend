@@ -1,0 +1,28 @@
+.parent-login {
+  position: relative;
+}
+
+.title-login {
+  position: absolute;
+  left: 5%;
+  top: 10px;
+}
+
+.credentials-login {
+  position: absolute;
+  left: 5%;
+  top: 70px;
+}
+
+.button-login {
+  position: absolute;
+  left: 5%;
+  top: 250px;
+}
+
+.error-login {
+  position: absolute;
+  margin-left: 5%;
+  left: 120px;
+  top: 254px;
+}

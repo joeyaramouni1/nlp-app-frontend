@@ -3,6 +3,7 @@ import { FormGroup, Label, Input } from "reactstrap";
 import { useNavigate } from "react-router-dom";
 import ErrorMessage from "../components/shared/ErrorMessage";
 import Button from "../components/shared/Button";
+import "../styles/Login.css";
 
 const Login = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -56,13 +57,15 @@ const Login = () => {
   console.log(error);
 
   return (
-    <div data-testid="login-form" className="login-form">
-      <h2>Login</h2>
-      <div className="login-email">
+    <div data-testid="parent-login" className="parent-login">
+      <div className="title-login">
+        <h2>Login</h2>
+      </div>
+      <div className="credentials-login">
         <FormGroup>
           <Label for="email">Email</Label>
           <Input
-            data-testid="login-email"
+            data-testid="email-login"
             type="email"
             name="email"
             id="email"
@@ -70,12 +73,10 @@ const Login = () => {
             onChange={handleChange}
           />
         </FormGroup>
-      </div>
-      <div className="login-password">
         <FormGroup>
           <Label for="password">Password</Label>
           <Input
-            data-testid="login-password"
+            data-testid="password-login"
             type="password"
             name="password"
             id="password"
@@ -84,14 +85,14 @@ const Login = () => {
           />
         </FormGroup>
       </div>
-      <div className="login-error">
-        <ErrorMessage error={error} testid="login-error" />
+      <div className="error-login">
+        <ErrorMessage error={error} testid="error-login" />
       </div>
-      <div className="login-button">
+      <div className="button-login">
         <Button
           onClick={handleSubmit}
           children="Login"
-          testid="login-button"
+          testid="button-login"
         ></Button>
       </div>
     </div>
