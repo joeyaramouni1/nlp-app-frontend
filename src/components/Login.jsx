@@ -24,7 +24,6 @@ const Login = () => {
 
   const handleSubmit = (e) => {
     setIsLoading(true);
-    console.log("button pressed");
     e.preventDefault();
     // Call your API to handle the login here
     fetch(apiUrl + "/users/login/", {
@@ -37,14 +36,12 @@ const Login = () => {
     })
       .then((res) => {
         if (res.status === 200) {
-          console.log("received 200");
           return res.json().then((res) => {
             setIsLoading(false);
             localStorage.setItem("token", res.token);
             navigate("/");
           });
         } else if (res.status === 404) {
-          console.log("received 404");
           return res.json().then((res) => {
             setIsLoading(false);
             setError(res.detail);
@@ -58,8 +55,6 @@ const Login = () => {
         setError(error.message);
       });
   };
-
-  console.log(error);
 
   return (
     <div data-testid="parent-login" className="parent-login">
