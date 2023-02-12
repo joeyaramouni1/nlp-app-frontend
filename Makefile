@@ -1,5 +1,5 @@
 fe:
 	docker-compose up --build  frontend
 
-test.fe:	
+test:	
 	docker-compose up --build frontend-tests
