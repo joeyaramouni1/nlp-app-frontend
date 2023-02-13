@@ -17,6 +17,7 @@ const ItemList = ({ items }) => (
 );
 
 export default function SavedDocuments() {
+  const apiUrl = process.env.REACT_APP_API_URL;
   const [items, setItems] = useState([]);
   const token = localStorage.getItem("token");
   let userId;
@@ -31,7 +32,7 @@ export default function SavedDocuments() {
     if (!userId) {
       return;
     }
-    fetch(`/users/${userId}/items/`, {
+    fetch(apiUrl + `/users/${userId}/items/`, {
       headers: {
         Authorization: token,
       },
@@ -39,7 +40,7 @@ export default function SavedDocuments() {
       .then((response) => response.json())
       .then((items) => setItems(items))
       .catch((error) => console.error(error));
-  }, [token, userId]);
+  }, [token, userId, apiUrl]);
 
   return items.length > 0 ? (
     <ItemList items={items} />
