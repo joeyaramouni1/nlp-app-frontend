@@ -3,6 +3,7 @@ import { render, unmountComponentAtNode } from "react-dom";
 import { act } from "react-dom/test-utils";
 import SavedDocuments from "../components/SavedDocuments";
 import { mockToken } from "./utils/mockToken";
+import { MemoryRouter } from "react-router-dom";
 
 const setFetchMock = (items) => {
   global.fetch = jest.fn().mockImplementation(() =>
@@ -26,23 +27,32 @@ describe("SavedDocuments", () => {
     container = null;
   });
   it("renders items when there are items", async () => {
-    const items = [{ title: "Item 1", description: "Description 1" }];
+    const items = [{ title: "Item 1" }];
 
     setFetchMock(items);
     act(() => {
-      render(<SavedDocuments />, container);
+      render(
+        <MemoryRouter>
+          <SavedDocuments />
+        </MemoryRouter>,
+        container
+      );
     });
 
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(container.textContent).toContain("Item 1");
-    expect(container.textContent).toContain("Description 1");
   });
   it("renders No Saved Documents when there are no items", async () => {
     const items = [];
     setFetchMock(items);
 
     act(() => {
-      render(<SavedDocuments />, container);
+      render(
+        <MemoryRouter>
+          <SavedDocuments />
+        </MemoryRouter>,
+        container
+      );
     });
 
     await new Promise((resolve) => setTimeout(resolve, 0));
