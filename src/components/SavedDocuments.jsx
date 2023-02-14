@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import jwtDecode from "jwt-decode";
-import deleteItem from "./api/FetchDeleteData";
+import FetchDeleteData from "./api/FetchDeleteData";
 import { Link } from "react-router-dom";
 import "../styles/video/VideoDeleteData.css";
 
@@ -43,7 +43,7 @@ export default function SavedDocuments() {
   }
 
   const onDeleteItem = (itemId) => {
-    deleteItem(apiUrl, userId, itemId, token, items, setItems);
+    FetchDeleteData(apiUrl, userId, itemId, token, items, setItems);
   };
 
   useEffect(() => {

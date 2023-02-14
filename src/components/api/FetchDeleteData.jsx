@@ -1,4 +1,11 @@
-const deleteItem = async (apiUrl, userId, itemId, token, items, setItems) => {
+const FetchDeleteData = async (
+  apiUrl,
+  userId,
+  itemId,
+  token,
+  items,
+  setItems
+) => {
   try {
     const response = await fetch(`${apiUrl}/users/${userId}/items/${itemId}`, {
       method: "DELETE",
@@ -15,4 +22,4 @@ const deleteItem = async (apiUrl, userId, itemId, token, items, setItems) => {
   }
 };
 
-export default deleteItem;
+export default FetchDeleteData;
