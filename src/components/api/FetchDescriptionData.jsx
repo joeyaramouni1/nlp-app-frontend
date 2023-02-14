@@ -7,7 +7,6 @@ const FetchDescriptionData = () => {
   const [item, setItem] = useState(null);
   const { userId, itemId } = useParams();
 
-  console.log("params", userId, itemId);
   useEffect(() => {
     fetch(apiUrl + `/users/${userId}/items/${itemId}`, {
       headers: {
