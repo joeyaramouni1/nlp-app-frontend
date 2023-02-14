@@ -5,12 +5,12 @@ import deleteItem from "./api/FetchDeleteData";
 import "../styles/video/VideoDeleteData.css";
 
 const Item = ({ title, description, onDelete }) => (
-  <div className="item-container">
+  <div className="item-parent">
     <div>
       <h3>{title}</h3>
       <p>{description}</p>
     </div>
-    <span className="delete-icon" onClick={onDelete}>
+    <span className="item-delete" onClick={onDelete}>
       &#x2716;
     </span>
   </div>
