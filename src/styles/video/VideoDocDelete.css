@@ -1,0 +1,11 @@
+.item-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.delete-icon {
+  cursor: pointer;
+  font-weight: bold;
+  padding-right: 100px;
+}

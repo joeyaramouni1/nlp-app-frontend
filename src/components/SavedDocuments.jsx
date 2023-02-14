@@ -1,11 +1,16 @@
 import React, { useState, useEffect } from "react";
 import jwtDecode from "jwt-decode";
+import "../styles/video/VideoDocDelete.css";
 
 const Item = ({ title, description, onDelete }) => (
-  <div>
-    <h3>{title}</h3>
-    <p>{description}</p>
-    <button onClick={onDelete}>Delete</button>
+  <div className="item-container">
+    <div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+    <span className="delete-icon" onClick={onDelete}>
+      &#x2716;
+    </span>
   </div>
 );
 
