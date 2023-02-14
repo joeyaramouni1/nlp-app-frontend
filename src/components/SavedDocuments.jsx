@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import jwtDecode from "jwt-decode";
-import "../styles/video/VideoDocDelete.css";
+import deleteItem from "./api/FetchDeleteData";
+
+import "../styles/video/VideoDeleteData.css";
 
 const Item = ({ title, description, onDelete }) => (
   <div className="item-container">
@@ -40,18 +42,7 @@ export default function SavedDocuments() {
   }
 
   const onDeleteItem = (itemId) => {
-    fetch(apiUrl + `/users/${userId}/items/${itemId}`, {
-      method: "DELETE",
-      headers: {
-        Authorization: token,
-      },
-    })
-      .then((response) => {
-        if (response.status === 200) {
-          setItems(items.filter((item) => item.id !== itemId));
-        }
-      })
-      .catch((error) => console.error(error));
+    deleteItem(apiUrl, userId, itemId, token, items, setItems);
   };
 
   useEffect(() => {
