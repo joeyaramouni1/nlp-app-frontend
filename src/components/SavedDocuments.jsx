@@ -19,8 +19,9 @@ const Item = ({ userId, itemId, title, onDelete }) => (
 
 const ItemList = ({ userId, items, onDeleteItem }) => (
   <div>
-    {items.map((item) => (
+    {items.map((item, index) => (
       <Item
+        key={index}
         userId={userId}
         itemId={item.id}
         title={item.title}
