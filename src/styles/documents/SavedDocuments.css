@@ -1,0 +1,21 @@
+.item-parent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-delete {
+  cursor: pointer;
+  font-weight: bold;
+  padding-right: 100px;
+}
+
+.item-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.item-link:hover {
+  text-decoration: underline;
+}

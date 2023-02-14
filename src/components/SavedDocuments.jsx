@@ -1,17 +1,32 @@
 import React, { useState, useEffect } from "react";
 import jwtDecode from "jwt-decode";
+import FetchDeleteData from "./api/FetchDeleteData";
+import { Link } from "react-router-dom";
+import "../styles/documents/SavedDocuments.css";
 
-const Item = ({ title, description }) => (
-  <div>
-    <h3>{title}</h3>
-    <p>{description}</p>
+const Item = ({ userId, itemId, title, onDelete }) => (
+  <div className="item-parent">
+    <div>
+      <Link to={`/users/${userId}/items/${itemId}`} className="item-link">
+        <h3>{title}</h3>
+      </Link>
+    </div>
+    <span className="item-delete" onClick={onDelete}>
+      &#x2716;
+    </span>
   </div>
 );
 
-const ItemList = ({ items }) => (
+const ItemList = ({ userId, items, onDeleteItem }) => (
   <div>
     {items.map((item, index) => (
-      <Item key={index} title={item.title} description={item.description} />
+      <Item
+        key={index}
+        userId={userId}
+        itemId={item.id}
+        title={item.title}
+        onDelete={() => onDeleteItem(item.id)}
+      />
     ))}
   </div>
 );
@@ -28,6 +43,10 @@ export default function SavedDocuments() {
     console.error(error);
   }
 
+  const onDeleteItem = (itemId) => {
+    FetchDeleteData(apiUrl, userId, itemId, token, items, setItems);
+  };
+
   useEffect(() => {
     if (!userId) {
       return;
@@ -43,7 +62,7 @@ export default function SavedDocuments() {
   }, [token, userId, apiUrl]);
 
   return items.length > 0 ? (
-    <ItemList items={items} />
+    <ItemList userId={userId} items={items} onDeleteItem={onDeleteItem} />
   ) : (
     <div>No Saved Documents</div>
   );

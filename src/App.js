@@ -6,6 +6,7 @@ import HomePage from "./components/HomePage";
 import SignUp from "./components/SignUp";
 import Login from "./components/Login";
 import SavedDocuments from "./components/SavedDocuments";
+import FetchDescriptionData from "./components/api/FetchDescriptionData";
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
@@ -16,6 +17,7 @@ function App() {
   const ProtectedQuestionAnswering = withAuth(QuestionAnswering);
   const ProtectedVideoUpload = withAuth(VideoUpload);
   const ProtectedSavedDocuments = withAuth(SavedDocuments);
+  const ProtectedFetchDescriptionData = withAuth(FetchDescriptionData);
 
   return (
     <div>
@@ -28,6 +30,10 @@ function App() {
         <Route path="/answer" element={<ProtectedQuestionAnswering />} />
         <Route path="/upload" element={<ProtectedVideoUpload />} />
         <Route path="/saved-documents" element={<ProtectedSavedDocuments />} />
+        <Route
+          path="/users/:userId/items/:itemId"
+          element={<ProtectedFetchDescriptionData />}
+        />
       </Routes>
     </div>
   );
