@@ -2,12 +2,12 @@ import React, { useState, useEffect } from "react";
 import jwtDecode from "jwt-decode";
 import FetchDeleteData from "./api/FetchDeleteData";
 import { Link } from "react-router-dom";
-import "../styles/video/VideoDeleteData.css";
+import "../styles/documents/SavedDocuments.css";
 
 const Item = ({ userId, itemId, title, onDelete }) => (
   <div className="item-parent">
     <div>
-      <Link to={`/users/${userId}/items/${itemId}`}>
+      <Link to={`/users/${userId}/items/${itemId}`} className="item-link">
         <h3>{title}</h3>
       </Link>
     </div>
