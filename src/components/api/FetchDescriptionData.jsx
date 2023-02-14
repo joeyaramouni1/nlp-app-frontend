@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
-const FetchDataDescription = () => {
+const FetchDescriptionData = () => {
   const token = localStorage.getItem("token");
   const apiUrl = process.env.REACT_APP_API_URL;
   const [item, setItem] = useState(null);
@@ -31,4 +31,4 @@ const FetchDataDescription = () => {
   );
 };
 
-export default FetchDataDescription;
+export default FetchDescriptionData;

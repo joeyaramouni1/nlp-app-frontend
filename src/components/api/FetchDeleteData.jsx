@@ -18,7 +18,7 @@ const FetchDeleteData = async (
       setItems(items.filter((item) => item.id !== itemId));
     }
   } catch (error) {
-    console.error(error);
+    console.log(error);
   }
 };
 
