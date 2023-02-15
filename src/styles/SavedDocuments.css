@@ -1,3 +1,8 @@
+.parent-saved-docs {
+  position: relative;
+  margin-top: 35px;
+}
+
 .item-parent {
   display: flex;
   justify-content: space-between;
