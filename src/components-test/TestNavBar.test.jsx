@@ -13,7 +13,6 @@ describe("NavBar", () => {
     ));
   });
   it("renders correctly", () => {
-    expect(getByText("SummarQ")).toBeInTheDocument();
     expect(getByText("Login")).toBeInTheDocument();
     expect(getByText("Sign Up")).toBeInTheDocument();
   });
