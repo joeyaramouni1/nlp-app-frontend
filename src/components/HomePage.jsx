@@ -4,7 +4,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 const HomePage = () => {
   return (
     <div className="jumbotron jumbotron-fluid text-center">
-      <h1 className="display-4">Welcome to Text Analysis</h1>
+      <h1 className="display-4">Welcome to SummarQ</h1>
       <p className="lead">This is an app that will help you analyze text</p>
       <hr className="my-4" />
       <p>

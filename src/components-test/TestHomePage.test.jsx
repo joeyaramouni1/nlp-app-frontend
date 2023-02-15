@@ -14,7 +14,7 @@ describe("HomePage", () => {
     ));
   });
   it("renders correctly", () => {
-    expect(getByText("Welcome to Text Analysis")).toBeInTheDocument();
+    expect(getByText("Welcome to SummarQ")).toBeInTheDocument();
     expect(
       getByText("This is an app that will help you analyze text")
     ).toBeInTheDocument();
@@ -26,8 +26,8 @@ describe("HomePage", () => {
     expect(getByText("Get Started")).toBeInTheDocument();
   });
 
-  it('contains a header with the text "Welcome to Text Analysis"', () => {
-    const header = getByText("Welcome to Text Analysis");
+  it('contains a header with the text "Welcome to SummarQ"', () => {
+    const header = getByText("Welcome to SummarQ");
     expect(header.tagName).toEqual("H1");
     expect(header).toBeInTheDocument();
   });

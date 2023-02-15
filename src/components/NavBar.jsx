@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
 import { checkToken } from "../withAuth";
+import logo from "../images/logo.png";
+import "../styles/NavBar.css";
 
 export default function NavBar() {
   const navigate = useNavigate();
@@ -15,9 +17,9 @@ export default function NavBar() {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-light bg-light">
+    <nav className="navbar navbar-expand-lg navbar-light bg-white">
       <Link className="navbar-brand" to="/">
-        Text Analysis
+        <img src={logo} alt="SummarQ Logo" className="navbar-logo" />
       </Link>
       <button
         className="navbar-toggler"
