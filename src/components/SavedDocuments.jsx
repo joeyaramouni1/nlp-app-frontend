@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import jwtDecode from "jwt-decode";
 import FetchDeleteData from "./api/FetchDeleteData";
 import { Link } from "react-router-dom";
-import "../styles/documents/SavedDocuments.css";
+import "../styles/SavedDocuments.css";
 
 const Item = ({ userId, itemId, title, onDelete }) => (
   <div className="item-parent">
@@ -61,9 +61,13 @@ export default function SavedDocuments() {
       .catch((error) => console.error(error));
   }, [token, userId, apiUrl]);
 
-  return items.length > 0 ? (
-    <ItemList userId={userId} items={items} onDeleteItem={onDeleteItem} />
-  ) : (
-    <div>No Saved Documents</div>
+  return (
+    <div className="parent-saved-docs">
+      {items.length > 0 ? (
+        <ItemList userId={userId} items={items} onDeleteItem={onDeleteItem} />
+      ) : (
+        <div>No Saved Documents</div>
+      )}
+    </div>
   );
 }
