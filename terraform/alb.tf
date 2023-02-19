@@ -9,7 +9,6 @@ resource "aws_alb" "nlp_alb_fe" {
 # Creating a security group for the load balancer:
 resource "aws_security_group" "nlp_lb_sg_fe" {
   name = "app-nlp-lb-sg-fe"
-  vpc_id = aws_default_vpc.nlp_default_vpc_fe.id
   ingress {
     from_port   = 8000 # Allowing traffic in from port 8000
     to_port     = 8000

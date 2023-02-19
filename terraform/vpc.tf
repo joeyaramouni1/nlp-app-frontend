@@ -11,7 +11,6 @@ resource "aws_default_subnet" "nlp_default_sn2_fe" {
 
 resource "aws_security_group" "nlp_service_sg_fe" {
   name = "app-nlp-service-sg-fe"
-  vpc_id = aws_default_vpc.nlp_default_vpc_fe.id
   ingress {
     from_port = 0
     to_port   = 0
