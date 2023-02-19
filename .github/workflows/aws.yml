@@ -5,9 +5,9 @@ on:
       - master
 env:
   AWS_REGION: us-east-1
-  ECS_CLUSTER: app_nlp_cluster_fe
-  CONTAINER_NAME: app_nlp_fe
-  ECS_SERVICE: app_nlp_service_fe
+  ECS_CLUSTER: app-nlp-cluster-fe
+  CONTAINER_NAME: app-nlp-fe
+  ECS_SERVICE: app-nlp-service-fe
   ECS_TD: .github/workflows/td.json
 
 jobs:
@@ -34,7 +34,7 @@ jobs:
         id: build-image
         env:
           ECR_REGISTRY: "473233792149.dkr.ecr.us-east-1.amazonaws.com"
-          ECR_REPOSITORY: "app_nlp_repo_fe"
+          ECR_REPOSITORY: "app-nlp-repo-fe"
           IMAGE_TAG: latest
         run: |
           docker build --target prod -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
