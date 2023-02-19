@@ -34,7 +34,7 @@ jobs:
         id: build-image
         env:
           ECR_REGISTRY: "473233792149.dkr.ecr.us-east-1.amazonaws.com"
-          ECR_REPOSITORY: "app_nlp_repo_fe"
+          ECR_REPOSITORY: "app-nlp-repo-fe"
           IMAGE_TAG: latest
         run: |
           docker build --target prod -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
