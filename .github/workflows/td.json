@@ -1,9 +1,9 @@
 {
-  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app_nlp_fe",
+  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app-nlp-fe:1",
   "containerDefinitions": [
     {
-      "name": "app_nlp_fe",
-      "image": "473233792149.dkr.ecr.us-east-1.amazonaws.com/app_nlp_repo_fe",
+      "name": "app-nlp-fe",
+      "image": "473233792149.dkr.ecr.us-east-1.amazonaws.com/app-nlp-repo-fe",
       "cpu": 256,
       "memory": 512,
       "portMappings": [
@@ -14,15 +14,21 @@
         }
       ],
       "essential": true,
-      "environment": [],
+      "environment": [
+        {
+          "name": "REACT_APP_API_URL",
+          "value": "http://54.225.22.6:8000/api"
+        }
+      ],
       "mountPoints": [],
       "volumesFrom": []
     }
   ],
-  "family": "app_nlp_fe",
+  "family": "app-nlp-fe",
   "taskRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
   "executionRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
   "networkMode": "awsvpc",
+  "revision": 1,
   "volumes": [],
   "status": "ACTIVE",
   "requiresAttributes": [
@@ -47,7 +53,7 @@
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "256",
   "memory": "512",
-  "registeredAt": "2023-02-11T19:52:32.770Z",
+  "registeredAt": "2023-02-19T17:32:22.079Z",
   "registeredBy": "arn:aws:iam::473233792149:user/Joey",
   "tags": []
 }
