@@ -5,9 +5,9 @@ on:
       - master
 env:
   AWS_REGION: us-east-1
-  ECS_CLUSTER: app_nlp_cluster_fe
-  CONTAINER_NAME: app_nlp_fe
-  ECS_SERVICE: app_nlp_service_fe
+  ECS_CLUSTER: app-nlp-cluster-fe
+  CONTAINER_NAME: app-nlp-fe
+  ECS_SERVICE: app-nlp-service-fe
   ECS_TD: .github/workflows/td.json
 
 jobs:
