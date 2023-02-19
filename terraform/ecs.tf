@@ -6,10 +6,6 @@ resource "aws_ecs_service" "nlp_service_fe" {
   name = "app-nlp-service-fe"
   cluster                = aws_ecs_cluster.nlp_cluster_fe.arn
   launch_type            = "FARGATE"
-  enable_execute_command = true
-
-  deployment_maximum_percent         = 200
-  deployment_minimum_healthy_percent = 100
   desired_count                      = 2
   task_definition                    = aws_ecs_task_definition.nlp_td_fe.arn
 
