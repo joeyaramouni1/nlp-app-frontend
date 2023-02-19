@@ -23,7 +23,7 @@ resource "aws_ecs_service" "nlp_service_fe" {
   network_configuration {
     assign_public_ip = true
     security_groups  = [aws_security_group.nlp_service_sg_fe.id]
-    subnets          = [aws_subnet.nlp_sn1_fe.id, aws_subnet.nlp_sn2_fe.id]
+    subnets          = [aws_default_subnet.nlp_default_sn1_fe.id, aws_default_subnet.nlp_default_sn2_fe.id]
   }
 }
 
@@ -44,7 +44,7 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
       environment = [
         {
           name = "REACT_APP_API_URL"
-          value = "http://54.225.22.6:8000/api"
+          value = "http://54.225.22.6:800000/api"
         }
       ]
     }
