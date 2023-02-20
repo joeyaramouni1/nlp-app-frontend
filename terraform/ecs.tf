@@ -18,7 +18,7 @@ resource "aws_ecs_service" "nlp_service_fe" {
   network_configuration {
     assign_public_ip = true
     security_groups  = [aws_security_group.nlp_service_sg_fe.id]
-    subnets          = [aws_default_subnet.nlp_default_sn1_fe.id, aws_default_subnet.nlp_default_sn2_fe.id]
+    subnets          = [aws_subnet.nlp_sn1_fe.id, aws_subnet.nlp_sn2_fe.id]
   }
 }
 

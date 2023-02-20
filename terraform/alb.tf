@@ -1,13 +1,14 @@
 resource "aws_alb" "nlp_alb_fe" {
   name               = "app-nlp-alb-fe"
   load_balancer_type = "application"
-  subnets = [aws_default_subnet.nlp_default_sn1_fe.id, aws_default_subnet.nlp_default_sn2_fe.id]
+  subnets = [aws_subnet.nlp_sn1_fe.id, aws_subnet.nlp_sn2_fe.id]
   # Referencing the security group
   security_groups = [aws_security_group.nlp_lb_sg_fe.id]
 }
 
 # Creating a security group for the load balancer:
 resource "aws_security_group" "nlp_lb_sg_fe" {
+  vpc_id = aws_vpc.nlp_vpc_fe.id
   name = "app-nlp-lb-sg-fe"
   ingress {
     from_port   = 80 # Allowing traffic in from port 80
@@ -29,7 +30,7 @@ resource "aws_lb_target_group" "nlp_lb_tg_fe" {
   port        = 80
   protocol    = "HTTP"
   target_type = "ip"
-  vpc_id      = aws_default_vpc.nlp_default_vpc_fe.id # Referencing the default VPC
+  vpc_id      = aws_vpc.nlp_vpc_fe.id # Referencing the default VPC
 }
 
 resource "aws_lb_listener" "nlp_lb_listener_fe" {
