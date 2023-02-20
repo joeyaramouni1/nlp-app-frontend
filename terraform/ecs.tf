@@ -40,9 +40,9 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
         logDriver = "awslogs"
         options   = {
           "awslogs-create-group": "true",
-          "awslogs-group"  = "app-nlp-fe"
+          "awslogs-group"  = "app-nlp-log-fe"
           "awslogs-region" = "us-east-1"
-          "awslogs-stream-prefix" = "app-nlp-fe"
+          "awslogs-stream-prefix" = "app-nlp-log-fe"
         }
       }
       environment = [
