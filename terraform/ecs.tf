@@ -39,7 +39,7 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
       environment = [
         {
           name = "REACT_APP_API_URL"
-          value = "http://54.225.22.6:80/api"
+          value = "app-nlp-alb-be-117988606.us-east-1.elb.amazonaws.com:8000/api"
         }
       ]
     }
