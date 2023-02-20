@@ -10,8 +10,8 @@ resource "aws_alb" "nlp_alb_fe" {
 resource "aws_security_group" "nlp_lb_sg_fe" {
   name = "app-nlp-lb-sg-fe"
   ingress {
-    from_port   = 8000 # Allowing traffic in from port 8000
-    to_port     = 8000
+    from_port   = 80 # Allowing traffic in from port 80
+    to_port     = 80
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"] # Allowing traffic in from all sources
   }
@@ -26,7 +26,7 @@ resource "aws_security_group" "nlp_lb_sg_fe" {
 
 resource "aws_lb_target_group" "nlp_lb_tg_fe" {
   name        = "app-nlp-lb-tg-fe"
-  port        = 8000
+  port        = 80
   protocol    = "HTTP"
   target_type = "ip"
   vpc_id      = aws_default_vpc.nlp_default_vpc_fe.id # Referencing the default VPC
@@ -34,7 +34,7 @@ resource "aws_lb_target_group" "nlp_lb_tg_fe" {
 
 resource "aws_lb_listener" "nlp_lb_listener_fe" {
   load_balancer_arn = aws_alb.nlp_alb_fe.arn # Referencing our load balancer
-  port              = "8000"
+  port              = "80"
   protocol          = "HTTP"
   default_action {
     type             = "forward"
