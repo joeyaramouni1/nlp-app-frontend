@@ -10,11 +10,10 @@ resource "aws_ecs_service" "nlp_service_fe" {
   task_definition                    = aws_ecs_task_definition.nlp_td_fe.arn
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.nlp_lb_tg_fe.arn # Referencing our target group
+    target_group_arn = aws_lb_target_group.nlp_lb_tg_fe.id # Referencing our target group
     container_name   = aws_ecs_task_definition.nlp_td_fe.family
     container_port   = 80 # Specifying the container port
   }
-
 
   network_configuration {
     assign_public_ip = true
@@ -28,8 +27,8 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
     {
       name         = "app-nlp-fe"
       image        = aws_ecr_repository.nlp_repo_fe.repository_url
-      cpu          = 256
-      memory       = 512
+      cpu          = 1024
+      memory       = 2048
       essential    = true
       portMappings = [
         {
@@ -40,7 +39,7 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
       environment = [
         {
           name = "REACT_APP_API_URL"
-          value = "http://54.225.22.6:800000/api"
+          value = "http://54.225.22.6:8000/api"
         }
       ]
     }
@@ -48,8 +47,8 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
   family                   = "app-nlp-fe"
   requires_compatibilities = ["FARGATE"]
 
-  cpu                = "256"
-  memory             = "512"
+  cpu                = "1024"
+  memory             = "2048"
   network_mode       = "awsvpc"
   task_role_arn      = "arn:aws:iam::473233792149:role/ecsTaskExecutionRole"
   execution_role_arn = "arn:aws:iam::473233792149:role/ecsTaskExecutionRole"
