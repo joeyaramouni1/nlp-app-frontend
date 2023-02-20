@@ -10,9 +10,9 @@ resource "aws_ecs_service" "nlp_service_fe" {
   task_definition                    = aws_ecs_task_definition.nlp_td_fe.arn
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.nlp_lb_tg_fe.id # Referencing our target group
+    target_group_arn = aws_lb_target_group.nlp_lb_tg_fe.id
     container_name   = aws_ecs_task_definition.nlp_td_fe.family
-    container_port   = 80 # Specifying the container port
+    container_port   = 80
   }
 
   network_configuration {
