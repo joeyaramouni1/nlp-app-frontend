@@ -6,7 +6,7 @@ resource "aws_ecs_service" "nlp_service_fe" {
   name = "app-nlp-service-fe"
   cluster                = aws_ecs_cluster.nlp_cluster_fe.arn
   launch_type            = "FARGATE"
-  desired_count                      = 2
+  desired_count                      = 1
   task_definition                    = aws_ecs_task_definition.nlp_td_fe.arn
 
   load_balancer {
@@ -39,7 +39,7 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
       environment = [
         {
           name = "REACT_APP_API_URL"
-          value = "http://54.225.22.6:8000/api"
+          value = "http://54.225.22.6:80/api"
         }
       ]
     }
