@@ -22,6 +22,10 @@ resource "aws_ecs_service" "nlp_service_fe" {
   }
 }
 
+data "aws_alb" "nlp_alb_be" {
+  name = "app-nlp-alb-be"
+}
+
 resource "aws_ecs_task_definition" "nlp_td_fe" {
   container_definitions = jsonencode([
     {
@@ -48,7 +52,7 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
       environment = [
         {
           name = "REACT_APP_API_URL"
-          value = "app-nlp-alb-be-117988606.us-east-1.elb.amazonaws.com:8000/api"
+          value = "http://${data.aws_alb.nlp_alb_be.dns_name}:8000/api"
         }
       ]
     }
