@@ -29,6 +29,16 @@ resource "aws_lb_target_group" "nlp_lb_tg_fe" {
   protocol    = "HTTP"
   target_type = "ip"
   vpc_id      = aws_vpc.nlp_vpc_fe.id
+  health_check {
+    path               = "/health"
+    port               = "traffic-port"
+    protocol           = "HTTP"
+    matcher            = "200"
+    interval           = 30
+    timeout            = 5
+    healthy_threshold  = 2
+    unhealthy_threshold = 2
+  }
 }
 
 resource "aws_lb_listener" "nlp_lb_listener_fe" {
