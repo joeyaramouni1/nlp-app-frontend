@@ -48,10 +48,26 @@ resource "aws_lb_target_group" "nlp_lb_tg_fe" {
   }
 }
 
-resource "aws_lb_listener" "nlp_lb_listener_fe" {
+resource "aws_lb_listener" "nlp_lb_listener_http_fe" {
   load_balancer_arn = aws_alb.nlp_alb_fe.arn
   port              = "80"
   protocol          = "HTTP"
+  default_action {
+    type             = "redirect"
+    redirect {
+      port        = "443"
+      protocol    = "HTTPS"
+      status_code = "HTTP_301"
+    }
+  }
+}
+
+resource "aws_lb_listener" "nlp_lb_listener_https_fe" {
+  load_balancer_arn = aws_alb.nlp_alb_fe.arn
+  port              = "443"
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  certificate_arn   = "arn:aws:acm:us-east-1:473233792149:certificate/99fc963d-2863-4d46-9c3f-b98df9c7e1d8"
   default_action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.nlp_lb_tg_fe.arn
