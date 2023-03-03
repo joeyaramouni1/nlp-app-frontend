@@ -6,7 +6,7 @@ import Button from "../shared/Button";
 function FetchSummaryData({ textInput, error, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
-  const token = localStorage.getItem("token");
+
   const navigate = useNavigate();
 
   // Handle button click and send request to the server
@@ -18,8 +18,8 @@ function FetchSummaryData({ textInput, error, onResult }) {
       body: JSON.stringify({ input: textInput }),
       headers: {
         "Content-Type": "application/json",
-        authorization: `${token}`,
       },
+      credentials: "include",
     })
       .then((res) => {
         if (res.status === 200) {

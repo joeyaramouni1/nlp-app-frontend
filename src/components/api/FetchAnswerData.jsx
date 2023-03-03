@@ -6,7 +6,7 @@ import Button from "../shared/Button";
 function FetchAnswerData({ textInput, questionInput, error, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
-  const token = localStorage.getItem("token");
+
   const navigate = useNavigate();
 
   // Handle button click and send request to the server
@@ -21,8 +21,8 @@ function FetchAnswerData({ textInput, questionInput, error, onResult }) {
       }),
       headers: {
         "Content-Type": "application/json",
-        authorization: `${token}`,
       },
+      credentials: "include",
     })
       .then((res) => {
         if (res.status === 200) {

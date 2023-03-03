@@ -2,21 +2,18 @@ import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
 const FetchDescriptionData = () => {
-  const token = localStorage.getItem("token");
   const apiUrl = process.env.REACT_APP_API_URL;
   const [item, setItem] = useState(null);
-  const { userId, itemId } = useParams();
+  const { itemId } = useParams();
 
   useEffect(() => {
-    fetch(apiUrl + `/users/${userId}/items/${itemId}`, {
-      headers: {
-        Authorization: token,
-      },
+    fetch(apiUrl + `/users/items/${itemId}`, {
+      credentials: "include",
     })
       .then((response) => response.json())
       .then((data) => setItem(data))
       .catch((error) => console.error(error));
-  }, [token, userId, itemId, apiUrl]);
+  }, [itemId, apiUrl]);
 
   if (!item) {
     return <div>Loading...</div>;

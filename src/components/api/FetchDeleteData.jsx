@@ -1,17 +1,8 @@
-const FetchDeleteData = async (
-  apiUrl,
-  userId,
-  itemId,
-  token,
-  items,
-  setItems
-) => {
+const FetchDeleteData = async (apiUrl, itemId, items, setItems) => {
   try {
-    const response = await fetch(`${apiUrl}/users/${userId}/items/${itemId}`, {
+    const response = await fetch(`${apiUrl}/users/items/${itemId}`, {
       method: "DELETE",
-      headers: {
-        Authorization: token,
-      },
+      credentials: "include",
     });
 
     if (response.status === 200) {
