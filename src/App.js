@@ -31,7 +31,7 @@ function App() {
         <Route path="/upload" element={<ProtectedVideoUpload />} />
         <Route path="/saved-documents" element={<ProtectedSavedDocuments />} />
         <Route
-          path="/users/:userId/items/:itemId"
+          path="/users/items/:itemId"
           element={<ProtectedFetchDescriptionData />}
         />
       </Routes>

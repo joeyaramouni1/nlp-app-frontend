@@ -97,7 +97,7 @@ describe("Signup component", () => {
     //mock fetch call
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 200,
-      json: () => Promise.resolve({ token: "This is the token" }),
+      json: () => Promise.resolve(),
     });
     global.fetch = mockFetch;
 
@@ -106,6 +106,6 @@ describe("Signup component", () => {
     });
     await new Promise((resolve) => setTimeout(resolve, 0));
     //assert that token is saved in local storage
-    expect(localStorage.getItem("token")).toBe("This is the token");
+    expect(localStorage.getItem("isLoggedIn")).toBe("true");
   });
 });

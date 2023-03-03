@@ -1,11 +1,9 @@
 import React from "react";
-import { render, fireEvent, act } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import FetchSaveData from "../../components/api/FetchSaveData";
 import { MemoryRouter } from "react-router-dom";
-import { mockToken } from "../utils/mockToken";
 
 function setup() {
-  mockToken();
   // mock fetch
   const mockFetch = jest.fn().mockResolvedValueOnce({
     status: 200,

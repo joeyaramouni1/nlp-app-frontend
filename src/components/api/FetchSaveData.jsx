@@ -1,27 +1,17 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
-import jwtDecode from "jwt-decode";
 import { useNavigate } from "react-router-dom";
 import Button from "../shared/Button";
 
 function FetchSaveData({ textInput }) {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
-  const token = localStorage.getItem("token");
-  let userId;
-  try {
-    userId = jwtDecode(token).sub;
-  } catch (error) {
-    console.log(error);
-  }
+
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
 
   // Handle button click and send request to the server
   async function handleClick() {
-    if (!userId) {
-      return;
-    }
     try {
       const { value: enteredTitle } = await Swal.fire({
         title: "Enter the title for your video",
@@ -38,7 +28,7 @@ function FetchSaveData({ textInput }) {
         setTitle(enteredTitle);
         setIsLoading(true);
 
-        const response = await fetch(apiUrl + `/users/${userId}/items/`, {
+        const response = await fetch(apiUrl + `/users/items/`, {
           method: "POST",
           body: JSON.stringify({
             title: enteredTitle,
@@ -46,8 +36,8 @@ function FetchSaveData({ textInput }) {
           }),
           headers: {
             "Content-Type": "application/json",
-            authorization: `${token}`,
           },
+          credentials: "include",
         });
 
         if (response.status === 200) {

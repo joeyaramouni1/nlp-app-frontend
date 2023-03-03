@@ -2,18 +2,23 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
-import { checkToken } from "../withAuth";
 import logo from "../images/logo.png";
 import "../styles/NavBar.css";
 
 export default function NavBar() {
   const navigate = useNavigate();
-  const token = checkToken();
   const [isCollapsed, setIsCollapsed] = useState(true);
+  const apiUrl = process.env.REACT_APP_API_URL;
+  // checkToken();
+  const isLoggedIn =
+    localStorage.getItem("isLoggedIn") === "true" ? true : false;
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    fetch(apiUrl + "/users/logout", {
+      credentials: "include",
+    });
     setIsCollapsed(true);
+    localStorage.setItem("isLoggedIn", false);
     navigate("/");
   };
 
@@ -37,7 +42,7 @@ export default function NavBar() {
         id="navbarNav"
       >
         <ul className="navbar-nav">
-          {!token && (
+          {!isLoggedIn && (
             <>
               <li className="nav-item">
                 <Link
@@ -59,7 +64,7 @@ export default function NavBar() {
               </li>
             </>
           )}
-          {token && (
+          {isLoggedIn && (
             <>
               <li className="nav-item">
                 <Link
@@ -109,7 +114,7 @@ export default function NavBar() {
             </>
           )}
         </ul>
-        {token && (
+        {isLoggedIn && (
           <ul className="navbar-nav ml-auto">
             <li className="nav-item">
               <button className="nav-link btn" onClick={handleLogout}>

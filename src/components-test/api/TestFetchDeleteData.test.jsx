@@ -2,9 +2,7 @@ import FetchDeleteData from "../../components/api/FetchDeleteData";
 
 describe("FetchDeleteData", () => {
   const apiUrl = "http://example.com/api";
-  const userId = "123";
   const itemId = "456";
-  const token = "my-token";
   let items, setItems;
 
   beforeEach(() => {
@@ -21,15 +19,13 @@ describe("FetchDeleteData", () => {
       .spyOn(global, "fetch")
       .mockImplementation(() => Promise.resolve(response));
 
-    await FetchDeleteData(apiUrl, userId, itemId, token, items, setItems);
+    await FetchDeleteData(apiUrl, itemId, items, setItems);
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `${apiUrl}/users/${userId}/items/${itemId}`,
+      `${apiUrl}/users/items/${itemId}`,
       {
         method: "DELETE",
-        headers: {
-          Authorization: token,
-        },
+        credentials: "include",
       }
     );
 
@@ -42,15 +38,13 @@ describe("FetchDeleteData", () => {
       .spyOn(global, "fetch")
       .mockImplementation(() => Promise.resolve(response));
 
-    await FetchDeleteData(apiUrl, userId, itemId, token, items, setItems);
+    await FetchDeleteData(apiUrl, itemId, items, setItems);
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `${apiUrl}/users/${userId}/items/${itemId}`,
+      `${apiUrl}/users/items/${itemId}`,
       {
         method: "DELETE",
-        headers: {
-          Authorization: token,
-        },
+        credentials: "include",
       }
     );
 
@@ -61,15 +55,13 @@ describe("FetchDeleteData", () => {
     const error = new Error("Something went wrong");
     jest.spyOn(global, "fetch").mockImplementation(() => Promise.reject(error));
 
-    await FetchDeleteData(apiUrl, userId, itemId, token, items, setItems);
+    await FetchDeleteData(apiUrl, itemId, items, setItems);
 
     expect(global.fetch).toHaveBeenCalledWith(
-      `${apiUrl}/users/${userId}/items/${itemId}`,
+      `${apiUrl}/users/items/${itemId}`,
       {
         method: "DELETE",
-        headers: {
-          Authorization: token,
-        },
+        credentials: "include",
       }
     );
 

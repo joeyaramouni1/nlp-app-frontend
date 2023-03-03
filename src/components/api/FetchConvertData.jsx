@@ -6,7 +6,7 @@ import Button from "../shared/Button";
 function FetchConvertData({ file, error, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
-  const token = localStorage.getItem("token");
+
   const navigate = useNavigate();
 
   // Handle button click and send request to the server
@@ -20,9 +20,7 @@ function FetchConvertData({ file, error, onResult }) {
       const res = await fetch(apiUrl + "/upload", {
         method: "POST",
         body: data,
-        headers: {
-          authorization: `${token}`,
-        },
+        credentials: "include",
       });
 
       const output = await res;

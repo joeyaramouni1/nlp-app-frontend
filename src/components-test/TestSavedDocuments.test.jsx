@@ -2,7 +2,7 @@ import React from "react";
 import { render, unmountComponentAtNode } from "react-dom";
 import { act } from "react-dom/test-utils";
 import SavedDocuments from "../components/SavedDocuments";
-import { mockToken } from "./utils/mockToken";
+
 import { MemoryRouter } from "react-router-dom";
 
 const setFetchMock = (items) => {
@@ -14,7 +14,6 @@ const setFetchMock = (items) => {
 };
 
 describe("SavedDocuments", () => {
-  mockToken();
   let container = null;
   beforeEach(() => {
     container = document.createElement("div");

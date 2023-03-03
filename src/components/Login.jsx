@@ -33,12 +33,13 @@ const Login = () => {
         password: formData.password,
       }),
       headers: { "Content-Type": "application/json" },
+      credentials: "include",
     })
       .then((res) => {
         if (res.status === 200) {
-          return res.json().then((res) => {
+          return res.json().then(() => {
             setIsLoading(false);
-            localStorage.setItem("token", res.token);
+            localStorage.setItem("isLoggedIn", true);
             navigate("/");
           });
         } else if (res.status === 404) {
