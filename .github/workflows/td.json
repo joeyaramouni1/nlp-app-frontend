@@ -17,7 +17,7 @@
       "environment": [
         {
           "name": "REACT_APP_API_URL",
-          "value": "http://app-nlp-alb-be-2089388200.us-east-1.elb.amazonaws.com:8000/api"
+          "value": "https://api.summarq.com"
         }
       ],
       "mountPoints": [],
@@ -73,7 +73,7 @@
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "1024",
   "memory": "2048",
-  "registeredAt": "2023-02-21T05:05:08.240Z",
+  "registeredAt": "2023-03-03T18:54:24.750Z",
   "registeredBy": "arn:aws:iam::473233792149:user/Joey",
   "tags": []
 }

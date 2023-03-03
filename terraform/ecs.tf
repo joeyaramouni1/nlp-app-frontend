@@ -52,7 +52,7 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
       environment = [
         {
           name = "REACT_APP_API_URL"
-          value = "https://api.summarq.com/api"
+          value = "https://api.summarq.com"
         }
       ]
     }
