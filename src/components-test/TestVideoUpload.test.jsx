@@ -2,7 +2,6 @@ import React from "react";
 import { render, fireEvent, act } from "@testing-library/react";
 import VideoUploader from "../components/VideoUpload";
 import { MemoryRouter } from "react-router-dom";
-import { mockToken } from "./utils/mockToken";
 
 describe("VideoUpload", () => {
   let getByTestId;
@@ -31,7 +30,6 @@ describe("VideoUpload", () => {
   });
 
   it("should display the text output of the uploaded file", async () => {
-    mockToken();
     // mock fetch call
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 200,
