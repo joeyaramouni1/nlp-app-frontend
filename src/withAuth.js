@@ -29,7 +29,10 @@ function withAuth(WrappedComponent) {
 
     useEffect(() => {
       checkToken();
-      if (localStorage.getItem("isLoggedIn") === "false") {
+      if (
+        !localStorage.getItem("isLoggedIn") ||
+        localStorage.getItem("isLoggedIn") === "false"
+      ) {
         navigate("/login");
       }
     }, [navigate]);
