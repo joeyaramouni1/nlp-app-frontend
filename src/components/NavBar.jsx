@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
-import { checkToken } from "../withAuth";
 import logo from "../images/logo.png";
 import "../styles/NavBar.css";
 
@@ -10,7 +9,7 @@ export default function NavBar() {
   const navigate = useNavigate();
   const [isCollapsed, setIsCollapsed] = useState(true);
   const apiUrl = process.env.REACT_APP_API_URL;
-  checkToken();
+  // checkToken();
   const isLoggedIn =
     localStorage.getItem("isLoggedIn") === "true" ? true : false;
 
