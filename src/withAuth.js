@@ -1,16 +1,26 @@
-import jwtDecode from "jwt-decode";
 import { useNavigate } from "react-router";
 import { useEffect } from "react";
 
 function checkToken() {
-  const token = localStorage.getItem("token");
-  if (!token) {
-    return false;
-  }
-  const decodedToken = jwtDecode(token);
-  const exp = decodedToken.exp;
-  const currentTime = new Date().getTime() / 1000;
-  return exp > currentTime;
+  const apiUrl = process.env.REACT_APP_API_URL;
+  fetch(apiUrl + "/is_authenticated", {
+    credentials: "include",
+  })
+    .then((response) => {
+      if (response.status === 200) {
+        localStorage.setItem("isLoggedIn", true);
+      } else if (response.status === 401) {
+        localStorage.setItem("isLoggedIn", false);
+      } else {
+        localStorage.setItem("isLoggedIn", false);
+        throw new Error("An unknown error occurred");
+      }
+    })
+    .catch((error) => {
+      console.log(error.message);
+    });
+
+  return;
 }
 
 function withAuth(WrappedComponent) {
@@ -18,11 +28,11 @@ function withAuth(WrappedComponent) {
     const navigate = useNavigate();
 
     useEffect(() => {
-      if (!checkToken()) {
+      checkToken();
+      if (localStorage.getItem("isLoggedIn") === "false") {
         navigate("/login");
-        return;
       }
-    });
+    }, [navigate]);
 
     return <WrappedComponent {...props} />;
   };
