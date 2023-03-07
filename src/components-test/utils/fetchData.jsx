@@ -20,7 +20,8 @@ function testApiCall(
   expectedResult = "",
   expectedError = "",
   responseKey,
-  buttonText
+  buttonText,
+  props = {}
 ) {
   const mockFetch = jest.fn().mockResolvedValueOnce({
     status: status,
@@ -37,6 +38,7 @@ function testApiCall(
 
   const { getByText } = setup(Component, {
     onResult,
+    ...props,
   });
 
   const button = getByText(buttonText);
