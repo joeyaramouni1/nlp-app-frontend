@@ -6,6 +6,7 @@ import "../../styles/video/VideoConverter.css";
 function VideoConverter({ onResult }) {
   // convert
   const [file, setFile] = useState(null);
+  const [youtubeLink, setYoutubeLink] = useState("");
   const [error, setError] = useState("");
   const [textOutput, setTextOutput] = useState("");
 
@@ -19,9 +20,19 @@ function VideoConverter({ onResult }) {
       <div className="upload-video-vu">
         <input data-testid="file" type="file" onChange={handleFileChange} />
       </div>
+      <div className="upload-separation-vu">OR</div>
+      <div className="provide-video-link-vu">
+        <input
+          data-testid="text"
+          type="text"
+          placeholder="Enter YouTube link"
+          onChange={(e) => setYoutubeLink(e.target.value)}
+        />
+      </div>
       <div className="fetch-conversion-vu">
         <FetchConvertData
           file={file}
+          youtubeLink={youtubeLink}
           error={error}
           onResult={(conversion, error) => {
             setTextOutput(conversion);

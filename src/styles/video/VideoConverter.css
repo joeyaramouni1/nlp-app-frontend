@@ -2,23 +2,35 @@
   position: relative;
 }
 
+.provide-video-link-vu {
+  position: absolute;
+  left: 10%;
+  top: 15px;
+}
+
+.upload-separation-vu {
+  position: absolute;
+  left: 10%;
+  top: 50px;
+}
+
 .upload-video-vu {
   position: absolute;
   left: 10%;
-  top: 70px;
+  top: 80px;
 }
 
 .button-vu {
   position: absolute;
   margin-left: 40%;
-  top: 65px;
+  top: 50px;
 }
 
 .error-vu {
   position: absolute;
   margin-left: 40%;
   left: 120px;
-  top: 68px;
+  top: 55px;
 }
 
 .output-video-vu {
