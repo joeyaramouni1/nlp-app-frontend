@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router-dom";
 describe("VideoUpload", () => {
   let getByTestId;
   let getByText;
+  let fileInput;
 
   beforeEach(() => {
     ({ getByText, getByTestId } = render(
@@ -13,6 +14,10 @@ describe("VideoUpload", () => {
         <VideoUploader />
       </MemoryRouter>
     ));
+    fileInput = getByTestId("file");
+    fireEvent.change(fileInput, {
+      target: { files: [new File([], "video.mp4", { type: "video/mp4" })] },
+    });
   });
 
   it("should display the file input and upload button", () => {
@@ -21,10 +26,6 @@ describe("VideoUpload", () => {
   });
 
   it("should update the file state when a file is selected", () => {
-    const fileInput = getByTestId("file");
-    fireEvent.change(fileInput, {
-      target: { files: [new File([], "video.mp4", { type: "video/mp4" })] },
-    });
     expect(fileInput.files).toHaveLength(1);
     expect(fileInput.files[0].name).toBe("video.mp4");
   });
