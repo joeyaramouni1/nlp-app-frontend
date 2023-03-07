@@ -16,11 +16,13 @@ describe("HomePage", () => {
   it("renders correctly", () => {
     expect(getByText("Welcome to SummarQ")).toBeInTheDocument();
     expect(
-      getByText("This is an app that will help you analyze text")
+      getByText(
+        "This is an app that will help you extract insights from text/video"
+      )
     ).toBeInTheDocument();
     expect(
       getByText(
-        "It will allow you to summarize text, answer questions, convert video to text, and more!"
+        "It will allow you to convert video to text, summarize text, answer questions, and more!"
       )
     ).toBeInTheDocument();
     expect(getByText("Get Started")).toBeInTheDocument();
@@ -35,7 +37,7 @@ describe("HomePage", () => {
   it('contains a button with the text "Get Started"', () => {
     const button = getByText("Get Started");
     expect(button.tagName).toEqual("A");
-    expect(button).toHaveAttribute("href", "/summarize");
+    expect(button).toHaveAttribute("href", "/upload");
     expect(button).toBeInTheDocument();
   });
 });
