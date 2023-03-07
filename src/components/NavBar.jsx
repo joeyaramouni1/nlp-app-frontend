@@ -9,9 +9,11 @@ export default function NavBar() {
   const navigate = useNavigate();
   const [isCollapsed, setIsCollapsed] = useState(true);
   const apiUrl = process.env.REACT_APP_API_URL;
-  // checkToken();
   const isLoggedIn =
-    localStorage.getItem("isLoggedIn") === "true" ? true : false;
+    localStorage.getItem("isLoggedIn") &&
+    localStorage.getItem("isLoggedIn") === "true"
+      ? true
+      : false;
 
   const handleLogout = () => {
     fetch(apiUrl + "/users/logout", {
@@ -78,6 +80,15 @@ export default function NavBar() {
               <li className="nav-item">
                 <Link
                   className="nav-link"
+                  to="/upload"
+                  onClick={() => setIsCollapsed(true)}
+                >
+                  Video Analysis
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  className="nav-link"
                   to="/summarize"
                   onClick={() => setIsCollapsed(true)}
                 >
@@ -91,15 +102,6 @@ export default function NavBar() {
                   onClick={() => setIsCollapsed(true)}
                 >
                   Question Answering
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  className="nav-link"
-                  to="/upload"
-                  onClick={() => setIsCollapsed(true)}
-                >
-                  Video Analysis
                 </Link>
               </li>
               <li className="nav-item">
