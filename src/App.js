@@ -26,9 +26,9 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/users" element={<SignUp />} />
+        <Route path="/upload" element={<ProtectedVideoUpload />} />
         <Route path="/summarize" element={<ProtectedTextSummarizer />} />
         <Route path="/answer" element={<ProtectedQuestionAnswering />} />
-        <Route path="/upload" element={<ProtectedVideoUpload />} />
         <Route path="/saved-documents" element={<ProtectedSavedDocuments />} />
         <Route
           path="/users/items/:itemId"
