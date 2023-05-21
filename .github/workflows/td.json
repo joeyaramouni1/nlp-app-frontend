@@ -1,9 +1,9 @@
 {
-  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app-nlp-fe",
+  "taskDefinitionArn": "arn:aws:ecs:us-east-1:687701412464:task-definition/app-nlp-fe",
   "containerDefinitions": [
     {
       "name": "app-nlp-fe",
-      "image": "473233792149.dkr.ecr.us-east-1.amazonaws.com/app-nlp-repo-fe",
+      "image": "687701412464.dkr.ecr.us-east-1.amazonaws.com/app-nlp-repo-fe",
       "cpu": 1024,
       "memory": 2048,
       "portMappings": [
@@ -25,8 +25,8 @@
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-create-group": "true",
           "awslogs-group": "app-nlp-log-fe",
+          "awslogs-create-group": "true",
           "awslogs-region": "us-east-1",
           "awslogs-stream-prefix": "app-nlp-log-fe"
         }
@@ -34,8 +34,8 @@
     }
   ],
   "family": "app-nlp-fe",
-  "taskRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
-  "executionRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::687701412464:role/ecsTaskExecutionRole",
+  "executionRoleArn": "arn:aws:iam::687701412464:role/ecsTaskExecutionRole",
   "networkMode": "awsvpc",
   "volumes": [],
   "status": "ACTIVE",
@@ -73,7 +73,7 @@
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "1024",
   "memory": "2048",
-  "registeredAt": "2023-03-03T18:54:24.750Z",
-  "registeredBy": "arn:aws:iam::473233792149:user/Joey",
+  "registeredAt": "2023-05-21T18:54:21.870Z",
+  "registeredBy": "arn:aws:iam::687701412464:user/Joey",
   "tags": []
 }
