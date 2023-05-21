@@ -9,9 +9,11 @@
 }
 
 .fetch-summarizer-vu .error-summarizer {
+  max-width: 200px;
+  white-space: normal;
   position: absolute;
-  left: 10%;
-  top: 545px;
+  left: 0%;
+  top: 590px;
 }
 
 .summarizer-output-vu {
@@ -25,6 +27,14 @@
   .fetch-summarizer-vu .button-summarizer {
     left: 10%;
     top: 670px;
+  }
+
+  .fetch-summarizer-vu .error-summarizer {
+    max-width: 200px;
+    white-space: normal;
+    position: absolute;
+    left: 30%;
+    top: 665px;
   }
 
   .summarizer-output-vu {
