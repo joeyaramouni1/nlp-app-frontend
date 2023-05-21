@@ -2,13 +2,13 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState } from "react";
 import TextInput from "./shared/TextInput";
 import FetchAnswerData from "./api/FetchAnswerData";
-import HtmlOutput from "./shared/HtmlOutput";
 import "../styles/QuestionAnswering.css";
+import TextOutput from "./shared/TextOutput";
 
 function QuestionAnswering() {
   const [textInput, setTextInput] = useState("");
   const [questionInput, setQuestionInput] = useState("");
-  const [htmlOutput, setHtmlOutput] = useState(null);
+  const [output, setOutput] = useState(null);
   const [error, setError] = useState("");
 
   function handleChange(event) {
@@ -50,14 +50,20 @@ function QuestionAnswering() {
           textInput={textInput}
           questionInput={questionInput}
           error={error}
-          onResult={(html, error) => {
-            setHtmlOutput(html);
+          onResult={(output, error) => {
+            setOutput(output);
             setError(error);
           }}
         />
       </div>
       <div className="output-qa">
-        <HtmlOutput html={htmlOutput} testid="answer" />
+        <TextOutput
+          id="answer"
+          testid="answer"
+          label="Output"
+          value={output}
+          rows={7}
+        />
       </div>
     </div>
   );
