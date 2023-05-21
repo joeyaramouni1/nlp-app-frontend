@@ -59,7 +59,7 @@ describe("QuestionAnswering", () => {
 
     const mockFetch = jest.fn().mockResolvedValueOnce({
       status: 200,
-      json: () => Promise.resolve({ answer: "<p>This is a valid answer.</p>" }),
+      json: () => Promise.resolve({ answer: "This is a valid answer." }),
     });
 
     global.fetch = mockFetch;
@@ -71,7 +71,7 @@ describe("QuestionAnswering", () => {
     expect(mockFetch).toBeCalled();
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    const htmlOutput = getByTestId("answer");
-    expect(htmlOutput.innerHTML).toBe("<p>This is a valid answer.</p>");
+    const output = getByTestId("answer");
+    expect(output.value).toBe("This is a valid answer.");
   });
 });

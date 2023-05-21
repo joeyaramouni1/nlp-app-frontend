@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import FetchAnswerData from "../api/FetchAnswerData";
 import TextInput from "../shared/TextInput";
-import HtmlOutput from "../shared/HtmlOutput";
+import TextOutput from "../shared/TextOutput";
 import "../../styles/video/VideoQA.css";
 
 function VideoQA({ textOutput }) {
@@ -41,7 +41,13 @@ function VideoQA({ textOutput }) {
             />
           </div>
           <div className="output-qa-vu">
-            <HtmlOutput html={answerOutput} testid="answer" />
+            <TextOutput
+              id="answer"
+              testid="answer"
+              label="Answer Output"
+              value={answerOutput}
+              rows={7}
+            />
           </div>
         </>
       )}

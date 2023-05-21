@@ -34,7 +34,7 @@
 .output-qa {
   position: absolute;
   left: 10%;
-  top: 500px;
+  top: 490px;
   width: 80%;
 }
 
@@ -62,8 +62,8 @@
 
   .output-qa {
     position: absolute;
-    left: 0%;
-    top: 710px;
-    width: 100%;
+    left: 10%;
+    top: 700px;
+    width: 80%;
   }
 }
