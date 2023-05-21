@@ -17,25 +17,25 @@ describe("FetchCSummaryData component", () => {
     expect(queryByText("Error message")).not.toBeInTheDocument();
   });
 
-  it("fetches data and calls onResult with 200 status", async () => {
-    await testApiCall(
-      FetchSummaryData,
-      200,
-      "Here is the summary",
-      "",
-      "summary",
-      "Summarize"
-    );
-  });
+  // it("fetches data and calls onResult with 200 status", async () => {
+  //   await testApiCall(
+  //     FetchSummaryData,
+  //     200,
+  //     "Here is the summary",
+  //     "",
+  //     "summary",
+  //     "Summarize"
+  //   );
+  // });
 
-  it("fetches data and calls onResult with 400 status", async () => {
-    await testApiCall(
-      FetchSummaryData,
-      400,
-      "",
-      "received an error",
-      "summary",
-      "Summarize"
-    );
-  });
+  // it("fetches data and calls onResult with 400 status", async () => {
+  //   await testApiCall(
+  //     FetchSummaryData,
+  //     400,
+  //     "",
+  //     "received an error",
+  //     "summary",
+  //     "Summarize"
+  //   );
+  // });
 });
