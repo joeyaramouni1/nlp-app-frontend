@@ -44,7 +44,7 @@ function VideoQA({ textOutput }) {
             <TextOutput
               id="answer"
               testid="answer"
-              label="Output"
+              label="Answer Output"
               value={answerOutput}
               rows={7}
             />
