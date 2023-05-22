@@ -6,15 +6,7 @@ import Button from "../shared/Button";
 function FetchConvertData({ file, youtubeLink, error, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
-  const timeoutSec = 10 * 60;
-
   const navigate = useNavigate();
-
-  const Timeout = (time) => {
-    let controller = new AbortController();
-    setTimeout(() => controller.abort(), time * 1000);
-    return controller;
-  };
 
   // Handle button click and send request to the server
   async function handleUpload() {
@@ -39,7 +31,6 @@ function FetchConvertData({ file, youtubeLink, error, onResult }) {
           method: "POST",
           body: data,
           credentials: "include",
-          signal: Timeout(timeoutSec).signal,
         });
       } else {
         // provide youtube link
@@ -49,7 +40,6 @@ function FetchConvertData({ file, youtubeLink, error, onResult }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
           credentials: "include",
-          signal: Timeout(timeoutSec).signal,
         });
       }
       const output = await res;

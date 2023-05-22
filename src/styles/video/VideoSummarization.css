@@ -30,11 +30,8 @@
   }
 
   .fetch-summarizer-vu .error-summarizer {
-    max-width: 200px;
-    white-space: normal;
-    position: absolute;
-    left: 30%;
-    top: 665px;
+    left: 32%;
+    top: 650px;
   }
 
   .summarizer-output-vu {
