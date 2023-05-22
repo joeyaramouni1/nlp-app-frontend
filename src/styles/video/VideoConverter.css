@@ -27,10 +27,12 @@
 }
 
 .error-vu {
+  max-width: 200px;
+  white-space: normal;
   position: absolute;
   margin-left: 40%;
   left: 120px;
-  top: 55px;
+  top: 32px;
 }
 
 .output-video-vu {
@@ -49,7 +51,7 @@
   .error-vu {
     margin-left: 10%;
     left: 120px;
-    top: 122px;
+    top: 105px;
   }
 
   .output-video-vu {

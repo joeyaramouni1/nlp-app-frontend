@@ -19,7 +19,7 @@
   position: absolute;
   margin-left: 60%;
   left: 120px;
-  top: 625px;
+  top: 615px;
   max-width: 200px;
   white-space: normal;
 }
@@ -46,7 +46,7 @@
   .fetch-qa-vu .error-qa {
     margin-left: 10%;
     left: 120px;
-    top: 1220px;
+    top: 1208px;
   }
 
   .output-qa-vu {

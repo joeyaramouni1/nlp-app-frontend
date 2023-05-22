@@ -16,11 +16,12 @@
 }
 
 .error-summarizer {
+  max-width: 200px;
+  white-space: normal;
   position: absolute;
   margin-left: 10%;
   left: 120px;
-  top: 580px;
-  white-space: nowrap;
+  top: 567px;
 }
 
 .output-summarizer {

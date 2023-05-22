@@ -24,11 +24,12 @@
 }
 
 .error-qa {
+  max-width: 200px;
+  white-space: normal;
   position: absolute;
   margin-left: 60%;
   left: 120px;
-  top: 218px;
-  white-space: nowrap;
+  top: 208px;
 }
 
 .output-qa {
@@ -56,8 +57,7 @@
 
   .error-qa {
     margin-left: 10%;
-    top: 655px;
-    white-space: nowrap;
+    top: 640px;
   }
 
   .output-qa {
