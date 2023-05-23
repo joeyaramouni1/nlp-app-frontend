@@ -11,6 +11,7 @@ services:
       - .:/app
     environment:
       - REACT_APP_API_URL=$REACT_APP_API_URL
+      - REACT_APP_GA_TRACKING_CODE=$REACT_APP_GA_TRACKING_CODE
     stdin_open: true
     tty: true
 
