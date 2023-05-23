@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ErrorMessage from "../shared/ErrorMessage";
 import Button from "../shared/Button";
+import ReactGA from "react-ga";
 
 function FetchConvertData({ file, youtubeLink, error, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -10,6 +11,12 @@ function FetchConvertData({ file, youtubeLink, error, onResult }) {
 
   // Handle button click and send request to the server
   async function handleUpload() {
+    ReactGA.event({
+      category: "User",
+      action: "Clicked Video Convert Button",
+      label: "Button Label",
+    });
+
     onResult("", "");
     setIsLoading(true);
 

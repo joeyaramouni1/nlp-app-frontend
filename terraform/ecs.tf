@@ -53,7 +53,11 @@ resource "aws_ecs_task_definition" "nlp_td_fe" {
         {
           name = "REACT_APP_API_URL"
           value = "https://api.summarq.com"
-        }
+        },
+        {
+          name = "REACT_APP_GA_TRACKING_CODE"
+          value = var.REACT_APP_GA_TRACKING_CODE
+        },
       ]
     }
   ])
