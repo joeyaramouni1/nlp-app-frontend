@@ -8,7 +8,7 @@ import Login from "./components/Login";
 import SavedDocuments from "./components/SavedDocuments";
 import FetchDescriptionData from "./components/api/FetchDescriptionData";
 import React from "react";
-import ReactGA from "react-ga";
+import ReactGA from "react-ga4";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import { withAuth } from "./withAuth.js";
@@ -16,7 +16,7 @@ import { withAuth } from "./withAuth.js";
 ReactGA.initialize(process.env.REACT_APP_GA_TRACKING_CODE);
 
 function App() {
-  ReactGA.pageview(window.location.pathname + window.location.search);
+  ReactGA.send(window.location.pathname + window.location.search);
 
   const ProtectedTextSummarizer = withAuth(TextSummarizer);
   const ProtectedQuestionAnswering = withAuth(QuestionAnswering);
