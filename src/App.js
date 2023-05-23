@@ -18,9 +18,6 @@ ReactGA.initialize(process.env.REACT_APP_GA_TRACKING_CODE);
 function App() {
   ReactGA.send(window.location.pathname + window.location.search);
 
-  const ProtectedTextSummarizer = withAuth(TextSummarizer);
-  const ProtectedQuestionAnswering = withAuth(QuestionAnswering);
-  const ProtectedVideoUpload = withAuth(VideoUpload);
   const ProtectedSavedDocuments = withAuth(SavedDocuments);
   const ProtectedFetchDescriptionData = withAuth(FetchDescriptionData);
 
@@ -31,9 +28,9 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/users" element={<SignUp />} />
-        <Route path="/upload" element={<ProtectedVideoUpload />} />
-        <Route path="/summarize" element={<ProtectedTextSummarizer />} />
-        <Route path="/answer" element={<ProtectedQuestionAnswering />} />
+        <Route path="/upload" element={<VideoUpload />} />
+        <Route path="/summarize" element={<TextSummarizer />} />
+        <Route path="/answer" element={<QuestionAnswering />} />
         <Route path="/saved-documents" element={<ProtectedSavedDocuments />} />
         <Route
           path="/users/items/:itemId"
