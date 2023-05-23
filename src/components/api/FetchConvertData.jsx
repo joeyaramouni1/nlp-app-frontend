@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ErrorMessage from "../shared/ErrorMessage";
 import Button from "../shared/Button";
-import ReactGA from "react-ga";
+import ReactGA from "react-ga4";
 
 function FetchConvertData({ file, youtubeLink, error, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
