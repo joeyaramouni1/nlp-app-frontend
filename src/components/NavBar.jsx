@@ -44,29 +44,7 @@ export default function NavBar() {
         id="navbarNav"
       >
         <ul className="navbar-nav">
-          {!isLoggedIn && (
-            <>
-              <li className="nav-item">
-                <Link
-                  className="nav-link"
-                  to="/login"
-                  onClick={() => setIsCollapsed(true)}
-                >
-                  Login
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  className="nav-link"
-                  to="/users"
-                  onClick={() => setIsCollapsed(true)}
-                >
-                  Sign Up
-                </Link>
-              </li>
-            </>
-          )}
-          {isLoggedIn && (
+          {
             <>
               <li className="nav-item">
                 <Link
@@ -114,8 +92,32 @@ export default function NavBar() {
                 </Link>
               </li>
             </>
-          )}
+          }
         </ul>
+        {!isLoggedIn && (
+          <>
+            <ul className="navbar-nav">
+              <li className="nav-item">
+                <Link
+                  className="nav-link"
+                  to="/login"
+                  onClick={() => setIsCollapsed(true)}
+                >
+                  Login
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  className="nav-link"
+                  to="/users"
+                  onClick={() => setIsCollapsed(true)}
+                >
+                  Sign Up
+                </Link>
+              </li>
+            </ul>
+          </>
+        )}
         {isLoggedIn && (
           <ul className="navbar-nav ml-auto">
             <li className="nav-item">
