@@ -15,7 +15,6 @@ function FetchSummaryData({ textInput, error, onResult }) {
   // Handle button click and send request to the server
   async function handleClick() {
     onResult("", "");
-    setIsLoading(true);
     const { value: enteredSentences } = await Swal.fire({
       title: "Enter the number of sentences you want in the summary",
       input: "text",
@@ -28,6 +27,7 @@ function FetchSummaryData({ textInput, error, onResult }) {
       },
     });
     if (enteredSentences) {
+      setIsLoading(true);
       fetch(apiUrl + "/summarize", {
         method: "POST",
         body: JSON.stringify({ input: textInput, sentences: enteredSentences }),
