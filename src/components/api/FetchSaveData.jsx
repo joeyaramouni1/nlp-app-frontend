@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
 import Button from "../shared/Button";
+import ReactGA from "react-ga4";
 
 function FetchSaveData({ textInput }) {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -12,6 +13,12 @@ function FetchSaveData({ textInput }) {
 
   // Handle button click and send request to the server
   async function handleClick() {
+    ReactGA.event({
+      category: "User",
+      action: "Clicked save button",
+      label: "Button Label",
+    });
+
     try {
       const { value: enteredTitle } = await Swal.fire({
         title: "Enter the title for your video",

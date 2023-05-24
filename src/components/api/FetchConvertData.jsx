@@ -13,7 +13,7 @@ function FetchConvertData({ file, youtubeLink, error, onResult }) {
   async function handleUpload() {
     ReactGA.event({
       category: "User",
-      action: "Clicked Video Convert Button",
+      action: "Clicked video convert button",
       label: "Button Label",
     });
 

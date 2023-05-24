@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ErrorMessage from "../shared/ErrorMessage";
 import Button from "../shared/Button";
+import ReactGA from "react-ga4";
 
 function FetchAnswerData({ textInput, questionInput, error, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -11,6 +12,11 @@ function FetchAnswerData({ textInput, questionInput, error, onResult }) {
 
   // Handle button click and send request to the server
   function handleClick() {
+    ReactGA.event({
+      category: "User",
+      action: "Clicked answer button",
+      label: "Button Label",
+    });
     setIsLoading(true);
     onResult("", "");
     fetch(apiUrl + "/answer", {
