@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import ErrorMessage from "../shared/ErrorMessage";
 import Button from "../shared/Button";
 import Swal from "sweetalert2";
+import ReactGA from "react-ga4";
 
 function FetchSummaryData({ textInput, error, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -14,6 +15,12 @@ function FetchSummaryData({ textInput, error, onResult }) {
 
   // Handle button click and send request to the server
   async function handleClick() {
+    ReactGA.event({
+      category: "User",
+      action: "Clicked summarize button",
+      label: "Button Label",
+    });
+
     onResult("", "");
     const { value: enteredSentences } = await Swal.fire({
       title: "Enter the number of sentences you want in the summary",

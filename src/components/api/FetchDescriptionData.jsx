@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import ReactGA from "react-ga4";
 
 const FetchDescriptionData = () => {
+  ReactGA.event({
+    category: "User",
+    action: "Clicked description button",
+    label: "Button Label",
+  });
+
   const apiUrl = process.env.REACT_APP_API_URL;
   const [item, setItem] = useState(null);
   const { itemId } = useParams();
