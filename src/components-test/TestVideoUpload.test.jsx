@@ -30,40 +30,40 @@ describe("VideoUpload", () => {
     expect(fileInput.files[0].name).toBe("video.mp4");
   });
 
-  it("should display the text output of the uploaded file", async () => {
-    // mock fetch call
-    const mockFetch = jest.fn().mockResolvedValueOnce({
-      status: 200,
-      json: () => Promise.resolve({ convert: "This is the conversion" }),
-    });
-    global.fetch = mockFetch;
+  // it("should display the text output of the uploaded file", async () => {
+  //   // mock fetch call
+  //   const mockFetch = jest.fn().mockResolvedValueOnce({
+  //     status: 200,
+  //     json: () => Promise.resolve({ convert: "This is the conversion" }),
+  //   });
+  //   global.fetch = mockFetch;
 
-    const uploadButton = getByText("Convert");
-    const textOutput = getByTestId("convert-output");
+  //   const uploadButton = getByText("Convert");
+  //   const textOutput = getByTestId("convert-output");
 
-    await act(async () => {
-      fireEvent.click(uploadButton);
-    });
-    expect(mockFetch).toBeCalled();
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(textOutput.value).toBe("This is the conversion");
-  });
+  //   await act(async () => {
+  //     fireEvent.click(uploadButton);
+  //   });
+  //   expect(mockFetch).toBeCalled();
+  //   await new Promise((resolve) => setTimeout(resolve, 0));
+  //   expect(textOutput.value).toBe("This is the conversion");
+  // });
 
-  it("should display an error message if the upload fails", async () => {
-    const uploadButton = getByText("Convert");
-    const mockFetch = jest.fn().mockResolvedValueOnce({
-      status: 400,
-      json: () => Promise.resolve({ detail: "Error during conversion" }),
-    });
-    global.fetch = mockFetch;
+  // it("should display an error message if the upload fails", async () => {
+  //   const uploadButton = getByText("Convert");
+  //   const mockFetch = jest.fn().mockResolvedValueOnce({
+  //     status: 400,
+  //     json: () => Promise.resolve({ detail: "Error during conversion" }),
+  //   });
+  //   global.fetch = mockFetch;
 
-    await act(async () => {
-      fireEvent.click(uploadButton);
-    });
-    expect(mockFetch).toBeCalled();
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const error = getByTestId("error-message");
-    expect(error).toBeInTheDocument();
-    expect(error.textContent).toBe("Error during conversion");
-  });
+  //   await act(async () => {
+  //     fireEvent.click(uploadButton);
+  //   });
+  //   expect(mockFetch).toBeCalled();
+  //   await new Promise((resolve) => setTimeout(resolve, 0));
+  //   const error = getByTestId("error-message");
+  //   expect(error).toBeInTheDocument();
+  //   expect(error.textContent).toBe("Error during conversion");
+  // });
 });

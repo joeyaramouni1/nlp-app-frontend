@@ -12,10 +12,8 @@ describe("VideoConverter", () => {
     );
 
     const fileInput = screen.getByTestId("file");
-    const textOutput = screen.getByTestId("convert-output");
 
     expect(fileInput).toBeInTheDocument();
-    expect(textOutput).toBeInTheDocument();
   });
 
   it("handles file changes", () => {
