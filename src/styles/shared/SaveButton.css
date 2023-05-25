@@ -1,0 +1,25 @@
+.button-save img {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.button-save::after {
+  content: "Save";
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #000;
+  color: #fff;
+  padding: 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.button-save:hover::after {
+  opacity: 1;
+}

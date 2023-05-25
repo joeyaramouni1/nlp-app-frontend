@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import VideoConverter from "./video/VideoConverter";
-// import VideoSaver from "./video/VideoSaver";
+import FetchSaveData from "./api/FetchSaveData";
 import TextOutput from "./shared/TextOutput";
 import "../styles/VideoUpload.css";
 import FetchSummaryData from "./api/FetchSummaryData";
@@ -46,15 +46,20 @@ function VideoUploader() {
           <FetchAnswerData textInput={textOutput} onResult={handleResult} />
         )}
       </div>
-      {/* <VideoSaver textOutput={textOutput} /> */}
-      <div className="result-output">
+
+      <div className="output-vu">
         {resultOutput && (
           <TextOutput
             id="resultyOutput"
             value={resultOutput}
             rows={15}
-            testid="result-output"
+            testid="output-vu"
           />
+        )}
+      </div>
+      <div className="save-vu">
+        {resultOutput && (
+          <FetchSaveData id="saveOutput" textInput={resultOutput} />
         )}
       </div>
       <ToastContainer position="top-right" />

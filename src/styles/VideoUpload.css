@@ -2,7 +2,7 @@
   position: relative;
 }
 
-.result-output {
+.output-vu {
   position: absolute;
   left: 60%;
   top: 120px;
@@ -22,6 +22,13 @@
   top: 545px;
 }
 
+.parent-vu .button-save {
+  position: absolute;
+  display: inline-block;
+  margin-left: 89%;
+  margin-top: 375px;
+}
+
 @media (max-width: 830px) {
   .fetch-qa-vu .button-qa {
     position: absolute;
@@ -30,7 +37,12 @@
     top: 545px;
   }
 
-  .result-output {
+  .parent-vu .button-save {
+    margin-left: 88%;
+    margin-top: 850px;
+  }
+
+  .output-vu {
     left: 10%;
     top: 585px;
     width: 80%;

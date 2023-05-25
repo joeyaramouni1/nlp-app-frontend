@@ -30,6 +30,13 @@
   width: 10%;
 }
 
+.parent-text .button-save {
+  position: absolute;
+  display: inline-block;
+  margin-left: 88.5%;
+  margin-top: 440px;
+}
+
 @media (max-width: 767px) {
   .input-text {
     width: 80%;
@@ -39,9 +46,14 @@
     margin-left: 90%;
   }
 
+  .parent-text .button-save {
+    margin-left: 87%;
+    margin-top: 905px;
+  }
+
   .output-text {
     left: 10%;
-    top: 620px;
+    top: 500px;
     width: 80%;
     bottom: 100px;
   }
