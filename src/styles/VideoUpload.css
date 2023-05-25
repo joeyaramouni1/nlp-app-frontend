@@ -1,0 +1,38 @@
+.parent-qa {
+  position: relative;
+}
+
+.result-output {
+  position: absolute;
+  left: 60%;
+  top: 120px;
+  width: 30%;
+}
+
+.fetch-summarizer-vu .button-summarizer {
+  position: absolute;
+  left: 10%;
+  top: 545px;
+}
+
+.fetch-qa-vu .button-qa {
+  position: absolute;
+  margin-left: 40%;
+  left: -110px;
+  top: 545px;
+}
+
+@media (max-width: 830px) {
+  .fetch-qa-vu .button-qa {
+    position: absolute;
+    margin-left: 90%;
+    left: -110px;
+    top: 545px;
+  }
+
+  .result-output {
+    left: 10%;
+    top: 585px;
+    width: 80%;
+  }
+}

@@ -3,27 +3,83 @@
 }
 
 .provide-video-link-vu {
-  position: absolute;
-  left: 10%;
-  top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 35px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.upload-separation-vu {
-  position: absolute;
-  left: 10%;
-  top: 50px;
+.provide-video-link-vu input {
+  padding: 10px;
+  width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.provide-video-link-vu input::placeholder {
+  color: #999;
+}
+
+.provide-video-link-vu input:focus {
+  outline: none;
+  border-color: #5c7cfa;
+  box-shadow: 0 2px 8px rgba(92, 124, 250, 0.5);
 }
 
 .upload-video-vu {
   position: absolute;
-  left: 10%;
-  top: 80px;
+  display: flex;
+  margin-left: 60%;
+  left: 75px;
+}
+
+.upload-video-button-vu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  width: 50px;
+  border: transparent;
+  border-radius: 4px;
+  background-color: transparent;
+  font-size: 16px;
+  color: #555;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.upload-video-button-vu:hover {
+  background-color: transparent;
+}
+
+.upload-video-button-vu input[type="file"] {
+  display: none;
+}
+
+.upload-video-icon-vu {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-right: 10px;
+  background-color: transparent; /* Set background color to transparent */
+  border: none; /* Remove the border */
 }
 
 .button-vu {
-  position: absolute;
-  margin-left: 40%;
-  top: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 15px;
 }
 
 .error-vu {
@@ -43,11 +99,12 @@
 }
 
 @media (max-width: 830px) {
-  .button-vu {
-    margin-left: 10%;
-    top: 120px;
+  .upload-video-vu {
+    position: absolute;
+    display: flex;
+    margin-left: 60%;
+    left: 110px;
   }
-
   .error-vu {
     margin-left: 10%;
     left: 120px;
@@ -55,7 +112,7 @@
   }
 
   .output-video-vu {
-    top: 170px;
+    top: 120px;
     width: 80%;
   }
 }

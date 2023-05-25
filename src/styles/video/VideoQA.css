@@ -11,8 +11,9 @@
 
 .fetch-qa-vu .button-qa {
   position: absolute;
-  left: 60%;
-  top: 625px;
+  margin-left: 40%;
+  left: -110px;
+  top: 545px;
 }
 
 .fetch-qa-vu .error-qa {
@@ -26,9 +27,9 @@
 
 .output-qa-vu {
   position: absolute;
-  left: 10%;
-  top: 700px;
-  width: 80%;
+  left: 60%;
+  top: 120px;
+  width: 30%;
 }
 
 @media (max-width: 830px) {

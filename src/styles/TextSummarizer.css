@@ -1,8 +1,8 @@
-.parent-summarizer {
+.parent-text {
   position: relative;
 }
 
-.input-summarizer {
+.input-text {
   position: absolute;
   left: 10%;
   top: 30px;
@@ -24,19 +24,36 @@
   top: 567px;
 }
 
-.output-summarizer {
+.output-text {
   position: absolute;
   left: 60%;
-  top: 30px;
+  top: 43px;
   width: 30%;
 }
 
+.button-qa {
+  position: absolute;
+  margin-left: 40%;
+  left: -110px;
+  top: 575px;
+  width: 10%;
+}
+
 @media (max-width: 767px) {
-  .input-summarizer {
+  .input-text {
     width: 80%;
   }
 
-  .output-summarizer {
+  .button-summarizer {
+    top: 585px;
+  }
+
+  .button-qa {
+    margin-left: 90%;
+    top: 585px;
+  }
+
+  .output-text {
     left: 10%;
     top: 620px;
     width: 80%;
