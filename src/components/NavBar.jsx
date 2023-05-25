@@ -76,15 +76,6 @@ export default function NavBar() {
               <li className="nav-item">
                 <Link
                   className="nav-link"
-                  to="/answer"
-                  onClick={() => setIsCollapsed(true)}
-                >
-                  Question Answering
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  className="nav-link"
                   to="/saved-documents"
                   onClick={() => setIsCollapsed(true)}
                 >
