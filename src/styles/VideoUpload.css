@@ -2,7 +2,7 @@
   position: relative;
 }
 
-.result-output {
+.output-vu {
   position: absolute;
   left: 60%;
   top: 120px;
@@ -42,7 +42,7 @@
     margin-top: 850px;
   }
 
-  .result-output {
+  .output-vu {
     left: 10%;
     top: 585px;
     width: 80%;

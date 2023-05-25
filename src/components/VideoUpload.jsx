@@ -47,13 +47,13 @@ function VideoUploader() {
         )}
       </div>
 
-      <div className="result-output">
+      <div className="output-vu">
         {resultOutput && (
           <TextOutput
             id="resultyOutput"
             value={resultOutput}
             rows={15}
-            testid="result-output"
+            testid="output-vu"
           />
         )}
       </div>
