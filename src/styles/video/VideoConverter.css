@@ -35,7 +35,7 @@
   position: absolute;
   display: flex;
   margin-left: 60%;
-  left: 75px;
+  left: 40px;
 }
 
 .upload-video-button-vu {
@@ -69,8 +69,36 @@
   background-repeat: no-repeat;
   background-position: center;
   margin-right: 10px;
-  background-color: transparent; /* Set background color to transparent */
-  border: none; /* Remove the border */
+  background-color: transparent;
+  border: none;
+}
+
+.upload-video-file-info-vu {
+  display: flex;
+  align-items: center;
+}
+
+.upload-video-file-name-vu {
+  margin-right: -2px;
+}
+
+.upload-video-remove-file-vu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.upload-video-close-icon-vu {
+  width: 12px;
+  height: 12px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .button-vu {
@@ -89,12 +117,15 @@
   width: 30%;
 }
 
-@media (max-width: 830px) {
+@media (max-width: 1150px) {
+  .provide-video-link-vu input {
+    width: 250px;
+  }
   .upload-video-vu {
     position: absolute;
     display: flex;
-    margin-left: 60%;
-    left: 110px;
+    margin-left: 57%;
+    left: 103px;
   }
 
   .output-video-vu {

@@ -2,16 +2,24 @@ import React, { useState } from "react";
 import TextOutput from "../shared/TextOutput";
 import FetchConvertData from "../api/FetchConvertData";
 import "../../styles/video/VideoConverter.css";
-import UploadIcon from "../../images/attachment.png";
+import UploadIcon from "../../images/add_attachment.png";
+import CloseIcon from "../../images/remove_attachment.png";
 
 function VideoConverter({ onResult }) {
-  // convert
   const [file, setFile] = useState(null);
+  const [fileName, setFileName] = useState("");
   const [youtubeLink, setYoutubeLink] = useState("");
   const [textOutput, setTextOutput] = useState("");
 
   function handleFileChange(event) {
-    setFile(event.target.files[0]);
+    const uploadedFile = event.target.files[0];
+    setFile(uploadedFile);
+    setFileName("mp4");
+  }
+
+  function removeFile() {
+    setFile(null);
+    setFileName("");
   }
 
   return (
@@ -28,6 +36,21 @@ function VideoConverter({ onResult }) {
             type="file"
             onChange={handleFileChange}
           />
+          {fileName && (
+            <div className="upload-video-file-info-vu">
+              <span className="upload-video-file-name-vu">{fileName}</span>
+              <button
+                className="upload-video-remove-file-vu"
+                onClick={removeFile}
+              >
+                <img
+                  src={CloseIcon}
+                  alt="Remove"
+                  className="upload-video-close-icon-vu"
+                />
+              </button>
+            </div>
+          )}
         </label>
       </div>
       <div className="provide-video-link-vu">
