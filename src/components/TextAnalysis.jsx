@@ -41,9 +41,9 @@ function TextAnalysis() {
       <div className="input-text">
         <TextInput
           id="textInput"
-          label="Enter Paragraph"
+          label="Enter Text or Website Link"
           value={textInput}
-          rows={20}
+          rows={15}
           onChange={handleChange}
         />
       </div>
@@ -55,7 +55,7 @@ function TextAnalysis() {
       </div>
       {textOutput && (
         <div className="output-text">
-          <TextOutput id="textOutput" value={textOutput} rows={20} />
+          <TextOutput id="textOutput" value={textOutput} rows={15} />
         </div>
       )}
       <ToastContainer position="top-right" />

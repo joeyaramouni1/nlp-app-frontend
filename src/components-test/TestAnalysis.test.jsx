@@ -16,7 +16,7 @@ describe("TextAnalysis", () => {
   });
   // Test 1: Check if the component renders correctly
   test("renders correctly", () => {
-    const input = getByLabelText("Enter Paragraph");
+    const input = getByLabelText("Enter Text or Website Link");
     expect(input).toBeInTheDocument();
   });
 
@@ -24,7 +24,7 @@ describe("TextAnalysis", () => {
   test("handles input correctly", async () => {
     expect(textInput.value).toBe("");
 
-    const input = getByLabelText("Enter Paragraph");
+    const input = getByLabelText("Enter Text or Website Link");
     await act(async () => {
       fireEvent.change(input, { target: { value: "Test input" } });
     });

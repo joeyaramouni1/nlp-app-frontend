@@ -12,7 +12,7 @@
 .button-summarizer {
   position: absolute;
   left: 10%;
-  top: 575px;
+  top: 465px;
 }
 
 .output-text {
@@ -26,7 +26,7 @@
   position: absolute;
   margin-left: 40%;
   left: -110px;
-  top: 575px;
+  top: 465px;
   width: 10%;
 }
 
@@ -35,13 +35,8 @@
     width: 80%;
   }
 
-  .button-summarizer {
-    top: 585px;
-  }
-
   .button-qa {
     margin-left: 90%;
-    top: 585px;
   }
 
   .output-text {
