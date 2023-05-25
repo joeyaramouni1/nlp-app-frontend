@@ -20,6 +20,11 @@ function FetchSummaryData({ textInput, onResult }) {
       label: "Button Label",
     });
 
+    if (!textInput) {
+      onResult("", "You must enter a paragraph");
+      return;
+    }
+
     onResult("", "");
     const { value: enteredSentences } = await Swal.fire({
       title: "Enter the number of sentences you want in the summary",

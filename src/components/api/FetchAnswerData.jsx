@@ -17,6 +17,11 @@ function FetchAnswerData({ textInput, onResult }) {
       action: "Clicked answer button",
       label: "Button Label",
     });
+    if (!textInput) {
+      onResult("", "You must enter a paragraph");
+      return;
+    }
+
     const { value: enteredQuestion } = await Swal.fire({
       title: "Enter the question",
       input: "text",

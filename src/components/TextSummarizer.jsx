@@ -11,19 +11,22 @@ import "react-toastify/dist/ReactToastify.css";
 function TextSummarizer() {
   const [textInput, setTextInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
-  const [error, setError] = useState("");
+
+  const showError = (message) => {
+    toast.error(message, {
+      position: "top-right",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+    });
+  };
 
   const handleResult = (data, error) => {
     if (error) {
-      toast.error(error, {
-        position: "top-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-      });
+      showError(error);
     } else {
       setTextOutput(data);
     }
@@ -31,7 +34,6 @@ function TextSummarizer() {
 
   function handleChange(event) {
     setTextInput(event.target.value);
-    setError("");
   }
 
   return (
@@ -46,11 +48,7 @@ function TextSummarizer() {
         />
       </div>
       <div className="fetch-summarizer">
-        <FetchSummaryData
-          textInput={textInput}
-          error={error}
-          onResult={handleResult}
-        />
+        <FetchSummaryData textInput={textInput} onResult={handleResult} />
       </div>
       <div className="fetch-answer">
         <FetchAnswerData textInput={textInput} onResult={handleResult} />
