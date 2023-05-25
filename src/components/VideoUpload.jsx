@@ -1,45 +1,49 @@
 import React, { useState } from "react";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import VideoConverter from "./video/VideoConverter";
-import VideoSaver from "./video/VideoSaver";
+// import VideoSaver from "./video/VideoSaver";
 import TextOutput from "./shared/TextOutput";
 import "../styles/VideoUpload.css";
 import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
 
 function VideoUploader() {
-  // convert
   const [textOutput, setTextOutput] = useState("");
   const [resultOutput, setResultOutput] = useState("");
-  const [error, setError] = useState("");
+
+  const handleResult = (data, error) => {
+    if (error) {
+      toast.error(error, {
+        position: "top-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+      });
+    } else {
+      setResultOutput(data);
+    }
+  };
 
   return (
     <div className="parent-vu">
       <VideoConverter
         onResult={(conversion, error) => {
           setTextOutput(conversion);
-          setError(error);
+          handleResult(null, error);
         }}
       />
       <div className="fetch-summarizer-vu">
         {textOutput && (
-          <FetchSummaryData
-            textInput={textOutput}
-            onResult={(summary, error) => {
-              setResultOutput(summary);
-              setError(error);
-            }}
-          />
+          <FetchSummaryData textInput={textOutput} onResult={handleResult} />
         )}
       </div>
       <div className="fetch-qa-vu">
         {textOutput && (
-          <FetchAnswerData
-            textInput={textOutput}
-            onResult={(answer, error) => {
-              setResultOutput(answer);
-              setError(error);
-            }}
-          />
+          <FetchAnswerData textInput={textOutput} onResult={handleResult} />
         )}
       </div>
       {/* <VideoSaver textOutput={textOutput} /> */}
@@ -53,6 +57,7 @@ function VideoUploader() {
           />
         )}
       </div>
+      <ToastContainer position="top-right" />
     </div>
   );
 }
