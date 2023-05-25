@@ -41,7 +41,7 @@ function TextAnalysis() {
       <div className="input-text">
         <TextInput
           id="textInput"
-          label="Enter Paragraph or Article Link"
+          label="Enter Text or Website Link"
           value={textInput}
           rows={15}
           onChange={handleChange}
