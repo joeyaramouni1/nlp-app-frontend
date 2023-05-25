@@ -73,7 +73,7 @@ function FetchAnswerData({ textInput, onResult }) {
 
   return (
     <div className="button-qa">
-      <Button onClick={handleClick} children="Answer" isLoading={isLoading} />
+      <Button onClick={handleClick} children="Q&A" isLoading={isLoading} />
     </div>
   );
 }
