@@ -1,16 +1,16 @@
 import React from "react";
 import { render, fireEvent, act } from "@testing-library/react";
-import TextSummarizer from "../components/TextSummarizer";
+import TextAnalysis from "../components/TextAnalysis";
 import { MemoryRouter } from "react-router-dom";
 
-describe("TextSummarizer", () => {
+describe("TextAnalysis", () => {
   let getByLabelText;
   let getByText;
 
   beforeEach(() => {
     ({ getByLabelText, getByText } = render(
       <MemoryRouter>
-        <TextSummarizer />
+        <TextAnalysis />
       </MemoryRouter>
     ));
   });

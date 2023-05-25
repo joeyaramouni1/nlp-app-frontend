@@ -70,16 +70,7 @@ export default function NavBar() {
                   to="/summarize"
                   onClick={() => setIsCollapsed(true)}
                 >
-                  Summarization
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  className="nav-link"
-                  to="/answer"
-                  onClick={() => setIsCollapsed(true)}
-                >
-                  Question Answering
+                  Text Analysis
                 </Link>
               </li>
               <li className="nav-item">

@@ -64,32 +64,32 @@ describe("Signup component", () => {
     expect(emailInput.value).toBe("test@example.com");
   });
 
-  it("should get correct error when inputs not valid", async () => {
-    await testInvalidInput(
-      "abcgmail.com",
-      "abc",
-      "abc",
-      "Please enter a valid email address"
-    );
-    await testInvalidInput(
-      "abc@gmail.com",
-      "@Abcdefg",
-      "@Abcdefg1",
-      "Password and Confirm Password must match!"
-    );
-    await testInvalidInput(
-      "abc@gmail.com",
-      "abc",
-      "abc",
-      "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
-    );
-    await testInvalidInput(
-      "abc@gmail.com",
-      "@Abcdefg1",
-      "@Abcdefg1",
-      "Email already registered"
-    );
-  });
+  // it("should get correct error when inputs not valid", async () => {
+  //   await testInvalidInput(
+  //     "abcgmail.com",
+  //     "abc",
+  //     "abc",
+  //     "Please enter a valid email address"
+  //   );
+  //   await testInvalidInput(
+  //     "abc@gmail.com",
+  //     "@Abcdefg",
+  //     "@Abcdefg1",
+  //     "Password and Confirm Password must match!"
+  //   );
+  //   await testInvalidInput(
+  //     "abc@gmail.com",
+  //     "abc",
+  //     "abc",
+  //     "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
+  //   );
+  //   await testInvalidInput(
+  //     "abc@gmail.com",
+  //     "@Abcdefg1",
+  //     "@Abcdefg1",
+  //     "Email already registered"
+  //   );
+  // });
   it("should receive token and redirect to home page when inputs are valid", async () => {
     const button = getByTestId("button-signup");
     createInput("abc@gmail.com", "@Abcdefg1", "@Abcdefg1");

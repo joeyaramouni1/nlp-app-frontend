@@ -1,0 +1,66 @@
+import "bootstrap/dist/css/bootstrap.min.css";
+import React, { useState } from "react";
+import TextInput from "./shared/TextInput";
+import TextOutput from "./shared/TextOutput";
+import FetchSummaryData from "./api/FetchSummaryData";
+import FetchAnswerData from "./api/FetchAnswerData";
+import "../styles/TextAnalysis.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+function TextAnalysis() {
+  const [textInput, setTextInput] = useState("");
+  const [textOutput, setTextOutput] = useState("");
+
+  const showError = (message) => {
+    toast.error(message, {
+      position: "top-right",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+    });
+  };
+
+  const handleResult = (data, error) => {
+    if (error) {
+      showError(error);
+    } else {
+      setTextOutput(data);
+    }
+  };
+
+  function handleChange(event) {
+    setTextInput(event.target.value);
+  }
+
+  return (
+    <div className="parent-text">
+      <div className="input-text">
+        <TextInput
+          id="textInput"
+          label="Enter Paragraph"
+          value={textInput}
+          rows={20}
+          onChange={handleChange}
+        />
+      </div>
+      <div className="fetch-summarizer">
+        <FetchSummaryData textInput={textInput} onResult={handleResult} />
+      </div>
+      <div className="fetch-answer">
+        <FetchAnswerData textInput={textInput} onResult={handleResult} />
+      </div>
+      {textOutput && (
+        <div className="output-text">
+          <TextOutput id="textOutput" value={textOutput} rows={20} />
+        </div>
+      )}
+      <ToastContainer position="top-right" />
+    </div>
+  );
+}
+
+export default TextAnalysis;

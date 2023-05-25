@@ -7,16 +7,6 @@ describe("FetchCSummaryData component", () => {
     expect(container).toBeTruthy();
   });
 
-  it("displays error message", () => {
-    const { getByText } = setup(FetchSummaryData, { error: "Error message" });
-    expect(getByText("Error message")).toBeInTheDocument();
-  });
-
-  it("does not display error message", () => {
-    const { queryByText } = setup(FetchSummaryData);
-    expect(queryByText("Error message")).not.toBeInTheDocument();
-  });
-
   // it("fetches data and calls onResult with 200 status", async () => {
   //   await testApiCall(
   //     FetchSummaryData,

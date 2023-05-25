@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import ErrorMessage from "../shared/ErrorMessage";
 import Button from "../shared/Button";
 import ReactGA from "react-ga4";
 
-function FetchConvertData({ file, youtubeLink, error, onResult }) {
+function FetchConvertData({ file, youtubeLink, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
@@ -72,18 +71,9 @@ function FetchConvertData({ file, youtubeLink, error, onResult }) {
   }
 
   return (
-    <>
-      <div className="button-vu">
-        <Button
-          onClick={handleUpload}
-          children="Convert"
-          isLoading={isLoading}
-        />
-      </div>
-      <div className="error-vu">
-        <ErrorMessage error={error} testid={"error-message"} />
-      </div>
-    </>
+    <div className="button-vu">
+      <Button onClick={handleUpload} children="Convert" isLoading={isLoading} />
+    </div>
   );
 }
 

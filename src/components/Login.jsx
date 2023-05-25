@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { FormGroup, Label, Input } from "reactstrap";
 import { useNavigate } from "react-router-dom";
-import ErrorMessage from "../components/shared/ErrorMessage";
 import Button from "../components/shared/Button";
 import "../styles/Login.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Login = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -13,13 +14,41 @@ const Login = () => {
     email: "",
     password: "",
   });
-  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
+  };
+
+  const showError = (message) => {
+    toast.error(message, {
+      position: "top-right",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+    });
+  };
+
+  const handleResult = (response) => {
+    if (response.status === 200) {
+      response.json().then(() => {
+        setIsLoading(false);
+        localStorage.setItem("isLoggedIn", true);
+        navigate("/");
+      });
+    } else if (response.status === 404) {
+      response.json().then((res) => {
+        setIsLoading(false);
+        showError(res.detail);
+      });
+    } else {
+      throw Error("An unknown error occurred");
+    }
   };
 
   const handleSubmit = (e) => {
@@ -35,25 +64,10 @@ const Login = () => {
       headers: { "Content-Type": "application/json" },
       credentials: "include",
     })
-      .then((res) => {
-        if (res.status === 200) {
-          return res.json().then(() => {
-            setIsLoading(false);
-            localStorage.setItem("isLoggedIn", true);
-            navigate("/");
-          });
-        } else if (res.status === 404) {
-          return res.json().then((res) => {
-            setIsLoading(false);
-            setError(res.detail);
-          });
-        } else {
-          throw Error("An unknown error occurred");
-        }
-      })
+      .then((res) => handleResult(res))
       .catch((error) => {
         setIsLoading(false);
-        setError(error.message);
+        showError(error.message);
       });
   };
 
@@ -86,9 +100,6 @@ const Login = () => {
           />
         </FormGroup>
       </div>
-      <div className="error-login">
-        <ErrorMessage error={error} testid="error-login" />
-      </div>
       <div className="button-login">
         <Button
           onClick={handleSubmit}
@@ -97,6 +108,7 @@ const Login = () => {
           isLoading={isLoading}
         ></Button>
       </div>
+      <ToastContainer position="top-right" />
     </div>
   );
 };
