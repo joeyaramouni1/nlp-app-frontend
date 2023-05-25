@@ -25,49 +25,49 @@ describe("FetchSaveData component", () => {
       </MemoryRouter>
     );
 
-// expect(getByPlaceholderText("Enter title")).toBeInTheDocument();
-//   expect(getByText("Save")).toBeInTheDocument();
-// });
+    // expect(getByPlaceholderText("Enter title")).toBeInTheDocument();
+    // expect(getByText("Save")).toBeInTheDocument();
+  });
 
-// it("displays an error message if the title is empty when saving", async () => {
-//   const { getByText } = setup();
+  // it("displays an error message if the title is empty when saving", async () => {
+  //   const { getByText } = setup();
 
-//   const button = getByText("Save");
-//   fireEvent.click(button);
+  //   const button = getByText("Save");
+  //   fireEvent.click(button);
 
-//   const message = await getByText("Please enter a title");
-//   expect(message).toBeInTheDocument();
-// });
+  //   const message = await getByText("Please enter a title");
+  //   expect(message).toBeInTheDocument();
+  // });
 
-// it("displays a confirmation message after successful save", async () => {
-//   const { getByText, getByPlaceholderText } = setup();
-//   const titleInput = getByPlaceholderText("Enter title");
-//   fireEvent.change(titleInput, { target: { value: "My title" } });
-//   const button = getByText("Save");
-//   await act(async () => {
-//     fireEvent.click(button);
-//   });
-//   const message = await getByText("Item has been successfully added");
-//   expect(message).toBeInTheDocument();
-// });
+  // it("displays a confirmation message after successful save", async () => {
+  //   const { getByText, getByPlaceholderText } = setup();
+  //   const titleInput = getByPlaceholderText("Enter title");
+  //   fireEvent.change(titleInput, { target: { value: "My title" } });
+  //   const button = getByText("Save");
+  //   await act(async () => {
+  //     fireEvent.click(button);
+  //   });
+  //   const message = await getByText("Item has been successfully added");
+  //   expect(message).toBeInTheDocument();
+  // });
 
-// it("displays an error message if the save request fails", async () => {
-//   global.fetch = jest.fn().mockRejectedValueOnce(new Error("Network error"));
+  // it("displays an error message if the save request fails", async () => {
+  //   global.fetch = jest.fn().mockRejectedValueOnce(new Error("Network error"));
 
-//   const { getByPlaceholderText, getByText } = render(
-//     <MemoryRouter>
-//       <FetchSaveData textInput="Some text" />
-//     </MemoryRouter>
-//   );
+  //   const { getByPlaceholderText, getByText } = render(
+  //     <MemoryRouter>
+  //       <FetchSaveData textInput="Some text" />
+  //     </MemoryRouter>
+  //   );
 
-//   const titleInput = getByPlaceholderText("Enter title");
-//   fireEvent.change(titleInput, { target: { value: "My title" } });
+  //   const titleInput = getByPlaceholderText("Enter title");
+  //   fireEvent.change(titleInput, { target: { value: "My title" } });
 
-//   const button = getByText("Save");
-//   await act(async () => {
-//     fireEvent.click(button);
-//   });
-//   const message = await getByText("Network error");
-//   expect(message).toBeInTheDocument();
-// });
-// });
+  //   const button = getByText("Save");
+  //   await act(async () => {
+  //     fireEvent.click(button);
+  //   });
+  //   const message = await getByText("Network error");
+  //   expect(message).toBeInTheDocument();
+  // });
+});
