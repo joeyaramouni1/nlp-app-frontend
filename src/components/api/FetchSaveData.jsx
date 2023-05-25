@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
-import Button from "../shared/Button";
 import ReactGA from "react-ga4";
+import SaveIcon from "../../images/save_text.png";
 
 function FetchSaveData({ textInput }) {
   const apiUrl = process.env.REACT_APP_API_URL;
-  const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
@@ -33,7 +32,6 @@ function FetchSaveData({ textInput }) {
       });
       if (enteredTitle) {
         setTitle(enteredTitle);
-        setIsLoading(true);
 
         const response = await fetch(apiUrl + `/users/items/`, {
           method: "POST",
@@ -48,7 +46,6 @@ function FetchSaveData({ textInput }) {
         });
 
         if (response.status === 200) {
-          setIsLoading(false);
           Swal.fire({
             title: "Item added",
             text: "The item has been successfully added.",
@@ -59,7 +56,6 @@ function FetchSaveData({ textInput }) {
           navigate("/login");
         } else if (response.status === 400) {
           const data = await response.json();
-          setIsLoading(false);
           Swal.fire({
             title: "Error",
             text: data.detail,
@@ -71,7 +67,6 @@ function FetchSaveData({ textInput }) {
         }
       }
     } catch (error) {
-      setIsLoading(false);
       Swal.fire({
         title: "Error",
         text: error.message,
@@ -84,7 +79,7 @@ function FetchSaveData({ textInput }) {
   return (
     <div>
       <div className="button-save">
-        <Button onClick={handleClick} children="Save" isLoading={isLoading} />
+        <img onClick={handleClick} src={SaveIcon} alt="Save" />
       </div>
     </div>
   );
