@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import ErrorMessage from "../shared/ErrorMessage";
 import Button from "../shared/Button";
 import Swal from "sweetalert2";
 import ReactGA from "react-ga4";
 
-function FetchSummaryData({ textInput, error, onResult }) {
+function FetchSummaryData({ textInput, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
   const minSentences = 1;
@@ -68,18 +67,13 @@ function FetchSummaryData({ textInput, error, onResult }) {
   }
 
   return (
-    <>
-      <div className="button-summarizer">
-        <Button
-          onClick={handleClick}
-          children="Summarize"
-          isLoading={isLoading}
-        />
-      </div>
-      <div className="error-summarizer">
-        <ErrorMessage error={error} />
-      </div>
-    </>
+    <div className="button-summarizer">
+      <Button
+        onClick={handleClick}
+        children="Summarize"
+        isLoading={isLoading}
+      />
+    </div>
   );
 }
 
