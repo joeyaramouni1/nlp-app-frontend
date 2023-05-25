@@ -82,15 +82,6 @@
   margin-top: 15px;
 }
 
-.error-vu {
-  max-width: 200px;
-  white-space: normal;
-  position: absolute;
-  margin-left: 40%;
-  left: 120px;
-  top: 32px;
-}
-
 .output-video-vu {
   position: absolute;
   left: 10%;
@@ -104,11 +95,6 @@
     display: flex;
     margin-left: 60%;
     left: 110px;
-  }
-  .error-vu {
-    margin-left: 10%;
-    left: 120px;
-    top: 105px;
   }
 
   .output-video-vu {

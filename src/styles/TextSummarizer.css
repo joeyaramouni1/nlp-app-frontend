@@ -15,15 +15,6 @@
   top: 575px;
 }
 
-.error-summarizer {
-  max-width: 200px;
-  white-space: normal;
-  position: absolute;
-  margin-left: 10%;
-  left: 120px;
-  top: 567px;
-}
-
 .output-text {
   position: absolute;
   left: 60%;
