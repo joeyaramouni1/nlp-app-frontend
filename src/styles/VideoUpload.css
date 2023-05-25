@@ -22,12 +22,24 @@
   top: 545px;
 }
 
+.parent-vu .button-save {
+  position: absolute;
+  display: inline-block;
+  margin-left: 89%;
+  margin-top: 375px;
+}
+
 @media (max-width: 830px) {
   .fetch-qa-vu .button-qa {
     position: absolute;
     margin-left: 90%;
     left: -110px;
     top: 545px;
+  }
+
+  .parent-vu .button-save {
+    margin-left: 88%;
+    margin-top: 850px;
   }
 
   .result-output {

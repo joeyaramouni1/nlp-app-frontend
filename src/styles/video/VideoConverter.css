@@ -117,7 +117,7 @@
   width: 30%;
 }
 
-@media (max-width: 1150px) {
+@media (max-width: 830px) {
   .provide-video-link-vu input {
     width: 250px;
   }
