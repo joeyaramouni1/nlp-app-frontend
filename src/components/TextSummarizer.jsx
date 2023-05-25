@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import TextInput from "./shared/TextInput";
 import TextOutput from "./shared/TextOutput";
 import FetchSummaryData from "./api/FetchSummaryData";
+import FetchAnswerData from "./api/FetchAnswerData";
 import "../styles/TextSummarizer.css";
 
 function TextSummarizer() {
@@ -17,8 +18,8 @@ function TextSummarizer() {
   }
 
   return (
-    <div className="parent-summarizer">
-      <div className="input-summarizer">
+    <div className="parent-text">
+      <div className="input-text">
         <TextInput
           id="textInput"
           label="Enter Paragraph"
@@ -37,14 +38,20 @@ function TextSummarizer() {
           }}
         />
       </div>
-      <div className="output-summarizer">
-        <TextOutput
-          id="textOutput"
-          label="Summary"
-          value={textOutput}
-          rows={20}
+      <div className="fetch-answer">
+        <FetchAnswerData
+          textInput={textInput}
+          onResult={(answer, error) => {
+            setTextOutput(answer);
+            setError(error);
+          }}
         />
       </div>
+      {textOutput && (
+        <div className="output-text">
+          <TextOutput id="textOutput" value={textOutput} rows={20} />
+        </div>
+      )}
     </div>
   );
 }
