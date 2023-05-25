@@ -4,9 +4,11 @@ import TextInput from "./shared/TextInput";
 import TextOutput from "./shared/TextOutput";
 import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
+import "../styles/shared/SaveButton.css";
 import "../styles/TextAnalysis.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import FetchSaveData from "./api/FetchSaveData";
 
 function TextAnalysis() {
   const [textInput, setTextInput] = useState("");
@@ -56,6 +58,11 @@ function TextAnalysis() {
       {textOutput && (
         <div className="output-text">
           <TextOutput id="textOutput" value={textOutput} rows={15} />
+        </div>
+      )}
+      {textOutput && (
+        <div className="save-text">
+          <FetchSaveData id="saveOutput" textInput={textOutput} />
         </div>
       )}
       <ToastContainer position="top-right" />
