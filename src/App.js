@@ -1,6 +1,5 @@
 import NavBar from "./components/NavBar";
 import TextSummarizer from "./components/TextSummarizer";
-import QuestionAnswering from "./components/QuestionAnswering";
 import VideoUpload from "./components/VideoUpload";
 import HomePage from "./components/HomePage";
 import SignUp from "./components/SignUp";
@@ -30,7 +29,6 @@ function App() {
         <Route path="/users" element={<SignUp />} />
         <Route path="/upload" element={<VideoUpload />} />
         <Route path="/summarize" element={<TextSummarizer />} />
-        <Route path="/answer" element={<QuestionAnswering />} />
         <Route path="/saved-documents" element={<ProtectedSavedDocuments />} />
         <Route
           path="/users/items/:itemId"
