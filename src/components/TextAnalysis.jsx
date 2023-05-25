@@ -4,11 +4,11 @@ import TextInput from "./shared/TextInput";
 import TextOutput from "./shared/TextOutput";
 import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
-import "../styles/TextSummarizer.css";
+import "../styles/TextAnalysis.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-function TextSummarizer() {
+function TextAnalysis() {
   const [textInput, setTextInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
 
@@ -63,4 +63,4 @@ function TextSummarizer() {
   );
 }
 
-export default TextSummarizer;
+export default TextAnalysis;
