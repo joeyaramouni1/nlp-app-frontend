@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { FormGroup, Label, Input } from "reactstrap";
 import { useNavigate } from "react-router";
-import ErrorMessage from "../components/shared/ErrorMessage";
 import Button from "../components/shared/Button";
 import "../styles/SignUp.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Signup = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -21,21 +22,38 @@ const Signup = () => {
     });
   };
 
-  const [error, setError] = useState("");
   const navigate = useNavigate();
+
+  const showError = (message) => {
+    toast.error(message, {
+      position: "top-right",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+    });
+  };
+
+  const handleSignupSuccess = () => {
+    setIsLoading(false);
+    localStorage.setItem("isLoggedIn", true);
+    navigate("/");
+  };
 
   const handleSubmit = (e) => {
     setIsLoading(true);
     e.preventDefault();
     if (!validateEmail(formData.email)) {
       setIsLoading(false);
-      setError("Please enter a valid email address");
+      showError("Please enter a valid email address");
     } else if (formData.password !== formData.confirmPassword) {
       setIsLoading(false);
-      setError("Password and Confirm Password must match!");
+      showError("Password and Confirm Password must match!");
     } else if (!isStrongPassword(formData.password)) {
       setIsLoading(false);
-      setError(
+      showError(
         "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
       );
     } else {
@@ -53,14 +71,12 @@ const Signup = () => {
         .then((res) => {
           if (res.status === 200) {
             return res.json().then(() => {
-              setIsLoading(false);
-              localStorage.setItem("isLoggedIn", true);
-              navigate("/");
+              handleSignupSuccess();
             });
           } else if (res.status === 400 || res.status === 401) {
             return res.json().then((res) => {
               setIsLoading(false);
-              setError(res.detail);
+              showError(res.detail);
             });
           } else {
             throw new Error("An unknown error occurred");
@@ -68,15 +84,17 @@ const Signup = () => {
         })
         .catch((error) => {
           setIsLoading(false);
-          setError(error.message);
+          showError(error.message);
         });
     }
   };
+
   const validateEmail = (email) => {
     const re =
       /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return re.test(String(email).toLowerCase());
   };
+
   const isStrongPassword = (password) => {
     const re =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
@@ -124,9 +142,6 @@ const Signup = () => {
           />
         </FormGroup>
       </div>
-      <div className="error-signup">
-        <ErrorMessage error={error} testid="error-signup" />
-      </div>
       <div className="button-signup">
         <Button
           onClick={handleSubmit}
@@ -135,6 +150,7 @@ const Signup = () => {
           isLoading={isLoading}
         ></Button>
       </div>
+      <ToastContainer position="top-right" />
     </div>
   );
 };
