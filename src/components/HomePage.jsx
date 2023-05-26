@@ -1,6 +1,7 @@
 import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/HomePage.css";
+import { Link } from "react-router-dom";
 
 const HomePage = () => {
   return (
@@ -16,9 +17,10 @@ const HomePage = () => {
           questions, and more!
         </p>
         <p className="lead">
-          <a className="btn btn-primary btn-lg" href="/upload" role="button">
+          <Link className="btn btn-primary btn-lg" to="/upload" role="button">
+            {" "}
             Get Started
-          </a>
+          </Link>
         </p>
       </div>
     </div>
