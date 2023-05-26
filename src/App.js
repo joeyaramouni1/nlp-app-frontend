@@ -1,4 +1,5 @@
 import NavBar from "./components/NavBar";
+import Footer from "./components/Footer";
 import TextAnalysis from "./components/TextAnalysis";
 import VideoUpload from "./components/VideoUpload";
 import HomePage from "./components/HomePage";
@@ -35,6 +36,7 @@ function App() {
           element={<ProtectedFetchDescriptionData />}
         />
       </Routes>
+      <Footer/>
     </div>
   );
 }
