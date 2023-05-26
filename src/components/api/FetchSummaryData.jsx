@@ -7,6 +7,7 @@ import ReactGA from "react-ga4";
 function FetchSummaryData({ textInput, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
+  const contextMaxChar = 100_000;
   const minSentences = 1;
   const maxSentences = 20;
   const defaultSentences = 5;
@@ -22,6 +23,9 @@ function FetchSummaryData({ textInput, onResult }) {
 
     if (!textInput) {
       onResult("", "You must enter a paragraph");
+      return;
+    } else if (textInput.length > contextMaxChar) {
+      onResult("", "Context must be less than 100,000 characters");
       return;
     }
 
