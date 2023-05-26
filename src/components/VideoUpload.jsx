@@ -7,10 +7,12 @@ import TextOutput from "./shared/TextOutput";
 import "../styles/VideoUpload.css";
 import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
+import { withAuth } from "../withAuth.js";
 
 function VideoUploader() {
   const [textOutput, setTextOutput] = useState("");
   const [resultOutput, setResultOutput] = useState("");
+  const ProtectedFetchSaveData = withAuth(FetchSaveData);
 
   const handleResult = (data, error) => {
     if (error) {
@@ -59,7 +61,7 @@ function VideoUploader() {
       </div>
       <div className="save-vu">
         {resultOutput && (
-          <FetchSaveData id="saveOutput" textInput={resultOutput} />
+          <ProtectedFetchSaveData id="saveOutput" textInput={resultOutput} />
         )}
       </div>
       <ToastContainer position="top-right" />

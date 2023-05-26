@@ -9,10 +9,12 @@ import "../styles/TextAnalysis.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import FetchSaveData from "./api/FetchSaveData";
+import { withAuth } from "../withAuth.js";
 
 function TextAnalysis() {
   const [textInput, setTextInput] = useState("");
   const [textOutput, setTextOutput] = useState("");
+  const ProtectedFetchSaveData = withAuth(FetchSaveData);
 
   const showError = (message) => {
     toast.error(message, {
@@ -62,7 +64,7 @@ function TextAnalysis() {
       )}
       {textOutput && (
         <div className="save-text">
-          <FetchSaveData id="saveOutput" textInput={textOutput} />
+          <ProtectedFetchSaveData id="saveOutput" textInput={textOutput} />
         </div>
       )}
       <ToastContainer position="top-right" />
