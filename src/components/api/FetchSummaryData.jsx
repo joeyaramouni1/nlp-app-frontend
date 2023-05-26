@@ -9,6 +9,7 @@ function FetchSummaryData({ textInput, onResult }) {
   const [isLoading, setIsLoading] = useState(false);
   const minSentences = 1;
   const maxSentences = 20;
+  const contextMaxChar = 100000;
   const defaultSentences = 5;
   const navigate = useNavigate();
 
@@ -22,6 +23,9 @@ function FetchSummaryData({ textInput, onResult }) {
 
     if (!textInput) {
       onResult("", "You must enter a paragraph");
+      return;
+    } else if (textInput.length > contextMaxChar) {
+      onResult("", "Context must be less than 100,000 characters");
       return;
     }
 
