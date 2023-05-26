@@ -1,5 +1,5 @@
 .parent-footer {
-  margin-top: 100%;
+  margin-top: 50%;
   position: relative;
   background-color: rgb(150, 207, 240);
   color: #fff;
@@ -21,6 +21,6 @@
 
 @media (max-width: 830px) {
   .parent-footer {
-    top: 700px;
+    top: 850px;
   }
 }
