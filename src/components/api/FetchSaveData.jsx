@@ -53,6 +53,7 @@ function FetchSaveData({ textInput }) {
             confirmButtonText: "OK",
           });
         } else if (response.status === 401) {
+          localStorage.setItem("isLoggedIn", false);
           navigate("/login");
         } else if (response.status === 400) {
           const data = await response.json();
