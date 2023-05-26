@@ -7,9 +7,9 @@ import ReactGA from "react-ga4";
 function FetchSummaryData({ textInput, onResult }) {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [isLoading, setIsLoading] = useState(false);
+  const contextMaxChar = 100_000;
   const minSentences = 1;
   const maxSentences = 20;
-  const contextMaxChar = 100000;
   const defaultSentences = 5;
   const navigate = useNavigate();
 
