@@ -1,7 +1,7 @@
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import TextAnalysis from "./components/TextAnalysis";
-import VideoUpload from "./components/VideoUpload";
+import VideoAnalysis from "./components/VideoAnalysis";
 import HomePage from "./components/HomePage";
 import SignUp from "./components/SignUp";
 import Login from "./components/Login";
@@ -28,7 +28,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/users" element={<SignUp />} />
-        <Route path="/upload" element={<VideoUpload />} />
+        <Route path="/upload" element={<VideoAnalysis />} />
         <Route path="/summarize" element={<TextAnalysis />} />
         <Route path="/saved-documents" element={<ProtectedSavedDocuments />} />
         <Route
@@ -36,7 +36,7 @@ function App() {
           element={<ProtectedFetchDescriptionData />}
         />
       </Routes>
-      <Footer/>
+      <Footer />
     </div>
   );
 }

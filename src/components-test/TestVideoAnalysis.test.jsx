@@ -1,9 +1,9 @@
 import React from "react";
 import { render, fireEvent, act } from "@testing-library/react";
-import VideoUploader from "../components/VideoUpload";
+import VideoAnalysis from "../components/VideoAnalysis";
 import { MemoryRouter } from "react-router-dom";
 
-describe("VideoUpload", () => {
+describe("VideoAnalysis", () => {
   let getByTestId;
   let getByText;
   let fileInput;
@@ -11,7 +11,7 @@ describe("VideoUpload", () => {
   beforeEach(() => {
     ({ getByText, getByTestId } = render(
       <MemoryRouter>
-        <VideoUploader />
+        <VideoAnalysis />
       </MemoryRouter>
     ));
     fileInput = getByTestId("file");
