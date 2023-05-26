@@ -4,11 +4,11 @@ import "react-toastify/dist/ReactToastify.css";
 import VideoConverter from "./video/VideoConverter";
 import FetchSaveData from "./api/FetchSaveData";
 import TextOutput from "./shared/TextOutput";
-import "../styles/VideoUpload.css";
+import "../styles/VideoAnalysis.css";
 import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
 
-function VideoUploader() {
+function VideoAnalysiser() {
   const [textOutput, setTextOutput] = useState("");
   const [resultOutput, setResultOutput] = useState("");
 
@@ -67,4 +67,4 @@ function VideoUploader() {
   );
 }
 
-export default VideoUploader;
+export default VideoAnalysiser;
