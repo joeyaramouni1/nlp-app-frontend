@@ -1,13 +1,11 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
-import { useNavigate } from "react-router-dom";
 import ReactGA from "react-ga4";
 import SaveIcon from "../../images/save_text.png";
 
 function FetchSaveData({ textInput }) {
   const apiUrl = process.env.REACT_APP_API_URL;
 
-  const navigate = useNavigate();
   const [title, setTitle] = useState("");
 
   // Handle button click and send request to the server
@@ -54,7 +52,7 @@ function FetchSaveData({ textInput }) {
           });
         } else if (response.status === 401) {
           localStorage.setItem("isLoggedIn", false);
-          navigate("/login");
+          window.location.href = "/login#top";
         } else if (response.status === 400) {
           const data = await response.json();
           Swal.fire({
