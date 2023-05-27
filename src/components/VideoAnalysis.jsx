@@ -64,8 +64,8 @@ function VideoAnalysiser() {
         )}
       </div>
       <div
-        className={`description-vu ${resultOutput ? "shift-2-vu" : ""} ${
-          textOutput ? "shift-1-vu" : ""
+        className={` ${resultOutput ? "shift-2-vu" : ""} ${
+          textOutput ? "shift-1-vu" : "shift-0-vu"
         }`}
       >
         <VideoDescription />

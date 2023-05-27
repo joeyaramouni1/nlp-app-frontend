@@ -1,4 +1,4 @@
-.parent-qa {
+.parent-vu {
   position: relative;
 }
 
@@ -27,6 +27,10 @@
   display: inline-block;
   margin-left: 89%;
   margin-top: 375px;
+}
+
+.parent-vu .shift-0-vu {
+  margin-top: 0px;
 }
 
 .parent-vu .shift-1-vu {
