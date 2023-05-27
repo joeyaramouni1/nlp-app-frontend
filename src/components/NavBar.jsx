@@ -52,15 +52,6 @@ export default function NavBar() {
                   to="/"
                   onClick={() => setIsCollapsed(true)}
                 >
-                  Home
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  className="nav-link"
-                  to="/upload"
-                  onClick={() => setIsCollapsed(true)}
-                >
                   Video Analysis
                 </Link>
               </li>
