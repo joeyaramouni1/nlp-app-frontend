@@ -25,12 +25,11 @@ function App() {
     <div>
       <NavBar />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/users" element={<SignUp />} />
-        <Route path="/upload" element={<VideoAnalysis />} />
+        <Route path="/" element={<VideoAnalysis />} />
         <Route path="/summarize" element={<TextAnalysis />} />
         <Route path="/saved-documents" element={<ProtectedSavedDocuments />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/users" element={<SignUp />} />
         <Route
           path="/users/items/:itemId"
           element={<ProtectedFetchDescriptionData />}
