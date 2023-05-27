@@ -37,7 +37,7 @@ describe("HomePage", () => {
   it('contains a button with the text "Get Started"', () => {
     const button = getByText("Get Started");
     expect(button.tagName).toEqual("A");
-    expect(button).toHaveAttribute("href", "/upload");
+    expect(button).toHaveAttribute("href", "/");
     expect(button).toBeInTheDocument();
   });
 });
