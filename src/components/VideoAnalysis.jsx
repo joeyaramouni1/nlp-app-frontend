@@ -7,6 +7,7 @@ import TextOutput from "./shared/TextOutput";
 import "../styles/VideoAnalysis.css";
 import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
+import HomePage from "./HomePage";
 
 function VideoAnalysiser() {
   const [textOutput, setTextOutput] = useState("");
@@ -61,6 +62,13 @@ function VideoAnalysiser() {
         {resultOutput && (
           <FetchSaveData id="saveOutput" textInput={resultOutput} />
         )}
+      </div>
+      <div
+        className={`description-vu ${resultOutput ? "shift-2-vu" : ""} ${
+          textOutput ? "shift-1-vu" : ""
+        }`}
+      >
+        <HomePage />
       </div>
       <ToastContainer position="top-right" />
     </div>
