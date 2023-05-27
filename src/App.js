@@ -2,7 +2,6 @@ import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import TextAnalysis from "./components/TextAnalysis";
 import VideoAnalysis from "./components/VideoAnalysis";
-import HomePage from "./components/HomePage";
 import SignUp from "./components/SignUp";
 import Login from "./components/Login";
 import SavedDocuments from "./components/SavedDocuments";
