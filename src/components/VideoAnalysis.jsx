@@ -7,7 +7,7 @@ import TextOutput from "./shared/TextOutput";
 import "../styles/VideoAnalysis.css";
 import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
-import HomePage from "./HomePage";
+import VideoDescription from "./VideoDescription";
 
 function VideoAnalysiser() {
   const [textOutput, setTextOutput] = useState("");
@@ -68,7 +68,7 @@ function VideoAnalysiser() {
           textOutput ? "shift-1-vu" : ""
         }`}
       >
-        <HomePage />
+        <VideoDescription />
       </div>
       <ToastContainer position="top-right" />
     </div>

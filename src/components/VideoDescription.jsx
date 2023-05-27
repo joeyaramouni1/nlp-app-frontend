@@ -1,8 +1,8 @@
 import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "../styles/HomePage.css";
+import "../styles/VideoDescription.css";
 
-const HomePage = () => {
+const VideoDescription = () => {
   return (
     <div className="parent-vd">
       <div className="text-center">
@@ -24,4 +24,4 @@ const HomePage = () => {
   );
 };
 
-export default HomePage;
+export default VideoDescription;
