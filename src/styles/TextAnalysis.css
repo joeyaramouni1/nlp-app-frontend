@@ -9,7 +9,7 @@
   width: 30%;
 }
 
-.button-summarizer {
+.fetch-summarizer-text .button-summarizer {
   position: absolute;
   left: 10%;
   top: 465px;
@@ -22,7 +22,7 @@
   width: 30%;
 }
 
-.button-qa {
+.fetch-answer-text .button-qa {
   position: absolute;
   margin-left: 40%;
   left: -110px;
@@ -50,7 +50,7 @@
     width: 80%;
   }
 
-  .button-qa {
+  .fetch-answer-text .button-qa {
     margin-left: 90%;
   }
 
