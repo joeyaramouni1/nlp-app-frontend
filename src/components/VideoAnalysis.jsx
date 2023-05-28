@@ -9,7 +9,7 @@ import FetchSummaryData from "./api/FetchSummaryData";
 import FetchAnswerData from "./api/FetchAnswerData";
 import VideoDescription from "./VideoDescription";
 
-function VideoAnalysiser() {
+function VideoAnalysis() {
   const [textOutput, setTextOutput] = useState("");
   const [resultOutput, setResultOutput] = useState("");
 
@@ -75,4 +75,4 @@ function VideoAnalysiser() {
   );
 }
 
-export default VideoAnalysiser;
+export default VideoAnalysis;
