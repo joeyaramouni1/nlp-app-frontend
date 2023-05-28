@@ -1,14 +1,15 @@
 import React, { useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import VideoConverter from "./video/VideoConverter";
-import FetchSaveData from "./api/FetchSaveData";
-import TextOutput from "./shared/TextOutput";
-import "../styles/VideoAnalysis.css";
-import FetchSummaryData from "./api/FetchSummaryData";
-import FetchAnswerData from "./api/FetchAnswerData";
+import VideoConverter from "./VideoConverter";
+import FetchSaveData from "../api/FetchSaveData";
+import TextOutput from "../shared/TextOutput";
+import "../../styles/video/VideoAnalysis.css";
+import FetchSummaryData from "../api/FetchSummaryData";
+import FetchAnswerData from "../api/FetchAnswerData";
+import VideoDescription from "./VideoDescription";
 
-function VideoAnalysiser() {
+function VideoAnalysis() {
   const [textOutput, setTextOutput] = useState("");
   const [resultOutput, setResultOutput] = useState("");
 
@@ -62,9 +63,16 @@ function VideoAnalysiser() {
           <FetchSaveData id="saveOutput" textInput={resultOutput} />
         )}
       </div>
+      <div
+        className={` ${resultOutput ? "shift-2-vu" : ""} ${
+          textOutput ? "shift-1-vu" : "shift-0-vu"
+        }`}
+      >
+        <VideoDescription />
+      </div>
       <ToastContainer position="top-right" />
     </div>
   );
 }
 
-export default VideoAnalysiser;
+export default VideoAnalysis;

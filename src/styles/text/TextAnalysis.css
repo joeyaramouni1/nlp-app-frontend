@@ -9,7 +9,7 @@
   width: 30%;
 }
 
-.button-summarizer {
+.fetch-summarizer-text .button-summarizer {
   position: absolute;
   left: 10%;
   top: 465px;
@@ -22,7 +22,7 @@
   width: 30%;
 }
 
-.button-qa {
+.fetch-answer-text .button-qa {
   position: absolute;
   margin-left: 40%;
   left: -110px;
@@ -37,12 +37,20 @@
   margin-top: 440px;
 }
 
+.description-no-output {
+  margin-top: 600px;
+}
+
+.description-output {
+  margin-top: 600px;
+}
+
 @media (max-width: 767px) {
   .input-text {
     width: 80%;
   }
 
-  .button-qa {
+  .fetch-answer-text .button-qa {
     margin-left: 90%;
   }
 
@@ -56,5 +64,9 @@
     top: 500px;
     width: 80%;
     bottom: 100px;
+  }
+
+  .description-output {
+    margin-top: 1000px;
   }
 }

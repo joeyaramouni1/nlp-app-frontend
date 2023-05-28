@@ -1,4 +1,4 @@
-.parent-qa {
+.parent-vu {
   position: relative;
 }
 
@@ -29,6 +29,18 @@
   margin-top: 375px;
 }
 
+.parent-vu .shift-0-vu {
+  margin-top: 0px;
+}
+
+.parent-vu .shift-1-vu {
+  margin-top: 500px;
+}
+
+.parent-vu .shift-2-vu {
+  margin-top: 500px;
+}
+
 @media (max-width: 830px) {
   .fetch-qa-vu .button-qa {
     position: absolute;
@@ -46,5 +58,12 @@
     left: 10%;
     top: 585px;
     width: 80%;
+  }
+
+  .parent-vu .shift-1-vu {
+    margin-top: 500px;
+  }
+  .parent-vu .shift-2-vu {
+    margin-top: 950px;
   }
 }
