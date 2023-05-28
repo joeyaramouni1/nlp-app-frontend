@@ -34,8 +34,8 @@
 .upload-video-vu {
   position: absolute;
   display: flex;
-  margin-left: 60%;
-  left: 40px;
+  margin-left: 57%;
+  left: 35px;
 }
 
 .upload-video-button-vu {
@@ -117,14 +117,18 @@
   width: 30%;
 }
 
+@media (max-width: 1600px) {
+  .upload-video-vu {
+    left: 80px;
+  }
+}
+
 @media (max-width: 830px) {
   .provide-video-link-vu input {
     width: 250px;
   }
+
   .upload-video-vu {
-    position: absolute;
-    display: flex;
-    margin-left: 57%;
     left: 103px;
   }
 
