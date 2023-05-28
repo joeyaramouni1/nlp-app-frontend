@@ -27,7 +27,7 @@ const Signup = () => {
   const showError = (message) => {
     toast.error(message, {
       position: "top-right",
-      autoClose: 5000,
+      autoClose: 15000,
       hideProgressBar: false,
       closeOnClick: true,
       pauseOnHover: true,
@@ -48,14 +48,14 @@ const Signup = () => {
     if (!validateEmail(formData.email)) {
       setIsLoading(false);
       showError("Please enter a valid email address");
-    } else if (formData.password !== formData.confirmPassword) {
-      setIsLoading(false);
-      showError("Password and Confirm Password must match!");
     } else if (!isStrongPassword(formData.password)) {
       setIsLoading(false);
       showError(
         "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
       );
+    } else if (formData.password !== formData.confirmPassword) {
+      setIsLoading(false);
+      showError("Password and Confirm Password must match!");
     } else {
       // Call your API to handle the signup here
       fetch(apiUrl + "/users/signup/", {
