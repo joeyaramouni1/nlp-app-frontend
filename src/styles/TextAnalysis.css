@@ -37,7 +37,11 @@
   margin-top: 440px;
 }
 
-.description-text {
+.description-no-output {
+  margin-top: 600px;
+}
+
+.description-output {
   margin-top: 600px;
 }
 
@@ -62,7 +66,7 @@
     bottom: 100px;
   }
 
-  .description-text {
+  .description-output {
     margin-top: 1000px;
   }
 }

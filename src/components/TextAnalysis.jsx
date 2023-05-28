@@ -69,7 +69,9 @@ function TextAnalysis() {
         )}
         <ToastContainer position="top-right" />
       </div>
-      <div className="description-text">
+      <div
+        className={textOutput ? "description-output" : "description-no-output"}
+      >
         <TextDescription />
       </div>
     </>
