@@ -16,7 +16,7 @@ describe("TextDescription", () => {
 
   it("contains a header", () => {
     const header = getByText(
-      "Welcome to SummarQ's Text Summarization and Q&A AI Tool"
+      "Welcome to SummarQ, the AI tool for web article summarization and Q&A"
     );
     expect(header.tagName).toEqual("H1");
     expect(header).toBeInTheDocument();

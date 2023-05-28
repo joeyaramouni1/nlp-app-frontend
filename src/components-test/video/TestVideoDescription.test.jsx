@@ -16,7 +16,7 @@ describe("VideoDescription", () => {
 
   it("contains a header", () => {
     const header = getByText(
-      "Welcome to SummarQ's YouTube Summarization and Q&A AI Tool"
+      "Welcome to SummarQ, the AI tool for YouTube video summarization and Q&A"
     );
     expect(header.tagName).toEqual("H1");
     expect(header).toBeInTheDocument();

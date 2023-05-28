@@ -7,7 +7,8 @@ const VideoDescription = () => {
     <div className="parent-vd">
       <div className="text-center">
         <h1 className="title-vd">
-          Welcome to SummarQ's YouTube Summarization and Q&A AI Tool
+          Welcome to SummarQ, the AI tool for YouTube video summarization and
+          Q&A
         </h1>
         <p className="description-vd">
           SummarQ is a free ChatGPT-powered web app that simplifies YouTube

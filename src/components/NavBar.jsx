@@ -52,7 +52,7 @@ export default function NavBar() {
                   to="/"
                   onClick={() => setIsCollapsed(true)}
                 >
-                  Video Analysis
+                  Summarize YouTube Videos
                 </Link>
               </li>
               <li className="nav-item">
@@ -61,7 +61,7 @@ export default function NavBar() {
                   to="/summarize"
                   onClick={() => setIsCollapsed(true)}
                 >
-                  Text Analysis
+                  Summarize Web Articles
                 </Link>
               </li>
               <li className="nav-item">

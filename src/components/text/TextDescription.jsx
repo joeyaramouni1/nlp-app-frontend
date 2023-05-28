@@ -7,7 +7,7 @@ const TextDescription = () => {
     <div className="parent-td">
       <div className="text-center">
         <h1 className="title-td">
-          Welcome to SummarQ's Text Summarization and Q&A AI Tool
+          Welcome to SummarQ, the AI tool for web article summarization and Q&A
         </h1>
         <p className="description-td">
           SummarQ is a free ChatGPT-powered web app that simplifies text
