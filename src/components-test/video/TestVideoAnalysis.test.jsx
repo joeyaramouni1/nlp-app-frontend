@@ -1,6 +1,6 @@
 import React from "react";
 import { render, fireEvent, act } from "@testing-library/react";
-import VideoAnalysis from "../components/VideoAnalysis";
+import VideoAnalysis from "../../components/video/VideoAnalysis";
 import { MemoryRouter } from "react-router-dom";
 
 describe("VideoAnalysis", () => {

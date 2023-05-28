@@ -1,6 +1,6 @@
 import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "../styles/TextDescription.css";
+import "../../styles/text/TextDescription.css";
 
 const TextDescription = () => {
   return (

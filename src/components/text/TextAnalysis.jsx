@@ -1,14 +1,14 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import React, { useState } from "react";
-import TextInput from "./shared/TextInput";
-import TextOutput from "./shared/TextOutput";
-import FetchSummaryData from "./api/FetchSummaryData";
-import FetchAnswerData from "./api/FetchAnswerData";
-import "../styles/shared/SaveButton.css";
-import "../styles/TextAnalysis.css";
+import TextInput from "../shared/TextInput";
+import TextOutput from "../shared/TextOutput";
+import FetchSummaryData from "../api/FetchSummaryData";
+import FetchAnswerData from "../api/FetchAnswerData";
+import "../../styles/shared/SaveButton.css";
+import "../../styles/text/TextAnalysis.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import FetchSaveData from "./api/FetchSaveData";
+import FetchSaveData from "../api/FetchSaveData";
 import TextDescription from "./TextDescription";
 
 function TextAnalysis() {

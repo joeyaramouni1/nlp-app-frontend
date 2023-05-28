@@ -1,6 +1,6 @@
 import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "../styles/VideoDescription.css";
+import "../../styles/video/VideoDescription.css";
 
 const VideoDescription = () => {
   return (

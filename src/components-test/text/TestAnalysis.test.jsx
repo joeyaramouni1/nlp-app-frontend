@@ -1,6 +1,6 @@
 import React from "react";
 import { render, fireEvent, act } from "@testing-library/react";
-import TextAnalysis from "../components/TextAnalysis";
+import TextAnalysis from "../../components/text/TextAnalysis";
 import { MemoryRouter } from "react-router-dom";
 
 describe("TextAnalysis", () => {

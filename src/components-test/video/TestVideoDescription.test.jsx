@@ -1,5 +1,5 @@
 import React from "react";
-import VideoDescription from "../components/VideoDescription";
+import VideoDescription from "../../components/video/VideoDescription";
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
