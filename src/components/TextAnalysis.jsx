@@ -9,6 +9,7 @@ import "../styles/TextAnalysis.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import FetchSaveData from "./api/FetchSaveData";
+import TextDescription from "./TextDescription";
 
 function TextAnalysis() {
   const [textInput, setTextInput] = useState("");
@@ -39,34 +40,39 @@ function TextAnalysis() {
   }
 
   return (
-    <div className="parent-text">
-      <div className="input-text">
-        <TextInput
-          id="textInput"
-          label="Enter Text or Website Link"
-          value={textInput}
-          rows={15}
-          onChange={handleChange}
-        />
-      </div>
-      <div className="fetch-summarizer">
-        <FetchSummaryData textInput={textInput} onResult={handleResult} />
-      </div>
-      <div className="fetch-answer">
-        <FetchAnswerData textInput={textInput} onResult={handleResult} />
-      </div>
-      {textOutput && (
-        <div className="output-text">
-          <TextOutput id="textOutput" value={textOutput} rows={15} />
+    <>
+      <div className="parent-text">
+        <div className="input-text">
+          <TextInput
+            id="textInput"
+            label="Enter Text or Website Link"
+            value={textInput}
+            rows={15}
+            onChange={handleChange}
+          />
         </div>
-      )}
-      {textOutput && (
-        <div className="save-text">
-          <FetchSaveData id="saveOutput" textInput={textOutput} />
+        <div className="fetch-summarizer-text">
+          <FetchSummaryData textInput={textInput} onResult={handleResult} />
         </div>
-      )}
-      <ToastContainer position="top-right" />
-    </div>
+        <div className="fetch-answer-text">
+          <FetchAnswerData textInput={textInput} onResult={handleResult} />
+        </div>
+        {textOutput && (
+          <div className="output-text">
+            <TextOutput id="textOutput" value={textOutput} rows={15} />
+          </div>
+        )}
+        {textOutput && (
+          <div className="save-text">
+            <FetchSaveData id="saveOutput" textInput={textOutput} />
+          </div>
+        )}
+        <ToastContainer position="top-right" />
+      </div>
+      <div className="description-text">
+        <TextDescription />
+      </div>
+    </>
   );
 }
 

@@ -37,6 +37,10 @@
   margin-top: 440px;
 }
 
+.description-text {
+  margin-top: 600px;
+}
+
 @media (max-width: 767px) {
   .input-text {
     width: 80%;
@@ -56,5 +60,9 @@
     top: 500px;
     width: 80%;
     bottom: 100px;
+  }
+
+  .description-text {
+    margin-top: 1000px;
   }
 }
