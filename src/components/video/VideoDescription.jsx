@@ -7,18 +7,18 @@ const VideoDescription = () => {
     <div className="parent-vd">
       <div className="text-center">
         <h1 className="title-vd">
-          Welcome to SummarQ, the AI tool for YouTube video summarization and
-          Q&A
+          Welcome to SummarQ, the AI tool for video summarization and Q&A
         </h1>
         <p className="description-vd">
-          SummarQ is a free ChatGPT-powered web app that simplifies YouTube
-          video content by providing intelligent summarization and accurate
+          SummarQ is a free ChatGPT-powered web app that simplifies video
+          content by providing intelligent video summarization and accurate
           answers to your questions.
         </p>
         <hr className="my-4" />
         <p className="description-vd">
-          Say goodbye to lengthy YouTube video searches and discover concise
-          summaries and precise answers at your fingertips.
+          Say goodbye to lengthy video searches and discover concise summaries
+          and precise answers at your fingertips. We currently support YouTube
+          videos and file uploads."
         </p>
       </div>
     </div>
