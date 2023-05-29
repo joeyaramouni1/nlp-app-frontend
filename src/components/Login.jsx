@@ -71,6 +71,10 @@ const Login = () => {
       });
   };
 
+  const handleSignupClick = () => {
+    navigate("/users");
+  };
+
   return (
     <div data-testid="parent-login" className="parent-login">
       <div className="title-login">
@@ -107,6 +111,14 @@ const Login = () => {
           testid="button-login"
           isLoading={isLoading}
         ></Button>
+        <div className="signup-link-container-login">
+          <p>
+            Not a member? Sign up{" "}
+            <span className="signup-link-login" onClick={handleSignupClick}>
+              here
+            </span>
+          </p>
+        </div>
       </div>
       <ToastContainer position="top-right" />
     </div>
