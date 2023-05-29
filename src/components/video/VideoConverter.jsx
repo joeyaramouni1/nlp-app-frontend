@@ -76,7 +76,7 @@ function VideoConverter({ onResult }) {
           <TextOutput
             id="textOutput"
             value={textOutput}
-            rows={15}
+            rows={10}
             testid="convert-output"
           />
         )}

@@ -12,21 +12,21 @@
 .fetch-summarizer-vu .button-summarizer {
   position: absolute;
   left: 10%;
-  top: 545px;
+  top: 420px;
 }
 
 .fetch-qa-vu .button-qa {
   position: absolute;
   margin-left: 40%;
   left: -110px;
-  top: 545px;
+  top: 420px;
 }
 
 .parent-vu .button-save {
   position: absolute;
   display: inline-block;
   margin-left: 89%;
-  margin-top: 375px;
+  margin-top: 255px;
 }
 
 .parent-vu .shift-0-vu {
@@ -34,11 +34,11 @@
 }
 
 .parent-vu .shift-1-vu {
-  margin-top: 500px;
+  margin-top: 400px;
 }
 
 .parent-vu .shift-2-vu {
-  margin-top: 500px;
+  margin-top: 400px;
 }
 
 @media (max-width: 830px) {
@@ -46,24 +46,24 @@
     position: absolute;
     margin-left: 90%;
     left: -110px;
-    top: 545px;
+    top: 420px;
   }
 
   .parent-vu .button-save {
     margin-left: 88%;
-    margin-top: 850px;
+    margin-top: 590px;
   }
 
   .output-vu {
     left: 10%;
-    top: 585px;
+    top: 454px;
     width: 80%;
   }
 
   .parent-vu .shift-1-vu {
-    margin-top: 500px;
+    margin-top: 380px;
   }
   .parent-vu .shift-2-vu {
-    margin-top: 950px;
+    margin-top: 660px;
   }
 }

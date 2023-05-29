@@ -53,7 +53,7 @@ function VideoAnalysis() {
           <TextOutput
             id="resultyOutput"
             value={resultOutput}
-            rows={15}
+            rows={10}
             testid="output-vu"
           />
         )}
