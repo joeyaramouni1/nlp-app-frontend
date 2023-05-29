@@ -19,7 +19,7 @@ const VideoDescription = () => {
           Say goodbye to lengthy video searches and discover concise summaries
           and precise answers at your fingertips. We currently support YouTube
           videos and file uploads with a 20-minute duration limit, and we are
-          actively working to increase it soon.
+          actively working to increase this limit soon.
         </p>
       </div>
     </div>
