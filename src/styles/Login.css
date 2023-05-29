@@ -19,3 +19,16 @@
   left: 5%;
   top: 250px;
 }
+
+.signup-link-container-login {
+  white-space: nowrap;
+  position: absolute;
+  top: 60px;
+  left: 0px;
+}
+
+.signup-link-login {
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+}
