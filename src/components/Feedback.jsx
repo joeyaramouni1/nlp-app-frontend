@@ -14,6 +14,7 @@ const Feedback = () => {
       headers: {
         "Content-Type": "application/json",
       },
+      credentials: "include",
       body: JSON.stringify({ content: feedback }),
     })
       .then((response) => {
