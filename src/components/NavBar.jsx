@@ -79,7 +79,7 @@ export default function NavBar() {
                   to="/feedback"
                   onClick={() => setIsCollapsed(true)}
                 >
-                  Submit Feedback
+                  Give Feedback
                 </Link>
               </li>
             </>
