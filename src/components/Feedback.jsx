@@ -3,13 +3,34 @@ import React, { useState } from "react";
 import "../styles/Feedback.css";
 
 const Feedback = () => {
+  const apiUrl = process.env.REACT_APP_API_URL;
   const [feedback, setFeedback] = useState("");
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    // Replace this with an actual api call
     console.log(feedback);
-    setFeedback("");
+    fetch(apiUrl + "/feedback", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ content: feedback }),
+    })
+      .then((response) => {
+        if (response.status === 200) {
+          alert("Feedback submitted successfully!");
+        } else {
+          alert(
+            "There was an issue submitting your feedback. Please try again later."
+          );
+        }
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        alert(
+          "There was an issue submitting your feedback. Please try again later."
+        );
+      });
   };
 
   return (
