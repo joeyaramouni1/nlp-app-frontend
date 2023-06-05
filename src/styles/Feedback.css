@@ -39,7 +39,7 @@
 .feedback-submit-button {
   display: block;
   width: 25%;
-  margin: 0 auto;
+  margin: 0 auto 0;
   background-color: #007bff;
   color: white;
   padding: 7px 20px;
@@ -54,6 +54,12 @@
   background-color: #0056b3;
 }
 
+.character-count {
+  position: absolute;
+  text-align: left;
+  top: 544px;
+}
+
 @media (max-width: 830px) {
   .feedback-container {
     max-width: 85vw;
@@ -62,6 +68,10 @@
     min-width: 0;
   }
   .feedback-submit-button {
+    margin: 10px auto 0;
     width: 40%;
+  }
+  .character-count {
+    top: 546px;
   }
 }

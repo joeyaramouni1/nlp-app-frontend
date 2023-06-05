@@ -8,6 +8,7 @@ import ReactGA from "react-ga4";
 const Feedback = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [feedback, setFeedback] = useState("");
+  const charLimit = 500;
 
   const handleSubmit = (event) => {
     ReactGA.event({
@@ -53,10 +54,15 @@ const Feedback = () => {
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
             required
+            maxLength={charLimit}
             className="feedback-textarea"
             aria-label="Feedback"
           />
         </label>
+        <div className="character-count">
+          Characters left: {charLimit - feedback.length}
+        </div>
+
         <button type="submit" className="feedback-submit-button">
           Submit
         </button>
