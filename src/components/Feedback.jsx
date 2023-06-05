@@ -21,6 +21,7 @@ const Feedback = () => {
       .then((response) => {
         if (response.status === 200) {
           toast.success("Feedback submitted successfully!");
+          setFeedback("");
         } else {
           toast.error(
             "There was an issue submitting your feedback. Please try again later."
