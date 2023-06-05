@@ -3,12 +3,18 @@ import React, { useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../styles/Feedback.css";
+import ReactGA from "react-ga4";
 
 const Feedback = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
   const [feedback, setFeedback] = useState("");
 
   const handleSubmit = (event) => {
+    ReactGA.event({
+      category: "User",
+      action: "Clicked feedback button",
+      label: "Button Label",
+    });
     event.preventDefault();
     fetch(apiUrl + "/feedback", {
       method: "POST",
