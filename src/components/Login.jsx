@@ -5,6 +5,7 @@ import Button from "../components/shared/Button";
 import "../styles/Login.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import ReactGA from "react-ga4";
 
 const Login = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -52,6 +53,11 @@ const Login = () => {
   };
 
   const handleSubmit = (e) => {
+    ReactGA.event({
+      category: "User",
+      action: "Clicked login button",
+      label: "Button Label",
+    });
     setIsLoading(true);
     e.preventDefault();
     // Call your API to handle the login here
