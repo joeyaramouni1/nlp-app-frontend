@@ -6,6 +6,7 @@ import SignUp from "./components/SignUp";
 import Login from "./components/Login";
 import SavedDocuments from "./components/SavedDocuments";
 import FetchDescriptionData from "./components/api/FetchDescriptionData";
+import Feedback from "./components/Feedback";
 import React from "react";
 import ReactGA from "react-ga4";
 import { Routes, Route } from "react-router-dom";
@@ -33,6 +34,7 @@ function App() {
           path="/users/items/:itemId"
           element={<ProtectedFetchDescriptionData />}
         />
+        <Route path="/feedback" element={<Feedback />} />
       </Routes>
       <Footer />
     </div>
