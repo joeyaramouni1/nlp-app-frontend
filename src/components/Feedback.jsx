@@ -1,5 +1,7 @@
 // components/Feedback.js
 import React, { useState } from "react";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import "../styles/Feedback.css";
 
 const Feedback = () => {
@@ -19,16 +21,16 @@ const Feedback = () => {
     })
       .then((response) => {
         if (response.status === 200) {
-          alert("Feedback submitted successfully!");
+          toast.success("Feedback submitted successfully!");
         } else {
-          alert(
+          toast.error(
             "There was an issue submitting your feedback. Please try again later."
           );
         }
       })
       .catch((error) => {
         console.error("Error:", error);
-        alert(
+        toast.error(
           "There was an issue submitting your feedback. Please try again later."
         );
       });
@@ -52,6 +54,7 @@ const Feedback = () => {
           Submit
         </button>
       </form>
+      <ToastContainer />
     </div>
   );
 };
