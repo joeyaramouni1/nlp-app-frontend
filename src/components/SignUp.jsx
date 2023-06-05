@@ -5,6 +5,7 @@ import Button from "../components/shared/Button";
 import "../styles/SignUp.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import ReactGA from "react-ga4";
 
 const Signup = () => {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -43,6 +44,11 @@ const Signup = () => {
   };
 
   const handleSubmit = (e) => {
+    ReactGA.event({
+      category: "User",
+      action: "Clicked signup button",
+      label: "Button Label",
+    });
     setIsLoading(true);
     e.preventDefault();
     if (!validateEmail(formData.email)) {
