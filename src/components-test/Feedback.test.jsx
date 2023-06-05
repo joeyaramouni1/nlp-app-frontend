@@ -15,6 +15,7 @@ jest.mock("react-toastify", () => ({
 test("feedback form handles successful feedback submission", async () => {
   global.fetch = jest.fn(() => Promise.resolve({ status: 200 }));
 
+  const apiUrl = process.env.REACT_APP_API_URL;
   const { getByLabelText, getByRole } = render(<Feedback />);
 
   const textarea = getByLabelText("Feedback");
@@ -26,7 +27,7 @@ test("feedback form handles successful feedback submission", async () => {
 
   await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(1));
   expect(global.fetch).toHaveBeenCalledWith(
-    "http://0.0.0.0:8000/feedback",
+    apiUrl + "/feedback",
     expect.anything()
   );
 
