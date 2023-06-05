@@ -10,7 +10,6 @@ const Feedback = () => {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    console.log(feedback);
     fetch(apiUrl + "/feedback", {
       method: "POST",
       headers: {
@@ -48,6 +47,7 @@ const Feedback = () => {
             onChange={(e) => setFeedback(e.target.value)}
             required
             className="feedback-textarea"
+            aria-label="Feedback"
           />
         </label>
         <button type="submit" className="feedback-submit-button">
