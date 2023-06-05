@@ -73,6 +73,15 @@ export default function NavBar() {
                   Saved Documents
                 </Link>
               </li>
+              <li className="nav-item">
+                <Link
+                  className="nav-link"
+                  to="/feedback"
+                  onClick={() => setIsCollapsed(true)}
+                >
+                  Give Feedback
+                </Link>
+              </li>
             </>
           }
         </ul>
