@@ -62,7 +62,6 @@ const Feedback = () => {
         <div className="character-count">
           Characters left: {charLimit - feedback.length}
         </div>
-
         <button type="submit" className="feedback-submit-button">
           Submit
         </button>
