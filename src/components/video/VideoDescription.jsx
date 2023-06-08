@@ -17,9 +17,7 @@ const VideoDescription = () => {
         <hr className="my-4" />
         <p className="description-vd">
           Say goodbye to lengthy video searches and discover concise summaries
-          and precise answers at your fingertips. We currently support YouTube
-          videos and file uploads with a 20-minute duration limit, and we are
-          actively working to increase this limit soon.
+          and precise answers at your fingertips.
         </p>
       </div>
     </div>

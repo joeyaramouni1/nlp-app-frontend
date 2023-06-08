@@ -57,7 +57,7 @@ function VideoConverter({ onResult }) {
         <input
           data-testid="text"
           type="text"
-          placeholder="Enter YouTube link (≤ 20 mins)"
+          placeholder="Enter YouTube link"
           onChange={(e) => setYoutubeLink(e.target.value)}
         />
       </div>
