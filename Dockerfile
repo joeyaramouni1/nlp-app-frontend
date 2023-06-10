@@ -1,19 +1,23 @@
+#Base stage
 FROM node:17-alpine as base
 
 WORKDIR /app
 
-COPY package.json .
+COPY package*.json ./
 
-FROM base AS dev
+#Development stage
+FROM base as dev
+
 RUN npm install
 COPY . .
 EXPOSE 3000
 CMD ["npm", "start"]
 
+#Production stage
+FROM base as prod
 
-FROM base AS prod
-COPY server.js .
-RUN npm install --production
-COPY . .
+RUN npm ci --only=production
+COPY --from=dev /app .
+RUN npm run build
 EXPOSE 3000
-CMD sh -c "npm run build && npm run start:prod"
+CMD ["npm", "run", "start:prod"]
