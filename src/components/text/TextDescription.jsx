@@ -17,8 +17,8 @@ const TextDescription = () => {
         </p>
         <hr className="my-4" />
         <p className="description-td">
-          Say goodbye to lengthy video searches and paragraphs, and discover
-          concise summaries and precise answers at your fingertips.
+          Say goodbye to lengthy video and text searches, and discover concise
+          summaries and precise answers at your fingertips.
         </p>
       </div>
     </div>
