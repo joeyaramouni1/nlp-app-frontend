@@ -7,17 +7,18 @@ const TextDescription = () => {
     <div className="parent-td">
       <div className="text-center">
         <h1 className="title-td">
-          Welcome to SummarQ's AI tool for web article summarization and Q&A
+          Welcome to SummarQ's AI tool for text summarization and Q&A
         </h1>
         <p className="description-td">
-          SummarQ is a free ChatGPT-powered web app that simplifies text
-          comprehension by providing intelligent summarization and accurate
-          answers to your inquiries.
+          SummarQ is a free ChatGPT-powered web app that helps users save time
+          by summarizing videos and texts, and by providing answers to questions
+          related to their content. SummarQ supports YouTube videos, text, audio
+          and video files, as well as web articles.
         </p>
         <hr className="my-4" />
         <p className="description-td">
-          Say goodbye to lenghty paragraphs and discover concise summaries and
-          precise answers at your fingertips.
+          Say goodbye to lengthy video and text searches, and discover concise
+          summaries and precise answers at your fingertips.
         </p>
       </div>
     </div>
