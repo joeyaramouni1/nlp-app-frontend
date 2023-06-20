@@ -61,7 +61,7 @@ export default function NavBar() {
                   to="/summarize"
                   onClick={() => setIsCollapsed(true)}
                 >
-                  Summarize Web Articles
+                  Summarize Texts
                 </Link>
               </li>
               <li className="nav-item">
