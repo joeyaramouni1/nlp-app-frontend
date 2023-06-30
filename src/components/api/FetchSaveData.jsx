@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Swal from "sweetalert2";
 import ReactGA from "react-ga4";
 import SaveIcon from "../../images/save_text.png";
+import { ToastContainer, toast } from "react-toastify";
 
 function FetchSaveData({ textInput }) {
   const apiUrl = process.env.REACT_APP_API_URL;
@@ -52,7 +53,18 @@ function FetchSaveData({ textInput }) {
           });
         } else if (response.status === 401) {
           localStorage.setItem("isLoggedIn", false);
-          window.location.href = "/login#top";
+          toast.error("Please log in first to save your document.", {
+            position: "top-right",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+          });
+          setTimeout(() => {
+            window.location.href = "/login#top";
+          }, 5000);
         } else if (response.status === 400) {
           const data = await response.json();
           Swal.fire({
@@ -80,6 +92,7 @@ function FetchSaveData({ textInput }) {
       <div className="button-save">
         <img onClick={handleClick} src={SaveIcon} alt="Save" />
       </div>
+      <ToastContainer position="top-right" />
     </div>
   );
 }
