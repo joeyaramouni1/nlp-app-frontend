@@ -4,6 +4,7 @@ import FetchConvertData from "../api/FetchConvertData";
 import "../../styles/video/VideoConverter.css";
 import UploadIcon from "../../images/add_attachment.png";
 import CloseIcon from "../../images/remove_attachment.png";
+import ReactGA from "react-ga4";
 
 function VideoConverter({ onResult }) {
   const [file, setFile] = useState(null);
@@ -12,6 +13,11 @@ function VideoConverter({ onResult }) {
   const [textOutput, setTextOutput] = useState("");
 
   function handleFileChange(event) {
+    ReactGA.event({
+      category: "User",
+      action: "Clicked upload file button",
+      label: "Button Label",
+    });
     const uploadedFile = event.target.files[0];
     setFile(uploadedFile);
     setFileName("mp4");
