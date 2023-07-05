@@ -20,7 +20,7 @@ function VideoConverter({ onResult }) {
     });
     const uploadedFile = event.target.files[0];
     setFile(uploadedFile);
-    setFileName("mp4");
+    setFileName("File");
   }
 
   function removeFile() {
