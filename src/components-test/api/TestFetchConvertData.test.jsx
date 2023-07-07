@@ -24,7 +24,7 @@ describe("FetchConvertData component", () => {
       FetchConvertData,
       400,
       "",
-      "Please either upload a video file or provide a YouTube link",
+      "Please either upload a file or provide a YouTube link",
       "convert",
       "Convert"
     );
@@ -35,7 +35,7 @@ describe("FetchConvertData component", () => {
       FetchConvertData,
       400,
       "",
-      "Please either upload a video file or provide a YouTube link",
+      "Please either upload a file or provide a YouTube link",
       "convert",
       "Convert",
       { file: {}, youtubeLink: "youtube.com" }
