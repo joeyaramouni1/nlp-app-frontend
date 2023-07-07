@@ -15,7 +15,7 @@ const VideoDescription = () => {
           by summarizing videos and texts, and by providing answers to questions
           related to their content. SummarQ supports a wide variety of formats,
           including YouTube videos, PDFs, docx files, plain text, audio and
-          video files, as well as web articles."
+          video files, as well as web articles.
         </p>
         <hr className="my-4" />
         <p className="description-vd">
