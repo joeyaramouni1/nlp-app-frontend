@@ -13,8 +13,9 @@ const TextDescription = () => {
         <p className="description-td">
           SummarQ is a free ChatGPT-powered web app that helps users save time
           by summarizing videos and texts, and by providing answers to questions
-          related to their content. SummarQ supports YouTube videos, PDFs, text,
-          audio files, video files, and web articles.
+          related to their content. SummarQ supports a wide variety of formats,
+          including YouTube videos, PDFs, docx files, plain text, audio and
+          video files, as well as web articles."
         </p>
         <hr className="my-4" />
         <p className="description-td">

@@ -24,10 +24,7 @@ function FetchConvertData({ file, youtubeLink, onResult }) {
       let res;
       if ((file && youtubeLink) || (!file && !youtubeLink)) {
         setIsLoading(false);
-        onResult(
-          "",
-          "Please either upload a video file or provide a YouTube link"
-        );
+        onResult("", "Please either upload a file or provide a YouTube link");
         return;
       } else if (file) {
         // upload video
