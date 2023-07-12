@@ -56,9 +56,7 @@ const Signup = () => {
       showError("Please enter a valid email address");
     } else if (!isStrongPassword(formData.password)) {
       setIsLoading(false);
-      showError(
-        "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"
-      );
+      showError("Password must contain at least 8 characters");
     } else if (formData.password !== formData.confirmPassword) {
       setIsLoading(false);
       showError("Password and Confirm Password must match!");
@@ -102,9 +100,7 @@ const Signup = () => {
   };
 
   const isStrongPassword = (password) => {
-    const re =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    return re.test(password);
+    return password.length >= 8;
   };
 
   return (
